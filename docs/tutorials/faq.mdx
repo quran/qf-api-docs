@@ -144,6 +144,30 @@ If a device has no internet connection for more than seven days, it may retain a
 
 Content Sync supports `quran_core`, approved public Quran layouts through `mushafs`, as well as `translations`, `word_by_word_translations`, `word_by_word_transliterations`, `tafsirs`, `recitations`, `chapter_recitations`, and `articles`. The singleton `quran_core:1` provides canonical Uthmani verse text, word-level IndoPak Nastaleeq, IndoPak, Uthmani Tajweed, and Imla'i text, Surah metadata, and Juz/Hizb/Rub-el-Hizb boundaries. Quran core word rows use the `word` record type and expose `text_indopak_nastaleeq`, `text_indopak`, `text_uthmani_tajweed`, and `text_imlaei` (word text in the Imla'i (simple) script). Use `text_indopak_nastaleeq` with the compatible [IndoPak Nastaleeq font](/docs/tutorials/fonts/font-rendering#indopak-nastaleeq-font) (`indopak-nastaleeq-waqf-lazim-v4.2.1`); `text_indopak` is deprecated and retained for compatibility. Existing sync clients receive `text_indopak_nastaleeq` after the resource is re-snapshotted or backfilled, and `text_imlaei` after the resource is re-snapshotted or invalidated. The word-by-word translation and transliteration groups are separate; transliteration rows use the `word_transliteration` record type. Chapter-recitation resources are keyed by `Audio::Recitation.id` and contain chapter audio file rows plus associated verse and word timing segment rows; the legacy `recitations` group remains keyed by ayah-recitation IDs and may also contain compatible chapter-file and segment records and receive their mutations. Mushaf snapshots include metadata, page mappings, and positioned words; font files and images are not included. Use the relevant [regular content endpoint](/docs/content_apis_versioned/4.0.0/content-apis/) for unsupported Quran text variants and other data. The [Developer Terms' one-week storage limit](/legal/developer-terms) still applies to content that is not available through Content Sync, except for font files and Mushaf images cached or bundled under the Terms, and recording files kept on a user's device for [offline listening](#can-my-app-let-users-download-recitations-for-offline-listening).
 
+### Which languages have word-by-word translations?
+
+Word-by-word translations are available in these languages through the [Content APIs](/docs/content_apis_versioned/4.0.0/content-apis/) and Content Sync. In the Content APIs, request them with `words=true` and the language's ISO code in the `language` parameter. In Content Sync, use the resource ID with the `word_by_word_translations` group, for example `word_by_word_translations:59`. To get the current list from the API, call [`GET /content/api/v4/resources/word_by_word_translations`](/docs/content_apis_versioned/word-by-word-translations).
+
+| Language             | `language` code | Content Sync resource ID |
+| -------------------- | --------------- | ------------------------ |
+| Albanian             | `sq`            | `1011`                   |
+| Bengali              | `bn`            | `99`                     |
+| Chinese (Simplified) | `zh`            | `1012`                   |
+| Dhivehi              | `dv`            | `1008`                   |
+| English              | `en`            | `59`                     |
+| French               | `fr`            | `806`                    |
+| Hindi                | `hi`            | `551`                    |
+| Indonesian           | `id`            | `100`                    |
+| Ingush               | `inh`           | `549`                    |
+| Malayalam            | `ml`            | `1009`                   |
+| Persian              | `fa`            | `552`                    |
+| Sindhi               | `sd`            | `1010`                   |
+| Tamil                | `ta`            | `554`                    |
+| Turkish              | `tr`            | `555`                    |
+| Urdu                 | `ur`            | `104`                    |
+
+German and Russian word-by-word translations are no longer available; Russian was [removed at the copyright holder's request](/docs/updates). Requests for any language not in this table return the English word-by-word translation.
+
 ## Audio and recitations
 
 ### Can I stream recitations directly from QuranicAudio or your audio CDN?

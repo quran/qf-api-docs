@@ -47,7 +47,7 @@ const allOperations = () => {
 
 test('every content operation carries scope metadata pinned to the contract', () => {
   const annotated = allOperations().filter(({ operation }) => operation[EXTENSION]);
-  assert.equal(annotated.length, 95);
+  assert.equal(annotated.length, 96);
 
   for (const { pathKey, method, operation } of annotated) {
     const meta = operation[EXTENSION];
@@ -204,8 +204,9 @@ test('no empty security alternative is ever introduced', () => {
 
 test('the metadata pass changes nothing else in the document', () => {
   // Operation identity, transport and paths are what SDKs and existing integrations depend on.
-  // 95 contract operations plus the 11 Qira'at operations the contract leaves out on purpose.
-  assert.equal(Object.keys(contentApi.paths).length, 106);
+  // 95 sheet-derived and 1 published owner-assigned contract operations, plus the 11 Qira'at
+  // operations the contract leaves out on purpose.
+  assert.equal(Object.keys(contentApi.paths).length, 107);
 
   const operationIds = allOperations().map(({ operation }) => operation.operationId);
   assert.equal(new Set(operationIds).size, operationIds.length, 'operationIds must stay unique');

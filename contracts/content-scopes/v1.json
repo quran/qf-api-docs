@@ -11,7 +11,7 @@
     },
     "policy": {
       "path": "contracts/content-scopes/policy.json",
-      "sha256": "72a3c89c4daf3f1b53dc4bb9ae19728a9e6311a11cf71c1616fe02248199c814"
+      "sha256": "248eb82cefaed4d59b53b6f530208c7087deae11c756e05fc45dd33b23f5d7ab"
     }
   },
   "responseBoundary": {
@@ -5841,9 +5841,9 @@
       "method": "GET",
       "gatewayPath": "/api/v4/resources/word_by_word_translations",
       "upstreamPath": "/api/v4/resources/word_by_word_translations",
-      "openApiPath": null,
-      "openApiDocument": null,
-      "operationId": null,
+      "openApiPath": "/resources/word_by_word_translations",
+      "openApiDocument": "openAPI/content/v4.json",
+      "operationId": "word-by-word-translations",
       "pathParams": [],
       "sourceRows": [],
       "assignmentRule": "the word translations present in the path segment word_by_word_translations",

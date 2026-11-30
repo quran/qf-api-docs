@@ -79,6 +79,10 @@
       "    appears inside the segment `word_by_word_translations`. Matched on the word, consistent",
       "    with how the hadith rule was expressed.",
       "",
+      "An entry whose endpoint has since been published in openAPI/content/v4.json names its",
+      "openApiPath and operationId (both or neither), so the contract links to that operation and",
+      "it gains x-qf-scopes metadata. The scope assignment is unchanged by documenting it.",
+      "",
       "Every entry is additive in exactly the same way as a sheet-derived operation: the legacy",
       "alternatives stay accepted and the quota buckets stay frozen to the pre-migration set."
     ],
@@ -138,7 +142,9 @@
       {
         "gatewayPath": "/api/v4/resources/word_by_word_translations",
         "label": "Translation Scope",
-        "rule": "the word translations present in the path segment word_by_word_translations"
+        "rule": "the word translations present in the path segment word_by_word_translations",
+        "openApiPath": "/resources/word_by_word_translations",
+        "operationId": "word-by-word-translations"
       }
     ],
     "deliberatelyUnassigned": [

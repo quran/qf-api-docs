@@ -365,6 +365,27 @@ const build = ({ policy: injectedPolicy } = {}) => {
     }
     seenRouteIds.set(routeId, `supplemental:${entry.gatewayPath}`);
 
+    // Most supplemental routes are not published in the OpenAPI documents. One that has since
+    // been documented names its path and operationId here, both or neither, and the path must be
+    // the same route as the gateway path so the link cannot point at a different operation.
+    const hasOpenApiPath = entry.openApiPath !== undefined && entry.openApiPath !== null;
+    const hasOperationId = entry.operationId !== undefined && entry.operationId !== null;
+    if (hasOpenApiPath !== hasOperationId) {
+      fail(`supplemental ${entry.gatewayPath}: openApiPath and operationId go together`);
+      continue;
+    }
+    if (hasOpenApiPath) {
+      const nonEmpty = (value) => typeof value === 'string' && value !== '';
+      if (!nonEmpty(entry.openApiPath) || !nonEmpty(entry.operationId)) {
+        fail(`supplemental ${entry.gatewayPath}: openApiPath and operationId must be non-empty strings`);
+        continue;
+      }
+      if (toGatewayTemplate(`${CONTENT_UPSTREAM_PREFIX}${entry.openApiPath}`) !== entry.gatewayPath) {
+        fail(`supplemental ${entry.gatewayPath}: openApiPath ${entry.openApiPath} is a different route`);
+        continue;
+      }
+    }
+
     supplementalOperations.push({
       routeId,
       origin: 'owner-assignment',
@@ -373,11 +394,11 @@ const build = ({ policy: injectedPolicy } = {}) => {
       method: 'GET',
       gatewayPath: entry.gatewayPath,
       upstreamPath: entry.gatewayPath,
-      // Absent from the OpenAPI documents: these endpoints are not published there, which is why
-      // the sheet never covered them. Consumers that key off OpenAPI simply will not see them.
-      openApiPath: null,
-      openApiDocument: null,
-      operationId: null,
+      // Null for routes absent from the OpenAPI documents: they were not published there, which
+      // is why the sheet never covered them. Consumers that key off OpenAPI will not see those.
+      openApiPath: hasOpenApiPath ? entry.openApiPath : null,
+      openApiDocument: hasOpenApiPath ? 'openAPI/content/v4.json' : null,
+      operationId: hasOpenApiPath ? entry.operationId : null,
       pathParams: [...entry.gatewayPath.matchAll(/:([^/]+)/gu)].map((match) => match[1]),
       sourceRows: [],
       assignmentRule: entry.rule,
