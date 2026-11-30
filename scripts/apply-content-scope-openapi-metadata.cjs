@@ -77,10 +77,10 @@ const apply = (inputDocument) => {
     : structuredClone(inputDocument);
   const errors = [];
 
-  // Only spreadsheet-derived operations exist in the OpenAPI documents. The owner-assigned
-  // supplemental routes are not published there -- that is precisely why the spreadsheet never
-  // covered them -- so there is nothing here to annotate for them.
-  const documented = contract.operations.filter((operation) => operation.origin === 'spreadsheet');
+  // Every operation the contract links to an OpenAPI path is annotated: all spreadsheet-derived
+  // ones, plus any owner-assigned supplemental route that has since been published (most are
+  // not -- that is precisely why the spreadsheet never covered them -- and have a null path).
+  const documented = contract.operations.filter((operation) => operation.openApiPath);
   const byPath = new Map();
   for (const operation of documented) {
     byPath.set(`${operation.method} ${operation.openApiPath}`, operation);

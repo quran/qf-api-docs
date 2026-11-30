@@ -402,9 +402,9 @@ test('every documented content operation matches a path in the content OpenAPI d
   const openApi = JSON.parse(
     fs.readFileSync(path.join(__dirname, '..', 'openAPI', 'content', 'v4.json'), 'utf8'),
   );
-  // Owner-assigned operations are deliberately absent from the OpenAPI documents; that is why
-  // the spreadsheet never covered them. A separate test pins that they carry no OpenAPI linkage.
-  for (const op of contract.operations.filter((o) => o.origin === 'spreadsheet')) {
+  // Most owner-assigned operations are absent from the OpenAPI documents; that is why the
+  // spreadsheet never covered them. Those that have since been published are checked here too.
+  for (const op of contract.operations.filter((o) => o.openApiPath)) {
     const node = openApi.paths[op.openApiPath];
     assert.ok(node, `${op.routeId}: ${op.openApiPath} is missing from ${op.openApiDocument}`);
     const operation = node[op.method.toLowerCase()];
@@ -575,7 +575,7 @@ test('the CSV parser handles quoted fields containing commas and quotes', () => 
   assert.deepEqual(rows, [{ a: 'x,1', b: 'he said "hi"' }]);
 });
 
-test('owner-assigned operations are recorded with their rule and no OpenAPI linkage', () => {
+test('owner-assigned operations are recorded with their rule and only approved OpenAPI linkage', () => {
   const supplemental = contract.operations.filter((op) => op.origin === 'owner-assignment');
 
   assert.equal(supplemental.length, contract.counts.supplementalOperationsAssigned);
@@ -584,10 +584,17 @@ test('owner-assigned operations are recorded with their rule and no OpenAPI link
   assert.ok(contract.supplementalOperations.assignmentSource);
 
   for (const op of supplemental) {
-    // No spreadsheet row and no OpenAPI path: these endpoints are not published.
+    // No spreadsheet row. No OpenAPI path unless the endpoint has since been published, in which
+    // case the link names the same route.
     assert.deepEqual(op.sourceRows, [], op.routeId);
-    assert.equal(op.openApiPath, null, op.routeId);
-    assert.equal(op.operationId, null, op.routeId);
+    if (op.routeId === 'content.v4.supplemental.resources.word_by_word_translations') {
+      assert.equal(op.openApiPath, '/resources/word_by_word_translations');
+      assert.equal(op.operationId, 'word-by-word-translations');
+      assert.equal(op.openApiDocument, 'openAPI/content/v4.json');
+    } else {
+      assert.equal(op.openApiPath, null, op.routeId);
+      assert.equal(op.operationId, null, op.routeId);
+    }
     // The rule that produced the assignment is recorded, so a reviewer can check the mapping
     // rather than take it on trust.
     assert.ok(op.assignmentRule, `${op.routeId} has no assignment rule`);
