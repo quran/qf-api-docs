@@ -188,6 +188,7 @@ This limitation applies to Quran content in the Content API, not to User-related
 - [Translation Info](https://api-docs.quran.foundation/docs/content_apis_versioned/4.0.0/translation-info/)
 - [Translations](https://api-docs.quran.foundation/docs/content_apis_versioned/4.0.0/translations/)
 - [Verse Media](https://api-docs.quran.foundation/docs/content_apis_versioned/4.0.0/verse-media/)
+- [Word-by-word translations](https://api-docs.quran.foundation/docs/content_apis_versioned/4.0.0/word-by-word-translations/)
 
 ## User APIs v1
 
@@ -466,7 +467,7 @@ This limitation applies to Quran content in the Content API, not to User-related
 - [Getting Started with Data Sync](https://api-docs.quran.foundation/docs/tutorials/sync/getting-started/)
 - [Handling Sync Conflicts](https://api-docs.quran.foundation/docs/tutorials/sync/handling-conflicts/)
 - [iOS](https://api-docs.quran.foundation/docs/tutorials/oidc/mobile-apps/iOS/)
-- [Mobile Apps](https://api-docs.quran.foundation/docs/tutorials/oidc/mobile-apps/)
+- [Mobile App Sign-in](https://api-docs.quran.foundation/docs/tutorials/oidc/mobile-apps/)
 - [Offline Content Cache Patterns](https://api-docs.quran.foundation/docs/tutorials/content-sync/offline-cache-patterns/)
 - [Offline-First Architecture Patterns](https://api-docs.quran.foundation/docs/tutorials/sync/offline-first-patterns/)
 - [OpenID Connect](https://api-docs.quran.foundation/docs/tutorials/oidc/openid-connect/)
