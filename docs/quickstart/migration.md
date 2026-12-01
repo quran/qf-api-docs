@@ -1,8 +1,11 @@
 ---
-title: "Migrate from api.quran.com to Quran Foundation Content APIs"
-description: "Update an older api.quran.com integration to Quran Foundation Content APIs by switching base URLs, adding OAuth2 Client Credentials, and keeping response usage compatible."
+title: "Migrate from Deprecated api.quran.com / api.qurancdn.com to Quran Foundation Content APIs"
+description: "Migrate off the deprecated unauthenticated api.quran.com and api.qurancdn.com endpoints to Quran Foundation Content APIs by switching base URLs and adding OAuth2 Client Credentials."
 keywords:
   - "api.quran.com migration"
+  - "api.qurancdn.com migration"
+  - "api.quran.com deprecated"
+  - "api.qurancdn.com deprecated"
   - "Quran Foundation Content APIs"
   - "OAuth2 migration"
   - "client credentials migration"
@@ -12,7 +15,11 @@ sidebar_label: "Migration"
 displayed_sidebar: "APIsSidebar"
 ---
 
-Use this page if you previously called the older unauthenticated API at `https://api.quran.com/api/v4/...`.
+:::caution Deprecated legacy endpoints
+The unauthenticated legacy endpoints at `https://api.quran.com/api/v4/...` and `https://api.qurancdn.com/api/v4/...` are **deprecated** as of **2026-12-01** (`Deprecation: @1796083200`). They remain online during migration, with no sunset date announced yet. Create credentials in [Developer Console](https://dev-console.quran.foundation) and migrate to `https://apis.quran.foundation/content/api/v4/...` (or `https://apis-prelive.quran.foundation/content/api/v4/...` for testing), or use the official SDKs (`@quranjs/api`, `quran-foundation-api`, or `npx @quranjs/create-app@latest`).
+:::
+
+Use this page if you previously called the **deprecated** unauthenticated API at `https://api.quran.com/api/v4/...` or `https://api.qurancdn.com/api/v4/...`.
 
 :::tip What changes in this migration
 The main changes are the base URL and authentication model. The endpoints, query parameters, and response shapes remain the same for the covered Content API routes.
@@ -20,9 +27,9 @@ The main changes are the base URL and authentication model. The endpoints, query
 
 ## What Changes
 
-| Area | Old integration | New integration |
+| Area | Deprecated legacy integration | Quran Foundation Content APIs |
 | --- | --- | --- |
-| Base URL | `https://api.quran.com/api/v4/...` | `https://apis-prelive.quran.foundation/content/api/v4/...` or `https://apis.quran.foundation/content/api/v4/...` |
+| Base URL | `https://api.quran.com/api/v4/...` or `https://api.qurancdn.com/api/v4/...` (deprecated) | `https://apis-prelive.quran.foundation/content/api/v4/...` or `https://apis.quran.foundation/content/api/v4/...` |
 | Authentication | None | OAuth2 Client Credentials |
 | Token endpoint | Not used | `{authBaseUrl}/oauth2/token` |
 | Required headers | None | `x-auth-token`, `x-client-id` |
@@ -37,7 +44,7 @@ The main changes are the base URL and authentication model. The endpoints, query
 ## Migration Checklist
 
 1. Request Quran Foundation API access and store the credentials on your backend.
-2. Replace the old `api.quran.com` base URL with the correct Quran Foundation Content API base URL.
+2. Replace the deprecated `api.quran.com` or `api.qurancdn.com` base URL with the correct Quran Foundation Content API base URL.
 3. Add OAuth2 Client Credentials token retrieval with the Content scopes your app holds. A new Backend/server app holds [granular Content scopes](/docs/user_related_apis_versioned/scopes#granular-content-scopes) and requests the ones it calls (for example `content.quran.read`); existing credentials keep `content` and request `scope=content`.
 4. Cache the token and re-request it before expiry.
 5. Add `x-auth-token` and `x-client-id` to every Content API request.
@@ -45,7 +52,7 @@ The main changes are the base URL and authentication model. The endpoints, query
 
 ## Before and After Example
 
-Older unauthenticated request:
+Deprecated unauthenticated request (`api.quran.com` or `api.qurancdn.com`):
 
 ```bash
 curl --request GET \
@@ -137,16 +144,16 @@ async function fetchChapters() {
 
 ## AI Handoff Prompt
 
-Use this prompt when you want an AI coding tool to update an older `api.quran.com` integration:
+Use this prompt when you want an AI coding tool to migrate a deprecated `api.quran.com` or `api.qurancdn.com` integration:
 
 <details>
 <summary><b>Expand AI handoff prompt</b></summary>
 
 ```text
-Migrate an existing api.quran.com Content API integration to Quran Foundation Content APIs.
+Migrate an existing deprecated api.quran.com or api.qurancdn.com Content API integration to Quran Foundation Content APIs.
 
 Requirements
-- Replace the old base URL with the correct Quran Foundation prelive or production base URL.
+- Replace the deprecated api.quran.com or api.qurancdn.com base URL with https://apis-prelive.quran.foundation (testing) or https://apis.quran.foundation (production).
 - Add backend-only OAuth2 Client Credentials token retrieval with the Content scopes the client's approved permissions list, space-separated. A new Backend/server app holds granular Content scopes (for example content.quran.read); credentials that hold content request scope=content.
 - Add x-auth-token and x-client-id to every Content API request.
 - Preserve existing endpoint paths, query parameters, and response handling where the API contract is unchanged.

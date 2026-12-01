@@ -178,7 +178,7 @@ If token retrieval itself fails, check the Client Credentials request, credentia
 - Explore the [Content API reference](/docs/category/content-apis) after your first successful call.
 - Use the [JS/TS SDK docs](/docs/sdk/javascript) if you are building in JavaScript or TypeScript and want typed clients.
 - Read [manual authentication](/docs/quickstart/manual-authentication), [token management](/docs/quickstart/token-management), and [first API call](/docs/quickstart/first-api-call) if you are using raw HTTP.
-- Use the [migration guide](/docs/quickstart/migration) if you are moving from `https://api.quran.com/api/v4/...`.
+- Use the [migration guide](/docs/quickstart/migration) if you are migrating off the deprecated unauthenticated `https://api.quran.com/api/v4/...` or `https://api.qurancdn.com/api/v4/...` endpoints.
 
 ## Need Help?
 

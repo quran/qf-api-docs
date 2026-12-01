@@ -249,4 +249,4 @@ Documentation to follow
 
 - [Token management](/docs/quickstart/token-management) for caching, early re-requesting, and 401 retry behavior.
 - [First API call](/docs/quickstart/first-api-call) for the required headers and the first `GET /chapters` request.
-- [Migration guide](/docs/quickstart/migration) if you are updating an older `api.quran.com` integration.
+- [Migration guide](/docs/quickstart/migration) if you are migrating off the deprecated unauthenticated `api.quran.com` or `api.qurancdn.com` endpoints.

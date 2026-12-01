@@ -7,6 +7,17 @@ displayed_sidebar: APIsSidebar
 
 # 📢 Recent API Updates
 
+## 2026-12-01 — Deprecation of Legacy Unauthenticated APIs
+
+The legacy unauthenticated endpoints at `https://api.quran.com/api/v4/...` and `https://api.qurancdn.com/api/v4/...` are **deprecated** as of **2026-12-01** (`Deprecation: @1796083200`) and emit RFC 9745 `Deprecation` and RFC 8288 `Link` headers. They remain online during migration, with no sunset date announced yet.
+
+- **Migrate to Quran Foundation Content APIs:** `https://apis.quran.foundation/content/api/v4` (pre-live testing: `https://apis-prelive.quran.foundation/content/api/v4`).
+- **Create credentials:** Request and manage OAuth2 Client Credentials in [Developer Console](https://dev-console.quran.foundation).
+- **Use official SDKs & starter:** `@quranjs/api` (JS/TS), `quran-foundation-api` (Python), or scaffold a new app with `npx @quranjs/create-app@latest`.
+- **Follow the step-by-step guide:** Read the [Legacy API Migration Guide](/docs/quickstart/migration).
+
+## Previous Updates
+
 We would like to inform our developers of the following changes made to the API:
 
 1. **Clear Quran Translation Removed**
