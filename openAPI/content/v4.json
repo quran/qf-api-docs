@@ -24462,6 +24462,15 @@
               "minimum": 1,
               "format": "int64"
             }
+          },
+          {
+            "name": "If-None-Match",
+            "in": "header",
+            "description": "ETag from a previous response for this snapshot. If the snapshot has not changed, the API returns `304 Not Modified` with no body.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -24821,6 +24830,9 @@
                 }
               }
             }
+          },
+          "304": {
+            "description": "Not Modified: the snapshot has not changed since the ETag you sent."
           },
           "400": {
             "$ref": "#/components/responses/invalidRequest"
