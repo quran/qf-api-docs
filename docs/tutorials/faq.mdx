@@ -199,6 +199,10 @@ Word-by-word audio is not in Content Sync, so the Content Sync condition does no
 
 These conditions cover device copies only. Do not keep recording files on your own servers for more than 1 week or rehost them. See Section 3.1 of the [Developer Terms](/legal/developer-terms/).
 
+### Why do word indexes in recitation segments repeat or go backward?
+
+Chapter recitation `segments` (`[word_index, start_ms, end_ms]`), from [`/chapter_recitations/{reciter_id}/{chapter_number}?segments=true`](/docs/content_apis_versioned/chapter-reciter-audio-file) or Content Sync, follow the audio in playback order. When a reciter repeats a phrase, the repeated words appear again with later times, so a word index can appear more than once or be lower than the one before it. Do not assume word indexes only increase. To highlight the word being recited, use the last segment whose `start_ms` is at or before the current playback time, so short gaps between words keep the previous word highlighted.
+
 ### Which audio sites are operated by Quran Foundation?
 
 Among the audio and data sites developers commonly ask about, [QuranicAudio](https://quranicaudio.com/) is operated by Quran Foundation. EveryAyah, AlAdhan, Al Quran Cloud, and QUL are independent services, and their own terms apply.
