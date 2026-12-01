@@ -120,6 +120,30 @@ must be fetched and replaced.
 
 `RESOURCE_UPDATE` is only a resource-level freshness marker. It does not include `snapshot_url`; keep existing local rows unless row mutations, `RESOURCE_INVALIDATE`, or `RESOURCE_DELETE` later change them.
 
+### Skip Unchanged Snapshots
+
+Snapshots can be large. To skip downloading one that has not changed, use
+`findSnapshotIfModified()`, also available as
+`client.content.v4.resources.findSnapshotIfModified()`. Store the returned `etag`
+with your copy and pass it back as `ifNoneMatch`. When the snapshot is
+unchanged, the API answers `304 Not Modified` with no body, and the result has
+`notModified: true` and `snapshot: null`. Keep your stored `etag` in that case,
+because a 304 may not include one. `findSnapshot()` is unchanged.
+
+```ts
+import type { QuranCoreSnapshotRecord } from "@quranjs/api";
+
+const result =
+  await client.resources.findSnapshotIfModified<QuranCoreSnapshotRecord>(
+    "quran_core",
+    1,
+    { ifNoneMatch: stored?.etag },
+  );
+if (!result.notModified) {
+  await replaceLocalCopy(result.snapshot.records, result.etag);
+}
+```
+
 ### Canonical Quran Core
 
 `quran_core:1` provides canonical Uthmani verse text, word-level IndoPak,
