@@ -26583,7 +26583,7 @@
           "type": "integer",
           "format": "int32"
         },
-        "description": "[word_index, start_ms, end_ms] triplet. word_index is 1-based."
+        "description": "[word_index, start_ms, end_ms] triplet. word_index is 1-based. Triplets follow the audio in playback order, so a word_index can appear more than once, or be lower than the one before it, when the reciter repeats a phrase. To highlight the current word, use the triplet whose start_ms to end_ms range contains the playback time."
       },
       "VerseTimestamp": {
         "type": "object",
