@@ -8,6 +8,10 @@
 
 This limitation applies to Quran content in the Content API, not to User-related APIs. See the [Content APIs Quickstart](https://api-docs.quran.foundation/docs/quickstart/) for environment URLs and setup.
 
+## Legacy API Deprecation
+
+**Deprecated legacy hosts:** The unauthenticated `https://api.quran.com/api/v4/...` and `https://api.qurancdn.com/api/v4/...` endpoints are **deprecated** (emitting RFC 9745 `Deprecation` and RFC 8288 `Link` headers). All new and existing integrations should use Quran Foundation Content APIs at `https://apis.quran.foundation/content/api/v4` (pre-live: `https://apis-prelive.quran.foundation/content/api/v4`) with OAuth2 Client Credentials from [Developer Console](https://dev-console.quran.foundation). See the [Legacy API Migration Guide](https://api-docs.quran.foundation/docs/quickstart/migration/).
+
 ## OpenAPI Specifications
 
 - [Content APIs v4](https://api-docs.quran.foundation/openAPI/content/v4.json): Verses, chapters, translations, tafsirs, audio
@@ -45,7 +49,6 @@ This limitation applies to Quran content in the Content API, not to User-related
 - [Field Reference](https://api-docs.quran.foundation/docs/api/field-reference/)
 - [First Content API Call](https://api-docs.quran.foundation/docs/quickstart/first-api-call/)
 - [Manual Authentication for Content APIs](https://api-docs.quran.foundation/docs/quickstart/manual-authentication/)
-- [Migrate from api.quran.com to Quran Foundation Content APIs](https://api-docs.quran.foundation/docs/quickstart/migration/)
 - [Quran ID](https://api-docs.quran.foundation/docs/quran-id/)
 - [Token Management for Content APIs](https://api-docs.quran.foundation/docs/quickstart/token-management/)
 

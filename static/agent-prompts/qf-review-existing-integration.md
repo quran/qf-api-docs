@@ -24,10 +24,12 @@ Review checklist:
 - `.env.example` documents required runtime variables without real secrets.
 - Response handling covers success variations and common error status codes.
 - Every API call maps to an official docs page or OpenAPI path with the expected auth type and scopes.
+- No calls target the deprecated unauthenticated `https://api.quran.com/api/v4/...` or `https://api.qurancdn.com/api/v4/...` endpoints; Content API traffic uses authenticated Quran Foundation endpoints (`https://apis.quran.foundation/content/api/v4` or `https://apis-prelive.quran.foundation/content/api/v4`).
 - Raw endpoint calls are used only where the SDK lacks a dedicated helper and stay within the matching public/confidential runtime boundary; Content and Search remain server-side.
 
 Common findings:
 
+- Calling deprecated unauthenticated `api.quran.com` or `api.qurancdn.com` endpoints instead of authenticated Quran Foundation Content APIs (`https://apis.quran.foundation/content/api/v4`).
 - `@quranjs/api/server` imported into a browser component.
 - A public client that omits the PKCE verifier/challenge, or a confidential client that exchanges tokens in browser/mobile code.
 - Access tokens or refresh tokens stored in local storage.
@@ -50,3 +52,4 @@ Documentation to follow:
 - JavaScript SDK: https://api-docs.quran.foundation/docs/sdk/javascript/
 - Python SDK: https://api-docs.quran.foundation/docs/sdk/python/
 - API Reference: https://api-docs.quran.foundation/docs/api-reference/
+- Legacy API Migration Guide: https://api-docs.quran.foundation/docs/quickstart/migration/

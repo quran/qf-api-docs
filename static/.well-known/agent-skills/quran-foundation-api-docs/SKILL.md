@@ -64,6 +64,7 @@ description: Use when choosing Quran Foundation API families, authentication flo
 - iOS mobile OIDC guide: `https://api-docs.quran.foundation/docs/tutorials/oidc/mobile-apps/iOS/`
 - React Native OIDC guide: `https://api-docs.quran.foundation/docs/tutorials/oidc/mobile-apps/react-native/`
 - Content API quickstart: `https://api-docs.quran.foundation/docs/quickstart/`
+- Legacy API migration guide: `https://api-docs.quran.foundation/docs/quickstart/migration/`
 - Font rendering tutorial: `https://api-docs.quran.foundation/docs/tutorials/fonts/font-rendering/`
 - Page layout tutorial: `https://api-docs.quran.foundation/docs/tutorials/fonts/page-layout/`
 - Developer Console: `https://dev-console.quran.foundation/`
@@ -77,6 +78,7 @@ description: Use when choosing Quran Foundation API families, authentication flo
 - Prefer the most specific doc page for the endpoint in question, not just the docs home page.
 - Do not invent endpoints, scopes, parameters, headers, or response fields. Confirm them from the docs or OpenAPI.
 - Distinguish documentation URLs from API base URLs.
+- Treat unauthenticated `https://api.quran.com/api/v4/...` and `https://api.qurancdn.com/api/v4/...` endpoints as deprecated; direct developers to authenticated Quran Foundation Content APIs at `https://apis.quran.foundation/content/api/v4` (pre-live: `https://apis-prelive.quran.foundation/content/api/v4`) and the migration guide.
 - For auth questions, call out whether the answer belongs to OAuth2/OIDC or to an application API.
 - For setup questions, send developers to Developer Console to create or open an app, select the exact **Frontend or mobile app** or **Backend/server app** type, manage credentials and redirect URIs, and request permissions. Treat `/request-access` as a bridge to Console, not as a provisioning form.
 - For Quran font questions, choose between Unicode text rendering and page-based glyph rendering based on the user's display requirements.
@@ -102,6 +104,7 @@ description: Use when choosing Quran Foundation API families, authentication flo
 - "Existing JS SDK integration, add @quranjs/api" -> JavaScript SDK docs plus QF_JS_SDK_INTEGRATION_PROMPT_V1
 - "Python SDK, Python client, quran_foundation, quran-foundation-api, AI workflow in Python" -> Python SDK docs plus QF_PYTHON_SDK_INTEGRATION_PROMPT_V1
 - "Review an integration, check mistakes, secret exposure, SDK boundary" -> QF_REVIEW_EXISTING_INTEGRATION_PROMPT_V1 plus exact endpoint schemas
+- "api.quran.com, api.qurancdn.com, legacy API deprecation, migrate old API" -> Legacy API migration guide plus Content API quickstart
 - "Where should I start, what path should I follow, developer journey" -> Developer Journey
 - "API reference, endpoint lookup, endpoint docs, all APIs" -> API Reference first, then the exact API family page
 - "JavaScript SDK, TypeScript SDK, server/public imports, runtime split" -> JavaScript SDK docs
