@@ -136,6 +136,17 @@ Your backend may obtain content through Content Sync and refresh your app's devi
 
 Font files and Mushaf images obtained through Quran Foundation APIs or documented CDN URLs may be cached or bundled for use in your application if you maintain an active [Developer Console](https://dev-console.quran.foundation/projects) account and credit Quran Foundation somewhere reasonably accessible in your application or associated credits. The files may be distributed only as an integrated part of your application, not through your own API, asset package, standalone download, or similar offering. We recommend refreshing cached files and updating bundled copies when corrections are released. The [Developer Terms](/legal/developer-terms/) are the authoritative source for the full conditions.
 
+### Can I cache snapshots on my own server? {#can-i-cache-snapshots-on-my-own-server}
+
+Yes. Your own backend or proxy may keep a copy of a Content Sync snapshot if:
+
+- it serves only your own app's users, never a public mirror or download;
+- it refreshes the copy at least every 7 days, checking the snapshot's `ETag` with `If-None-Match`;
+- it replaces the copy when the data changes; and
+- you delete the copy if we ask.
+
+This rule covers your own server-side copy. Snapshot responses still return `Cache-Control: no-store`, which applies to intermediary and shared HTTP caches, so do not let those store snapshot responses. See [Get content resource snapshot](/docs/content_apis_versioned/resources-snapshot/) for `ETag` details and the [Developer Terms](/legal/developer-terms/) for the full storage conditions.
+
 ### What if a device has no internet connection for more than seven days?
 
 If a device has no internet connection for more than seven days, it may retain and continue using its previously synced Content Sync copy. You do not need to delete that content solely because the internet outage lasts longer than seven days. When internet connectivity returns, the application must perform a [next sync](/docs/tutorials/content-sync/getting-started#next-sync) as soon as Quran Foundation is reachable and apply all available changes. The requirement to sync at least every seven days applies when connectivity to Quran Foundation permits. See the [Developer Terms](/legal/developer-terms/) for the full storage conditions.
