@@ -39,6 +39,7 @@ Supported helpers:
 - `list_verse_media(params=None)`
 - `sync_resources(params=None)`
 - `get_resource_snapshot(resource_group, resource_id, params=None)`
+- `get_resource_snapshot_if_modified(resource_group, resource_id, *, if_none_match=None, params=None)`
 - `get_chapter_recitation_snapshot(audio_recitation_id, params=None)`
 - `get_word_by_word_translation_snapshot(word_by_word_translation_id, params=None)`
 - `get_word_by_word_transliteration_snapshot(word_by_word_transliteration_id, params=None)`
@@ -72,6 +73,24 @@ the `audio_segment` rows, before storing the final sync token. For incremental
 key. Do not depend on `source_record_id` or `data`, because either may be `None`
 for a delete. When `RESOURCE_INVALIDATE` is returned, replace the complete
 chapter-recitation snapshot.
+
+### Skip Unchanged Snapshots
+
+Snapshots can be large. To skip downloading one that has not changed, use
+`get_resource_snapshot_if_modified(...)` (`quran-foundation-api` 0.15.0 or
+later). It returns a `ResourceSnapshotResponse` with `body`, `etag`,
+`status_code`, and `not_modified`. Pass `if_none_match=None` (the default) when
+you have no stored copy yet, then store the returned `etag` with the snapshot
+and send it on the next fetch. When the snapshot is unchanged, the API answers
+`304 Not Modified`: `not_modified` is `True`, `body` is `None`, and your stored
+copy is still current. Keep your stored `etag` in that case, because a 304 may
+not include one. The existing snapshot helpers are unchanged.
+
+```python
+result = client.get_resource_snapshot_if_modified("quran_core", 1, if_none_match=stored_etag)
+if not result.not_modified:
+    save_snapshot(result.body["records"], etag=result.etag)
+```
 
 ### Canonical Quran Core
 
