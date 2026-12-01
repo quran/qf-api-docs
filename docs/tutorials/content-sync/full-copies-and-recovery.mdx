@@ -208,7 +208,8 @@ timing rows:
 All `timestamp_*` values and segment boundaries are milliseconds from the
 start of the chapter audio file. Each `segments` entry is
 `[word_index, start_ms, end_ms]`, where `word_index` is the 1-based position in
-the verse. `duration_ms` is the exact verse-window length
+the verse. Entries are in playback order, so a `word_index` can repeat when the
+reciter repeats a phrase (see the [FAQ](/docs/tutorials/faq#why-do-word-indexes-in-recitation-segments-repeat-or-go-backward)). `duration_ms` is the exact verse-window length
 (`timestamp_to - timestamp_from`); `duration` is the legacy whole-seconds
 compatibility value and can lose subsecond precision. Use `duration_ms` for
 calculations.
