@@ -34,7 +34,8 @@ test('does not describe a partial prelive dataset as the canonical Quran core', 
   assert.match(guide, /quran_core:1.*complete canonical Quran/);
   assert.match(guide, /all 114 surahs, 6,236 verses/);
   assert.match(guide, /not a partial two-surah resource/);
-  assert.match(guide, /use the complete production resource with approved production access/);
+  assert.match(guide, /use the complete production resource with your production Content credentials/);
+  assert.match(guide, /content\.sync\.read.*granted immediately in Developer Console with no manual approval wait/);
 });
 
 test('keeps pagination, snapshots, credentials, and checkpoints in the same environment', () => {

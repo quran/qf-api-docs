@@ -69,9 +69,11 @@ export default function DeveloperJourneyMap({ variant = "docs" }: Props) {
             <p className={styles.prerequisiteLabel}>Start here</p>
             <h3 className={styles.prerequisiteTitle}>Create your API app</h3>
             <p className={styles.prerequisiteText}>
-              Register your app to receive pre-live credentials, configure redirect
-              URIs, request scopes, and request production permissions when you
-              are ready.
+              Register your app to receive pre-live and production credentials
+              immediately (with default Production Content read permissions and
+              no approval wait), configure redirect URIs, and request additional
+              Production permissions such as Search or user-data User APIs when you need
+              them.
             </p>
           </div>
           <a

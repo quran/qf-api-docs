@@ -43,7 +43,7 @@ The main changes are the base URL and authentication model. The endpoints, query
 
 ## Migration Checklist
 
-1. Request Quran Foundation API access and store the credentials on your backend.
+1. Create a Backend/server app in [Developer Console](https://dev-console.quran.foundation/projects/new) and store the credentials on your backend. Default Production Content read permissions are granted immediately with no manual approval wait (full 114-surah dataset); pre-live is available for safe testing (Surahs 1–2 only). Manual Quran Foundation approval is only required for additional Production permissions such as Search, Analytics events, App State, or User APIs that access user data.
 2. Replace the deprecated `api.quran.com` or `api.qurancdn.com` base URL with the correct Quran Foundation Content API base URL.
 3. Add OAuth2 Client Credentials token retrieval with the Content scopes your app holds. A new Backend/server app holds [granular Content scopes](/docs/user_related_apis_versioned/scopes#granular-content-scopes) and requests the ones it calls (for example `content.quran.read`); existing credentials keep `content` and request `scope=content`.
 4. Cache the token and re-request it before expiry.

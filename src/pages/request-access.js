@@ -13,7 +13,7 @@ const journeySteps = [
     {
         title: 'Create your app',
         description:
-            'Add your app in Developer Console and get credentials for pre-live, our testing environment.',
+            'Add your app in Developer Console to get credentials for pre-live, our testing environment, and immediate default Production Content read access.',
         linkLabel: 'Open Developer Console',
         href: CREATE_APP_URL,
     },
@@ -34,7 +34,7 @@ const journeySteps = [
     {
         title: 'Request production access',
         description:
-            'Request the permissions your live app needs in Developer Console. Launch with production access once approved.',
+            'Default Production Content read permissions are available immediately with no approval wait. Request additional Production permissions (such as Search, Analytics events, App State, or User APIs that access user data) in Developer Console for Quran Foundation review.',
         linkLabel: 'Open Developer Console',
         href: DEVELOPER_CONSOLE_URL,
     },

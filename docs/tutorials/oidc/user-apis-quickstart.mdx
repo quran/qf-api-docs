@@ -81,7 +81,7 @@ const serverClient = createServerClient({
 const bookmarks = await serverClient.auth.v1.bookmarks.list({ first: 10 });
 ```
 
-This example explicitly uses pre-live so it matches a newly created Console app. After production permissions are granted, switch the credentials and both service URLs to production together. In production, add SDK `storage` so refreshed user sessions are persisted in your server-side session store. Continue with the [JavaScript SDK guide](/docs/sdk/javascript) for installation, runtime configuration, and endpoint-specific SDK examples.
+This example explicitly uses pre-live for safe testing. After your Production User API permissions are approved in Developer Console, switch the credentials and both service URLs to production together. In production, add SDK `storage` so refreshed user sessions are persisted in your server-side session store. Continue with the [JavaScript SDK guide](/docs/sdk/javascript) for installation, runtime configuration, and endpoint-specific SDK examples.
 
 ## First Raw HTTP Request
 
