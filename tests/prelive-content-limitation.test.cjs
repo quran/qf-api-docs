@@ -6,7 +6,7 @@ const { generateLlmsTxt } = require('../plugins/llms-txt-plugin');
 
 const root = path.join(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
-const wording = 'The prelive environment is for testing and development only. Its Quran content dataset includes only Al-Fatihah (surah 1) and Al-Baqarah (surah 2). Test content requests using these surahs. For the complete 114-surah Quran dataset, use the production environment — default Production Content read permissions are granted immediately when you create a Backend/server or API access only app in Developer Console, with no manual approval wait.';
+const wording = 'The prelive environment is for testing and development only. Its Quran content dataset includes only Al-Fatihah (surah 1) and Al-Baqarah (surah 2). Test content requests using these surahs. For the complete 114-surah Quran dataset, use the production environment — default Production Content read permissions are granted immediately when you create a Backend/server app in Developer Console, with no manual approval wait.';
 
 test('documents the same prelive Content API limitation at all four entry points', () => {
   const spec = JSON.parse(read('openAPI/content/v4.json'));

@@ -41,7 +41,7 @@ const client = createServerClient({
 const chapters = await client.content.v4.chapters.list();
 ```
 
-The explicit service URLs keep this example in pre-live for safe testing and development (Surahs 1–2 only). Default Production Content read permissions are granted immediately in Developer Console with no manual approval wait — when you are ready for the full 114-surah dataset, switch the credentials and both service URLs to production together (or omit `services` to use the SDK's production defaults). Additional Production permissions such as Search, Analytics events, App State, or User APIs still require manual QF approval.
+The explicit service URLs keep this example in pre-live for safe testing and development (Surahs 1–2 only). Default Production Content read permissions are granted immediately in Developer Console with no manual approval wait — when you are ready for the full 114-surah dataset, switch the credentials and both service URLs to production together (or omit `services` to use the SDK's production defaults). Additional Production permissions such as Search, Analytics events, App State, or User APIs that access user data still require manual Quran Foundation approval.
 
 ## Content Scopes
 

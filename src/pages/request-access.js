@@ -34,7 +34,7 @@ const journeySteps = [
     {
         title: 'Request production access',
         description:
-            'Default Production Content read permissions are available immediately with no approval wait. Request additional Production permissions (such as Search, Analytics events, App State, or User APIs) in Developer Console for QF review.',
+            'Default Production Content read permissions are available immediately with no approval wait. Request additional Production permissions (such as Search, Analytics events, App State, or User APIs that access user data) in Developer Console for Quran Foundation review.',
         linkLabel: 'Open Developer Console',
         href: DEVELOPER_CONSOLE_URL,
     },

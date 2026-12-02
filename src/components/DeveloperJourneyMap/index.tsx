@@ -72,7 +72,7 @@ export default function DeveloperJourneyMap({ variant = "docs" }: Props) {
               Register your app to receive pre-live and production credentials
               immediately (with default Production Content read permissions and
               no approval wait), configure redirect URIs, and request additional
-              Production permissions such as Search or User APIs when you need
+              Production permissions such as Search or user-data User APIs when you need
               them.
             </p>
           </div>

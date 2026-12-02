@@ -6,7 +6,7 @@
       "type": "skill-md",
       "description": "Use when choosing Quran Foundation API families, authentication flows, endpoints, SDK runtime boundaries, Developer Console onboarding, font rendering, or official integration references.",
       "url": "/.well-known/agent-skills/quran-foundation-api-docs/SKILL.md",
-      "digest": "sha256:1d1d86f3b92be8b113d2ab9ce9d3d71a5b3e6dd30074c74fdd0312e39eaf1c41"
+      "digest": "sha256:001d78bd19a16f608737482fd93faae5f14fd39fc64407eed06bdb2d2c2f1efa"
     }
   ]
 }
