@@ -26,9 +26,9 @@ We do not currently enforce fixed rate limits. If the API responds with HTTP `42
 
 ### Why is content unavailable for surahs 3–114 in prelive?
 
-**Prelive Content API limitation:** The prelive environment is for testing and development only. Its Quran content dataset includes only Al-Fatihah (surah 1) and Al-Baqarah (surah 2). Test content requests using these surahs. For the complete Quran dataset, use the production environment after production access is approved.
+**Prelive Content API limitation:** The prelive environment is for testing and development only. Its Quran content dataset includes only Al-Fatihah (surah 1) and Al-Baqarah (surah 2). Test content requests using these surahs. For the complete 114-surah Quran dataset, use the production environment — default Production Content read permissions are granted immediately when you create a Backend/server or API access only app in Developer Console, with no manual approval wait.
 
-This limitation applies to Quran content in the Content API, not to User-related APIs. See the [Content APIs Quickstart](/docs/quickstart/) for environment URLs and setup.
+This limitation applies to Quran content in the Content API, not to User-related APIs. Manual QF approval is only required for additional Production permissions (such as Search, Analytics events, App State, or User APIs). See the [Content APIs Quickstart](/docs/quickstart/) for environment URLs and setup.
 
 ### Why does the same request work in curl but fail in the browser?
 

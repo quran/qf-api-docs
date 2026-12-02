@@ -12,7 +12,7 @@ Use this when: You have a backend, worker, or cron job.
 Do not use this when: You only have browser or mobile code.  
 Backend required: Yes.  
 Allowed runtimes: Node.js, serverless functions, workers.  
-Required credentials: A **Backend/server app** from Developer Console, its pre-live `client_id`, and its one-time `client_secret`.<br />
+Required credentials: A **Backend/server app** from Developer Console, its `client_id`, and its one-time `client_secret` (pre-live for safe testing, or production immediately for default Content reads).<br />
 Minimal import: `@quranjs/api/server`.
 
 ## Install
@@ -41,7 +41,7 @@ const client = createServerClient({
 const chapters = await client.content.v4.chapters.list();
 ```
 
-The explicit service URLs keep a new Console app and its credentials in pre-live. After production permissions are granted, switch the credentials and both service URLs to production together.
+The explicit service URLs keep this example in pre-live for safe testing and development (Surahs 1–2 only). Default Production Content read permissions are granted immediately in Developer Console with no manual approval wait — when you are ready for the full 114-surah dataset, switch the credentials and both service URLs to production together (or omit `services` to use the SDK's production defaults). Additional Production permissions such as Search, Analytics events, App State, or User APIs still require manual QF approval.
 
 ## Content Scopes
 
@@ -66,4 +66,4 @@ For signed-in user post mutations, see [QuranReflect Posts](/docs/sdk/javascript
 
 ## Common Mistake
 
-Do not import `@quranjs/api/public` from backend code unless you are explicitly testing public-client behavior. The SDK has production defaults, so keep the pre-live `services` override while using a new Console app. Local maintainer testing instructions live in the SDK repo.
+Do not import `@quranjs/api/public` from backend code unless you are explicitly testing public-client behavior. The SDK has production defaults, so keep the pre-live `services` override while using pre-live credentials (never mix pre-live credentials with production hosts or vice versa). Local maintainer testing instructions live in the SDK repo.

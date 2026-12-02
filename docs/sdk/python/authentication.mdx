@@ -27,7 +27,7 @@ user_client = QuranClient(
 
 Request the app access token from trusted server-side code with `client_credentials()`. It always takes an explicit `scope`, and which scope to pass depends on your credentials. Check your app's approved permissions in Developer Console.
 
-A new Backend/server app is issued the [granular Content scopes](/docs/user_related_apis_versioned/scopes#granular-content-scopes) in place of `content`. Request the ones you call. `content_scopes` (release 0.12.0 or later) has a constant for each of the nine names, and `scope_string()` builds the value:
+A new Backend/server app is issued the [granular Content scopes](/docs/user_related_apis_versioned/scopes#granular-content-scopes) in place of `content` immediately in both pre-live (Surahs 1–2 only, for safe testing) and production (the full 114-surah dataset, with no manual approval wait). Manual QF approval is only required for additional Production permissions such as Search, Analytics events, App State, or User APIs. Request the ones you call. `content_scopes` (release 0.12.0 or later) has a constant for each of the nine names, and `scope_string()` builds the value:
 
 ```python
 from quran_foundation import QuranClient, content_scopes

@@ -39,6 +39,8 @@ If your project already uses `QURAN_CLIENT_ID` and `QURAN_CLIENT_SECRET`, that i
 
 The token is environment-specific. A prelive token will not work against production APIs, and a production token will not work against prelive APIs.
 
+Developer Console grants default Production Content read permissions (granular Content scopes for new Backend/server apps) immediately with no manual approval wait, giving access to the full 114-surah dataset. Use `prelive` for safe testing and development (Surahs 1–2 only). Manual QF approval is only required for additional Production permissions such as Search, Analytics events, App State, or User APIs.
+
 ## Token Request
 
 Request the access token from your backend with OAuth2 Client Credentials.

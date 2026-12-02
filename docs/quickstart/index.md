@@ -38,7 +38,7 @@ The examples below request `content.quran.read`, the scope `/chapters` needs. If
 :::info Quick Summary
 **Audience:** Backend teams, server-rendered apps, and web apps that proxy Content API calls through a server.
 
-**Prerequisites:** A **Backend/server app** from [Developer Console](https://dev-console.quran.foundation/projects), its pre-live `client_id`, and its one-time `client_secret`. **Frontend or mobile app** clients cannot use this Client Credentials flow because they do not have a client secret. New apps begin in pre-live, so use the pre-live credentials and endpoints below; move to production only after production permissions are approved.
+**Prerequisites:** A **Backend/server app** (or an **API access only** app) from [Developer Console](https://dev-console.quran.foundation/projects), its `client_id`, and its one-time `client_secret`. **Frontend or mobile app** clients cannot use this Client Credentials flow because they do not have a client secret. Developer Console provisions both pre-live and production credentials immediately: use pre-live for safe testing (Surahs 1–2 only), and use your production credentials right away for default Content read permissions (the full 114-surah dataset, with no manual approval wait). Manual QF approval is only required for additional Production permissions such as Search, Analytics events, App State, or User APIs.
 
 **Recommended path:** Use the official JS/TS SDK for JavaScript or TypeScript backends. Use raw HTTP for non-JS stacks or when you want to inspect the OAuth2 Client Credentials flow directly.
 
@@ -46,7 +46,7 @@ The examples below request `content.quran.read`, the scope `/chapters` needs. If
 :::
 
 :::note Prelive Content API limitation
-The prelive environment is for testing and development only. Its Quran content dataset includes only Al-Fatihah (surah 1) and Al-Baqarah (surah 2). Test content requests using these surahs. For the complete Quran dataset, use the production environment after production access is approved.
+The prelive environment is for testing and development only. Its Quran content dataset includes only Al-Fatihah (surah 1) and Al-Baqarah (surah 2). Test content requests using these surahs. For the complete 114-surah Quran dataset, use the production environment — default Production Content read permissions are granted immediately when you create a Backend/server or API access only app in Developer Console, with no manual approval wait.
 :::
 
 :::info Naming convention used in this quickstart
@@ -91,7 +91,7 @@ const client = createServerClient({
 const chapters = await client.content.v4.chapters.list();
 ```
 
-This example is for backend/server code because it uses `client_secret`, and it explicitly overrides the SDK's production defaults so a new Console app works in pre-live. `contentScopeMode: "granular"` needs `@quranjs/api` 3.17.0 or later and makes each call request the granular scope it needs, which is what a new Backend/server app holds. After production permissions are granted, switch the credentials, `gatewayUrl`, and `oauth2BaseUrl` to production together.
+This example is for backend/server code because it uses `client_secret`, and it explicitly overrides the SDK's production defaults to point at pre-live for safe testing and development (Surahs 1–2 only). `contentScopeMode: "granular"` needs `@quranjs/api` 3.17.0 or later and makes each call request the granular scope it needs, which is what a new Backend/server app holds. Default Production Content read permissions are granted immediately with no manual approval wait — when you are ready for the full 114-surah dataset, switch the credentials, `gatewayUrl`, and `oauth2BaseUrl` to production together (or omit `services` to use the SDK's production defaults). Manual QF approval is only required for additional Production permissions such as Search, Analytics events, App State, or User APIs.
 
 | SDK entrypoint | Use it for | Credentials and flow |
 | --- | --- | --- |

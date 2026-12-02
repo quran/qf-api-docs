@@ -45,7 +45,7 @@ export const apiClient = createServerClient({
 });
 ```
 
-Both clients explicitly use pre-live so they match a newly created Console app. After production permissions are granted, switch the frontend and backend Client IDs, the backend secret, and both service URLs to production together.
+Both clients explicitly use pre-live for safe development and testing. Default Production Content read permissions are granted immediately with no manual approval wait, while Production User API, Search, Analytics events, and App State scopes require manual QF approval in Developer Console. Once the additional Production scopes your app uses are approved, switch the frontend and backend Client IDs, the backend secret, and both service URLs to production together.
 
 ## Short Flow
 
