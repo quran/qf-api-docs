@@ -21275,7 +21275,7 @@
             "name": "tab",
             "required": false,
             "in": "query",
-            "description": "Feed view for Quran Reflect lessons and reflections. `feed` shows the personalized main feed, `trending` shows explore, `following` shows posts from followed users, and `qdc` returns promoted and moderator-reviewed posts. On tabs other than `qdc`, `languages` prioritizes selected languages but does not exclude other languages. With `qdc`, language selection limits the allowed languages; non-English selections include English as a fallback.",
+            "description": "Feed view for Quran Reflect lessons and reflections. `feed` shows the personalized main feed, `trending` shows explore, `following` shows posts from followed users, and `qdc` returns promoted and moderator-reviewed posts. On tabs other than `qdc`, `languages` prioritizes selected languages but does not exclude other languages. With `qdc`, language selection limits the allowed languages; non-English selections include English as a fallback unless `filter[strictLanguages]=true`.",
             "schema": {
               "enum": [
                 "newest",
@@ -21298,7 +21298,7 @@
             "name": "languages",
             "required": false,
             "in": "query",
-            "description": "Comma-separated Quran Reflect language IDs: Arabic `1`, English `2`, Spanish `3`, Bahasa Melayu `4`, Urdu `5`, Bahasa Indonesia `6`, French `7`, and Swahili `59`. On tabs other than `qdc`, selected languages are prioritized but other languages may still be returned. Use `tab=qdc&languages=2` to restrict QDC results to English; add `filter[postTypeIds]=1` to return reflections only. Non-English QDC selections include English as a fallback. These IDs are separate from Content API `/resources/languages` IDs.",
+            "description": "Comma-separated Quran Reflect language IDs: Arabic `1`, English `2`, Spanish `3`, Bahasa Melayu `4`, Urdu `5`, Bahasa Indonesia `6`, French `7`, and Swahili `59`. On tabs other than `qdc`, selected languages are prioritized but other languages may still be returned. Use `tab=qdc&languages=2` to restrict QDC results to English; add `filter[postTypeIds]=1` to return reflections only. Non-English QDC selections include English as a fallback unless `filter[strictLanguages]=true`. These IDs are separate from Content API `/resources/languages` IDs.",
             "style": "form",
             "explode": false,
             "schema": {
@@ -21464,6 +21464,17 @@
             "required": false,
             "in": "query",
             "description": "When `true`, return only verified Quran Reflect content in the lessons and reflections feed. Public ayah-by-ayah reads typically combine this with the documented Quran reference filters.",
+            "schema": {
+              "default": false,
+              "type": "boolean",
+              "example": true
+            }
+          },
+          {
+            "name": "filter[strictLanguages]",
+            "required": false,
+            "in": "query",
+            "description": "Only applies to `tab=qdc`. When `true`, returns only posts in the selected languages (the `languages` parameter, or, when it is omitted, the viewer's account language, or Arabic (`1`) for guests and viewers without one), ranks them equally so they are mixed together, and does not append English posts after them. Accepts `true` or `false`. Defaults to `false`, which keeps the English fallback.",
             "schema": {
               "default": false,
               "type": "boolean",
