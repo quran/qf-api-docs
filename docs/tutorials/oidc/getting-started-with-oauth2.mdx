@@ -129,7 +129,7 @@ Follow these requirements:
 - Validate state on callback, then exchange code + redirect_uri + code_verifier at POST {authBaseUrl}/oauth2/token.
 - For confidential clients, exchange and refresh tokens on the backend with client authentication.
 - Store refresh tokens securely and refresh access tokens once when they expire.
-- Offer "Sign in with a different account" by adding prompt=login to the authorization URL. On sign-out, clear the app session and use OpenID Connect logout ({authBaseUrl}/oauth2/sessions/logout with id_token_hint). The user stays signed in to Quran ID, so send prompt=login when they should choose another account.
+- Offer "Sign in with a different account" by adding qid_select_account=1 to the authorization URL (it shows an account chooser; prompt=select_account is not supported). On sign-out, clear the app session and use OpenID Connect logout ({authBaseUrl}/oauth2/sessions/logout with id_token_hint). The user stays signed in to Quran ID, so send qid_select_account=1 when they should choose another account.
 - Call User APIs through the backend or proxy with x-auth-token and x-client-id.
 - Never log authorization codes, code_verifier, access_token, refresh_token, id_token, or client_secret.
 
@@ -173,7 +173,9 @@ Use these docs:
 **Optional query params:**
 
 - `ui_locales=LANGUAGE_TAGS` (OIDC preference for the hosted login and consent UI)
-- `prompt=login` (always show the login form; see [Let users sign in with a different account](#sign-in-with-a-different-account))
+- `qid_select_account=1` (show an account chooser if the user is already signed in; see [Let users sign in with a different account](#sign-in-with-a-different-account))
+- `login_hint=EMAIL` (prefill the sign-in form; see [Suggest an account with `login_hint`](#login-hint))
+- `prompt=login` (always show the login form, for example to make the user sign in again)
 
 **Environment bases**
 
@@ -323,23 +325,43 @@ every other app that uses Quran ID share that session. When the same user starts
 sign-in again, Quran ID signs them in automatically with that account and skips
 the login form.
 
-Add `prompt=login` to the authorization URL when the user needs to see the
-login form, for example when they choose "Sign in with a different account" in
-your app. In the [authorization URL builder](#step-2-build-authorization-url-with-pkce)
-above, that is one more query parameter:
+Add `qid_select_account=1` to the authorization URL when the user should be
+able to choose an account, for example when they choose "Sign in with a
+different account" or "Switch account" in your app. In the
+[authorization URL builder](#step-2-build-authorization-url-with-pkce) above,
+that is one more query parameter:
 
 ```js
-params.set("prompt", "login"); // inside buildAuthorizationUrl, before returning the URL
+params.set("qid_select_account", "1"); // inside buildAuthorizationUrl, before returning the URL
 ```
 
-The user can then sign in with any account. That account becomes the Quran ID
-session for the whole browser, so Quran.com and other Quran ID apps will also
-use it. `select_account` is not supported.
+If the user is already signed in to Quran ID in that browser, Quran ID shows an
+account chooser instead of signing them in automatically:
+
+- **Continue as** signs in with the account that is already signed in.
+- **Use another account** signs that account out of Quran.com and other Quran
+  Foundation sites in that browser (the page tells the user), then shows the
+  sign-in form.
+
+If the user is not signed in, the sign-in form shows as usual. The account the
+user signs in with becomes the Quran ID session for the whole browser, so
+Quran.com and other Quran ID apps will also use it. The hosted consent page
+offers the same switch: "Not you? Use another account" signs the account out in
+the same way and shows the sign-in form.
+
+`prompt=select_account` is not supported; use `qid_select_account=1` instead.
+With `prompt=none` no page can be shown, so a request that needs the chooser
+returns `error=account_selection_required` to your redirect URI. Start an
+interactive sign-in when you get that error (or `login_required`).
+
+Use `prompt=login` only when your app needs the user to sign in again, for
+example before a sensitive action. It always shows the sign-in form, without a
+"Continue as" option.
 
 Signing the user out of your app does not sign them out of Quran ID. The user
 stays signed in to Quran ID and Quran.com, so the next sign-in is automatic.
-Send `prompt=login` on that sign-in if the user should be able to choose another
-account.
+Send `qid_select_account=1` on that sign-in if the user should be able to choose
+another account.
 
 On sign-out, clear your app's session and use
 [OpenID Connect logout](/docs/oauth2_apis_versioned/1.0.0/revoke-oidc-session)
@@ -350,6 +372,22 @@ the [example integration](/docs/tutorials/oidc/example-integration#4-logout-with
 OpenID Connect logout currently returns the user to your app without ending
 their Quran ID session. Keep using it on sign-out; it will end the Quran ID
 session in a future update.
+:::
+
+#### Suggest an account with `login_hint` {#login-hint}
+
+If your app knows which account the user wants, send its email address as
+`login_hint`. Quran ID prefills the email field on the sign-in form.
+
+If the browser is signed in to a different account than the `login_hint`
+email, Quran ID shows the account chooser, even without `qid_select_account`.
+The comparison ignores letter case but is otherwise exact, so an alias of the
+same mailbox (for example `name+app@example.com`) counts as a different account.
+
+:::note
+This changes how an existing `login_hint` behaves. Quran ID used to sign the
+user in with the browser's account when the hint named a different one. If your
+app sends `login_hint`, expect the account chooser in that case.
 :::
 
 ---
@@ -760,7 +798,7 @@ def refresh_access_token(refresh_token: str):
 - Token storage: Store `refresh_token` securely; rotate if compromised.
 - Browser-origin policy: Direct browser calls to User APIs require the calling origin to be allowlisted by the target service. If your origin is not allowlisted, call the API from your backend instead.
 - Clock skew: Ensure system time is correct (e.g., via NTP) to avoid `invalid_grant` due to time drift.
-- Account switching: Clearing only your app's session leaves the user signed in to Quran ID, so the next sign-in is automatic. Send `prompt=login` when the user should choose an account. See [Let users sign in with a different account](#sign-in-with-a-different-account).
+- Account switching: Clearing only your app's session leaves the user signed in to Quran ID, so the next sign-in is automatic. Send `qid_select_account=1` when the user should choose an account. See [Let users sign in with a different account](#sign-in-with-a-different-account).
 
 > Do not mix tokens across environments. A token from Pre-Production will not work on Production, and vice versa.
 
@@ -832,7 +870,7 @@ This usually means you're using some variant of the **public client** token exch
 
 ### Why does sign-in skip the login form and use the same account?
 
-The user is still signed in to Quran ID in that browser (signing out of your app does not sign them out of Quran ID), so Quran ID signs them in again automatically. To show the login form so they can use a different account, add `prompt=login` to the authorization URL. See [Let users sign in with a different account](#sign-in-with-a-different-account).
+The user is still signed in to Quran ID in that browser (signing out of your app does not sign them out of Quran ID), so Quran ID signs them in again automatically. To let them continue or use a different account, add `qid_select_account=1` to the authorization URL, which shows an account chooser. See [Let users sign in with a different account](#sign-in-with-a-different-account).
 
 ### How do I link Quran Foundation users to my own app's data?
 

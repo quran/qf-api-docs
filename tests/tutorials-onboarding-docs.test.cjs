@@ -144,14 +144,17 @@ test('OAuth2 tutorial documents hosted authorization UI localization', () => {
   assert.doesNotMatch(tutorial, /localhost|quran-oauth2-client-example/);
 });
 
-test('OAuth2 tutorial documents prompt=login for account switching', () => {
+test('OAuth2 tutorial documents qid_select_account for account switching', () => {
   const tutorial = readDoc('tutorials/oidc/getting-started-with-oauth2.mdx');
 
   assert.match(tutorial, /### Let users sign in with a different account \{#sign-in-with-a-different-account\}/);
-  assert.match(tutorial, /`prompt=login` \(always show the login form/);
-  assert.match(tutorial, /`select_account` is not supported/);
+  assert.match(tutorial, /`qid_select_account=1` \(show an account chooser/);
+  assert.match(tutorial, /`prompt=select_account` is not supported/);
+  assert.match(tutorial, /account_selection_required/);
+  assert.match(tutorial, /`login_hint=EMAIL` \(prefill the sign-in form/);
   assert.match(tutorial, /\/oauth2\/sessions\/logout/);
-  assert.match(tutorial, /Offer "Sign in with a different account" by adding prompt=login/);
+  assert.match(tutorial, /Offer "Sign in with a different account" by adding qid_select_account=1/);
+  assert.doesNotMatch(tutorial, /different account[^.\n]*prompt=login/);
   assert.ok((tutorial.match(/\]\(#sign-in-with-a-different-account\)/g) || []).length >= 3);
 });
 
