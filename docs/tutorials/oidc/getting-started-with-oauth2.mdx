@@ -338,7 +338,8 @@ params.set("qid_select_account", "1"); // inside buildAuthorizationUrl, before r
 If the user is already signed in to Quran ID in that browser, Quran ID shows an
 account chooser instead of signing them in automatically:
 
-- **Continue as** signs in with the account that is already signed in.
+- **Continue**, shown with the signed-in account's name and email, signs in
+  with that account.
 - **Use another account** shows the sign-in form. The current account stays
   signed in until the user finishes signing in with another account. It is
   then signed out of Quran.com and Quran ID in that browser (a note on the
@@ -357,8 +358,8 @@ returns `error=account_selection_required` to your redirect URI. Start an
 interactive sign-in when you get that error (or `login_required`).
 
 Use `prompt=login` only when your app needs the user to sign in again, for
-example before a sensitive action. It always shows the sign-in form, without a
-"Continue as" option.
+example before a sensitive action. It always shows the sign-in form, without the
+account chooser.
 
 On sign-out, clear your app's session and use
 [OpenID Connect logout](/docs/oauth2_apis_versioned/1.0.0/revoke-oidc-session)
