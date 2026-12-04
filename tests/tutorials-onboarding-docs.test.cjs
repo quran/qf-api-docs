@@ -153,6 +153,8 @@ test('OAuth2 tutorial documents qid_select_account for account switching', () =>
   assert.match(tutorial, /account_selection_required/);
   assert.match(tutorial, /`login_hint=EMAIL` \(prefill the sign-in form/);
   assert.match(tutorial, /\/oauth2\/sessions\/logout/);
+  assert.match(tutorial, /ends the Quran ID session in that\s+browser/);
+  assert.doesNotMatch(tutorial, /without ending\s+their Quran ID session/);
   assert.match(tutorial, /Offer "Sign in with a different account" by adding qid_select_account=1/);
   assert.doesNotMatch(tutorial, /different account[^.\n]*prompt=login/);
   assert.ok((tutorial.match(/\]\(#sign-in-with-a-different-account\)/g) || []).length >= 3);
