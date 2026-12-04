@@ -129,7 +129,7 @@ Follow these requirements:
 - Validate state on callback, then exchange code + redirect_uri + code_verifier at POST {authBaseUrl}/oauth2/token.
 - For confidential clients, exchange and refresh tokens on the backend with client authentication.
 - Store refresh tokens securely and refresh access tokens once when they expire.
-- Offer "Sign in with a different account" by adding qid_select_account=1 to the authorization URL (it shows an account chooser; prompt=select_account is not supported). On sign-out, clear the app session and use OpenID Connect logout ({authBaseUrl}/oauth2/sessions/logout with id_token_hint). The user stays signed in to Quran ID, so send qid_select_account=1 when they should choose another account.
+- Offer "Sign in with a different account" by adding qid_select_account=1 to the authorization URL (it shows an account chooser; prompt=select_account is not supported). On sign-out, clear the app session and use OpenID Connect logout ({authBaseUrl}/oauth2/sessions/logout with id_token_hint and a registered post_logout_redirect_uri). It also ends the Quran ID session in that browser, so the next sign-in shows the sign-in form.
 - Call User APIs through the backend or proxy with x-auth-token and x-client-id.
 - Never log authorization codes, code_verifier, access_token, refresh_token, id_token, or client_secret.
 
@@ -339,15 +339,17 @@ If the user is already signed in to Quran ID in that browser, Quran ID shows an
 account chooser instead of signing them in automatically:
 
 - **Continue as** signs in with the account that is already signed in.
-- **Use another account** signs that account out of Quran.com and other Quran
-  Foundation sites in that browser (the page tells the user), then shows the
-  sign-in form.
+- **Use another account** shows the sign-in form. The current account stays
+  signed in until the user finishes signing in with another account. It is
+  then signed out of Quran.com and Quran ID in that browser (the page tells the
+  user). If the user cancels, the current account stays signed in.
 
 If the user is not signed in, the sign-in form shows as usual. The account the
 user signs in with becomes the Quran ID session for the whole browser, so
 Quran.com and other Quran ID apps will also use it. The hosted consent page
-offers the same switch: "Not you? Use another account" signs the account out in
-the same way and shows the sign-in form.
+also offers a switch: "Not you? Use another account" signs the account out of
+Quran.com and Quran ID in that browser when it is clicked, then shows the
+sign-in form.
 
 `prompt=select_account` is not supported; use `qid_select_account=1` instead.
 With `prompt=none` no page can be shown, so a request that needs the chooser
@@ -358,21 +360,23 @@ Use `prompt=login` only when your app needs the user to sign in again, for
 example before a sensitive action. It always shows the sign-in form, without a
 "Continue as" option.
 
-Signing the user out of your app does not sign them out of Quran ID. The user
-stays signed in to Quran ID and Quran.com, so the next sign-in is automatic.
-Send `qid_select_account=1` on that sign-in if the user should be able to choose
-another account.
-
 On sign-out, clear your app's session and use
 [OpenID Connect logout](/docs/oauth2_apis_versioned/1.0.0/revoke-oidc-session)
-(`/oauth2/sessions/logout` with the user's `id_token` as `id_token_hint`, as in
+(`/oauth2/sessions/logout` with the user's `id_token` as `id_token_hint` and a
+registered `post_logout_redirect_uri`, as in
 the [example integration](/docs/tutorials/oidc/example-integration#4-logout-with-redirect)).
+OpenID Connect logout for the user's session ends the Quran ID session in that
+browser, and signing out of Quran.com does the same. After that, the next
+authorization request shows the sign-in form instead of signing the user in
+automatically, and a `prompt=none` request returns `error=login_required`.
+Clearing only your app's session does not sign the user out of Quran ID.
 
-:::note
-OpenID Connect logout currently returns the user to your app without ending
-their Quran ID session. Keep using it on sign-out; it will end the Quran ID
-session in a future update.
-:::
+If the `id_token_hint` is for a different account or session than the one
+signed in on that browser, a logout with `post_logout_redirect_uri` does not
+sign that browser out. A logout without `post_logout_redirect_uri` shows the
+Quran ID signed-out page and ends the session in that browser. Always send the
+`id_token_hint` of the account your app signed in, together with a registered
+`post_logout_redirect_uri`.
 
 #### Suggest an account with `login_hint` {#login-hint}
 
@@ -798,7 +802,7 @@ def refresh_access_token(refresh_token: str):
 - Token storage: Store `refresh_token` securely; rotate if compromised.
 - Browser-origin policy: Direct browser calls to User APIs require the calling origin to be allowlisted by the target service. If your origin is not allowlisted, call the API from your backend instead.
 - Clock skew: Ensure system time is correct (e.g., via NTP) to avoid `invalid_grant` due to time drift.
-- Account switching: Clearing only your app's session leaves the user signed in to Quran ID, so the next sign-in is automatic. Send `qid_select_account=1` when the user should choose an account. See [Let users sign in with a different account](#sign-in-with-a-different-account).
+- Account switching: Clearing only your app's session leaves the user signed in to Quran ID, so the next sign-in is automatic. OpenID Connect logout also ends the Quran ID session in that browser. Send `qid_select_account=1` when the user should choose an account. See [Let users sign in with a different account](#sign-in-with-a-different-account).
 
 > Do not mix tokens across environments. A token from Pre-Production will not work on Production, and vice versa.
 
@@ -870,7 +874,7 @@ This usually means you're using some variant of the **public client** token exch
 
 ### Why does sign-in skip the login form and use the same account?
 
-The user is still signed in to Quran ID in that browser (signing out of your app does not sign them out of Quran ID), so Quran ID signs them in again automatically. To let them continue or use a different account, add `qid_select_account=1` to the authorization URL, which shows an account chooser. See [Let users sign in with a different account](#sign-in-with-a-different-account).
+The user is still signed in to Quran ID in that browser (clearing only your app's session does not sign them out of Quran ID; OpenID Connect logout does), so Quran ID signs them in again automatically. To let them continue or use a different account, add `qid_select_account=1` to the authorization URL, which shows an account chooser. See [Let users sign in with a different account](#sign-in-with-a-different-account).
 
 ### How do I link Quran Foundation users to my own app's data?
 
