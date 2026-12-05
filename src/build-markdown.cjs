@@ -464,27 +464,26 @@ function isSchemaItem(node) {
 }
 
 function renderSchemaItem(node, context) {
-  const indent = "  ".repeat(context.schemaDepth || 0);
-  const rendered = cleanupMarkdown(
-    renderNodes(getChildren(node) || [], {
-      ...context,
-      schemaDepth: (context.schemaDepth || 0) + 1,
-    }),
-  );
+  const rendered = cleanupMarkdown(renderNodes(getChildren(node) || [], context));
   if (!rendered) {
     return "";
   }
   const lines = rendered
     .split("\n")
-    .map((line) => line.replace(/[ \t]+/g, " ").trim())
+    .map((line) => {
+      const match = line.match(/^([ \t]*)(.*)$/);
+      const leadingIndent = match ? match[1].replace(/\t/g, "  ") : "";
+      const body = match ? match[2].replace(/[ \t]+/g, " ").trimEnd() : "";
+      return body ? `${leadingIndent}${body}` : "";
+    })
     .filter(Boolean);
   if (lines.length === 0) {
     return "";
   }
   const [first, ...rest] = lines;
   const normalizedFirst = first.startsWith("- ") ? first : `- ${first}`;
-  const formattedRest = rest.map((line) => `${indent}  ${line}`);
-  return `${indent}${normalizedFirst}\n${formattedRest.length ? `${formattedRest.join("\n")}\n` : ""}`;
+  const formattedRest = rest.map((line) => `  ${line}`);
+  return `${normalizedFirst}\n${formattedRest.length ? `${formattedRest.join("\n")}\n` : ""}`;
 }
 
 function renderParamsTable(paramItems, context) {

@@ -9,6 +9,12 @@ description: "Read verses by key, range, chapter, page, juz, hizb, rub, manzil, 
 import os
 from quran_foundation import QuranClient
 
+:::note Package version
+
+Passing `client_secret` for automatic thread-safe token caching and `content_scope_mode` requires `quran-foundation-api >= 0.17.0`. Omit `content_scope_mode` to auto-narrow from `"legacy"` to `"granular"` when needed, or pass `content_scope_mode="granular"` explicitly for new Backend/server apps.
+
+:::
+
 client = QuranClient(
     client_id=os.environ["QF_CLIENT_ID"],
     client_secret=os.environ["QF_CLIENT_SECRET"],
@@ -31,9 +37,15 @@ When `words=True`, each word object can include a relative `audio_url` such as `
 ```python
 from urllib.parse import urljoin
 
-verse = client.get_verse_by_key("1:1", words=True, word_fields="audio_url,location")
+verse = client.get_verse_by_key("1:1", words=True, params={"word_fields": "audio_url,location"})
 first_word = verse["verse"]["words"][0]
-word_audio_url = urljoin("https://audio.qurancdn.com/", first_word["audio_url"].lstrip("/"))
+raw_audio_url = first_word["audio_url"]
+if raw_audio_url.startswith(("http://", "https://")):
+    word_audio_url = raw_audio_url
+elif raw_audio_url.startswith("//"):
+    word_audio_url = f"https:{raw_audio_url}"
+else:
+    word_audio_url = urljoin("https://audio.qurancdn.com/", raw_audio_url.lstrip("/"))
 ```
 
 For chapter and ayah-by-ayah recitation CDN resolution, see the [Python Audio API guide](/docs/sdk/python/audio).

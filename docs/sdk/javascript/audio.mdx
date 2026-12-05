@@ -35,9 +35,9 @@ const client = createServerClient({
 
 | Use case | Fetch from | Returned shape | Notes |
 | --- | --- | --- | --- |
-| Single-word pronunciation | `word.audioUrl` from the [Verses API](/docs/sdk/javascript/verses) | Relative `wbw/...` asset path | Resolve relative paths against `https://audio.qurancdn.com/` before playing them in the browser. |
-| Chapter playback | `client.content.v4.audio.chapterRecitation` | Absolute chapter recitation URL (`audioUrl`) | Use this for continuous chapter playback (typically hosted on `https://download.quranicaudio.com/`). |
-| Ayah playback with timing | `client.content.v4.audio.verseRecitation` | Raw `url` plus SDK-normalized `audioUrl` and optional timing metadata | Use this for ayah recitations and highlighting. In raw Content API responses, resolve relative `url` paths against `https://verses.quran.foundation/`. This is distinct from `word.audioUrl`. |
+| Single-word pronunciation | `word.audioUrl` from the [Verses API](/docs/sdk/javascript/verses) | Relative `wbw/...` asset path | Use `http://`/`https://` URLs as-is, prepend `https:` for protocol-relative `//...` URLs, and resolve relative paths against `https://audio.qurancdn.com/` before playing them in the browser. |
+| Chapter playback | `client.content.v4.audio.chapterRecitation` | Absolute chapter recitation URL (`audioUrl`) | Use this for continuous chapter playback (`http://`/`https://` URLs directly, typically on `https://download.quranicaudio.com/`, or prepend `https:` if protocol-relative `//...`). |
+| Ayah playback with timing | `client.content.v4.audio.verseRecitation` | Raw `url` plus SDK-normalized `audioUrl` and optional timing metadata | Use this for ayah recitations and highlighting. In raw Content API responses (`url`), use `http://`/`https://` URLs as-is, prepend `https:` to protocol-relative `//...` URLs (for example `//mirrors.quranicaudio.com/...`), and resolve relative paths against `https://verses.quran.foundation/`. This is distinct from `word.audioUrl`. |
 
 ## Find the Correct Audio Resource ID
 
@@ -140,8 +140,8 @@ Both helpers return an object with `audioFiles` and `pagination`. Every item in 
 | Field | Meaning |
 | --- | --- |
 | `verseKey` | Verse key in `chapter:verse` format. |
-| `url` | Original relative or absolute URL returned by the Content API. In raw Content API responses, resolve relative paths (for example `Alafasy/mp3/001001.mp3`) against `https://verses.quran.foundation/`, or use absolute `https://` URLs as-is. |
-| `audioUrl` | Absolute playback URL normalized by the SDK (prepends `https://verses.quran.com/` when `url` is relative; preserves absolute `http(s)://` URLs as-is). |
+| `url` | Original relative, protocol-relative, or absolute URL returned by the Content API. In raw Content API responses, use `http://`/`https://` URLs as-is, prepend `https:` when `url` starts with `//` (for example `//mirrors.quranicaudio.com/...`), and resolve relative paths (for example `Alafasy/mp3/001001.mp3`) against `https://verses.quran.foundation/`. |
+| `audioUrl` | Absolute playback URL normalized by the SDK (prepends `https://verses.quran.com/` when `url` does not start with `http://`/`https://`; preserves `http(s)://` URLs as-is — if raw `url` starts with `//`, use `"https:" + url` directly). |
 | `id`, `chapterId`, `segments`, `format` | Optional fields when requested and available. |
 
 Request optional ayah fields with the `fields` option:
@@ -173,6 +173,6 @@ Audio returned by the APIs is Quran Foundation Content. Review the [Quran Founda
 
 Do not assume audio is browser-safe just because the final result is a media URL. The API request still uses server credentials.
 
-Also do not append `word.audioUrl` or relative ayah recitation `url` paths to `/content/api/v4`. Word-by-word and recitation audio files are public CDN assets (`https://audio.qurancdn.com/` for `word.audioUrl`, and `https://verses.quran.foundation/` for relative ayah `url` paths in raw API responses), not authenticated Content API endpoints.
+Also do not append `word.audioUrl` or relative ayah recitation `url` paths to `/content/api/v4`. Word-by-word and recitation audio files are public CDN assets (use `http://`/`https://` as-is, prepend `https:` for protocol-relative `//...` URLs, and resolve relative paths against `https://audio.qurancdn.com/` for `word.audioUrl` or `https://verses.quran.foundation/` for ayah `url` paths in raw API responses), not authenticated Content API endpoints.
 
 Do not pass a chapter `reciterId` to an ayah `verseRecitation` helper, or an ayah `recitationId` to a chapter `chapterRecitation` helper.

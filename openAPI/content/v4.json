@@ -9629,7 +9629,7 @@
           "Audio"
         ],
         "summary": "Get list of Audio files of single recitation",
-        "description": "Get list of AudioFile for a single ayah-by-ayah recitation. Use a `recitation_id` from [/resources/recitations](/docs/content_apis_versioned/recitations). Do not use chapter-reciter IDs from [/resources/chapter_reciters](/docs/content_apis_versioned/chapter-reciters) here.\n\nYou can also include more fields of audio files using `fields` query string.\n\nIf a returned audio file `url` is a relative path (for example `Alafasy/mp3/001001.mp3` or `AbdulBaset/Mujawwad/mp3/001001.mp3`), resolve it against `https://verses.quran.foundation/`; use absolute `https://` URLs as-is. Do not append audio paths to `/content/api/v4`.",
+        "description": "Get list of AudioFile for a single ayah-by-ayah recitation. Use a `recitation_id` from [/resources/recitations](/docs/content_apis_versioned/recitations). Do not use chapter-reciter IDs from [/resources/chapter_reciters](/docs/content_apis_versioned/chapter-reciters) here.\n\nYou can also include more fields of audio files using `fields` query string.\n\nResolve returned audio file `url` values by form: use absolute `http://` or `https://` URLs as-is, prepend `https:` to protocol-relative URLs (`//...`, for example `//mirrors.quranicaudio.com/...`), and resolve relative paths (for example `Alafasy/mp3/001001.mp3` or `AbdulBaset/Mujawwad/mp3/001001.mp3`) against `https://verses.quran.foundation/`. Do not append audio paths to `/content/api/v4`.",
         "operationId": "recitation-audio-files",
         "parameters": [
           {
@@ -11468,7 +11468,7 @@
           "Audio"
         ],
         "summary": "Get Ayah recitations for specific Surah",
-        "description": "Returns per-verse audio file URLs for the chapter. Response includes a `pagination` object.\n\nIf a returned audio file `url` is a relative path (for example `Alafasy/mp3/001001.mp3` or `AbdulBaset/Mujawwad/mp3/001001.mp3`), resolve it against `https://verses.quran.foundation/`; use absolute `https://` URLs as-is. Do not append audio paths to `/content/api/v4`.",
+        "description": "Returns per-verse audio file URLs for the chapter. Response includes a `pagination` object.\n\nResolve returned audio file `url` values by form: use absolute `http://` or `https://` URLs as-is, prepend `https:` to protocol-relative URLs (`//...`, for example `//mirrors.quranicaudio.com/...`), and resolve relative paths (for example `Alafasy/mp3/001001.mp3` or `AbdulBaset/Mujawwad/mp3/001001.mp3`) against `https://verses.quran.foundation/`. Do not append audio paths to `/content/api/v4`.",
         "operationId": "list-surah-recitation",
         "parameters": [
           {
@@ -11714,7 +11714,7 @@
           "Audio"
         ],
         "summary": "Get Ayah recitations for specific Juz",
-        "description": "Get list of ayah AudioFile for a juz.\n\nIf a returned audio file `url` is a relative path (for example `Alafasy/mp3/001001.mp3` or `AbdulBaset/Mujawwad/mp3/001001.mp3`), resolve it against `https://verses.quran.foundation/`; use absolute `https://` URLs as-is. Do not append audio paths to `/content/api/v4`.",
+        "description": "Get list of ayah AudioFile for a juz.\n\nResolve returned audio file `url` values by form: use absolute `http://` or `https://` URLs as-is, prepend `https:` to protocol-relative URLs (`//...`, for example `//mirrors.quranicaudio.com/...`), and resolve relative paths (for example `Alafasy/mp3/001001.mp3` or `AbdulBaset/Mujawwad/mp3/001001.mp3`) against `https://verses.quran.foundation/`. Do not append audio paths to `/content/api/v4`.",
         "operationId": "list-juz-recitation",
         "parameters": [
           {
@@ -11946,7 +11946,7 @@
           "Audio"
         ],
         "summary": "Get Ayah recitations for specific Madani Mushaf page",
-        "description": "Get list of ayah AudioFile for a Madani Mushaf page.\n\nIf a returned audio file `url` is a relative path (for example `Alafasy/mp3/001001.mp3` or `AbdulBaset/Mujawwad/mp3/001001.mp3`), resolve it against `https://verses.quran.foundation/`; use absolute `https://` URLs as-is. Do not append audio paths to `/content/api/v4`.",
+        "description": "Get list of ayah AudioFile for a Madani Mushaf page.\n\nResolve returned audio file `url` values by form: use absolute `http://` or `https://` URLs as-is, prepend `https:` to protocol-relative URLs (`//...`, for example `//mirrors.quranicaudio.com/...`), and resolve relative paths (for example `Alafasy/mp3/001001.mp3` or `AbdulBaset/Mujawwad/mp3/001001.mp3`) against `https://verses.quran.foundation/`. Do not append audio paths to `/content/api/v4`.",
         "operationId": "list-page-recitation",
         "parameters": [
           {
@@ -12178,7 +12178,7 @@
           "Audio"
         ],
         "summary": "Get Ayah recitations for specific Rub el Hizb",
-        "description": "Get list of ayah AudioFile for a Rub el Hizb.\n\nIf a returned audio file `url` is a relative path (for example `Alafasy/mp3/001001.mp3` or `AbdulBaset/Mujawwad/mp3/001001.mp3`), resolve it against `https://verses.quran.foundation/`; use absolute `https://` URLs as-is. Do not append audio paths to `/content/api/v4`.",
+        "description": "Get list of ayah AudioFile for a Rub el Hizb.\n\nResolve returned audio file `url` values by form: use absolute `http://` or `https://` URLs as-is, prepend `https:` to protocol-relative URLs (`//...`, for example `//mirrors.quranicaudio.com/...`), and resolve relative paths (for example `Alafasy/mp3/001001.mp3` or `AbdulBaset/Mujawwad/mp3/001001.mp3`) against `https://verses.quran.foundation/`. Do not append audio paths to `/content/api/v4`.",
         "operationId": "list-rub-el-hizb-recitation",
         "parameters": [
           {
@@ -12410,7 +12410,7 @@
           "Audio"
         ],
         "summary": "Get Ayah recitations for specific Hizb",
-        "description": "Get list of ayah AudioFile for a Hizb.\n\nIf a returned audio file `url` is a relative path (for example `Alafasy/mp3/001001.mp3` or `AbdulBaset/Mujawwad/mp3/001001.mp3`), resolve it against `https://verses.quran.foundation/`; use absolute `https://` URLs as-is. Do not append audio paths to `/content/api/v4`.",
+        "description": "Get list of ayah AudioFile for a Hizb.\n\nResolve returned audio file `url` values by form: use absolute `http://` or `https://` URLs as-is, prepend `https:` to protocol-relative URLs (`//...`, for example `//mirrors.quranicaudio.com/...`), and resolve relative paths (for example `Alafasy/mp3/001001.mp3` or `AbdulBaset/Mujawwad/mp3/001001.mp3`) against `https://verses.quran.foundation/`. Do not append audio paths to `/content/api/v4`.",
         "operationId": "list-hizb-recitation",
         "parameters": [
           {
@@ -12642,7 +12642,7 @@
           "Audio"
         ],
         "summary": "Get Ayah recitations for specific Ayah",
-        "description": "Get list of ayah AudioFile for a specific Ayah.\n\nIf a returned audio file `url` is a relative path (for example `Alafasy/mp3/001001.mp3` or `AbdulBaset/Mujawwad/mp3/001001.mp3`), resolve it against `https://verses.quran.foundation/`; use absolute `https://` URLs as-is. Do not append audio paths to `/content/api/v4`.",
+        "description": "Get list of ayah AudioFile for a specific Ayah.\n\nResolve returned audio file `url` values by form: use absolute `http://` or `https://` URLs as-is, prepend `https:` to protocol-relative URLs (`//...`, for example `//mirrors.quranicaudio.com/...`), and resolve relative paths (for example `Alafasy/mp3/001001.mp3` or `AbdulBaset/Mujawwad/mp3/001001.mp3`) against `https://verses.quran.foundation/`. Do not append audio paths to `/content/api/v4`.",
         "operationId": "list-ayah-recitation",
         "parameters": [
           {
@@ -14936,7 +14936,7 @@
           "Audio"
         ],
         "summary": "Get Ayah recitations for specific Manzil",
-        "description": "Get list of ayah recitations for a Manzil.\n\nIf a returned audio file `url` is a relative path (for example `Alafasy/mp3/001001.mp3` or `AbdulBaset/Mujawwad/mp3/001001.mp3`), resolve it against `https://verses.quran.foundation/`; use absolute `https://` URLs as-is. Do not append audio paths to `/content/api/v4`.",
+        "description": "Get list of ayah recitations for a Manzil.\n\nResolve returned audio file `url` values by form: use absolute `http://` or `https://` URLs as-is, prepend `https:` to protocol-relative URLs (`//...`, for example `//mirrors.quranicaudio.com/...`), and resolve relative paths (for example `Alafasy/mp3/001001.mp3` or `AbdulBaset/Mujawwad/mp3/001001.mp3`) against `https://verses.quran.foundation/`. Do not append audio paths to `/content/api/v4`.",
         "operationId": "list-manzil-recitation",
         "parameters": [
           {
@@ -15160,7 +15160,7 @@
           "Audio"
         ],
         "summary": "Get Ayah recitations for specific Ruku",
-        "description": "Get list of ayah recitations for a Ruku.\n\nIf a returned audio file `url` is a relative path (for example `Alafasy/mp3/001001.mp3` or `AbdulBaset/Mujawwad/mp3/001001.mp3`), resolve it against `https://verses.quran.foundation/`; use absolute `https://` URLs as-is. Do not append audio paths to `/content/api/v4`.",
+        "description": "Get list of ayah recitations for a Ruku.\n\nResolve returned audio file `url` values by form: use absolute `http://` or `https://` URLs as-is, prepend `https:` to protocol-relative URLs (`//...`, for example `//mirrors.quranicaudio.com/...`), and resolve relative paths (for example `Alafasy/mp3/001001.mp3` or `AbdulBaset/Mujawwad/mp3/001001.mp3`) against `https://verses.quran.foundation/`. Do not append audio paths to `/content/api/v4`.",
         "operationId": "list-ruku-recitation",
         "parameters": [
           {
@@ -22179,7 +22179,7 @@
           "Audio"
         ],
         "summary": "List of all chapter audio files of a reciter",
-        "description": "Get list of chapters' audio files of a reciter.\n\nReturned `audio_url` values are absolute CDN playback URLs (for example on `https://download.quranicaudio.com/`). Use them directly without prepending `/content/api/v4`.",
+        "description": "Get list of chapters' audio files of a reciter.\n\nReturned `audio_url` values are absolute CDN playback URLs (for example on `https://download.quranicaudio.com/`). Use `http://` or `https://` URLs directly (or prepend `https:` if a response returns a protocol-relative `//...` URL) without prepending `/content/api/v4`.",
         "operationId": "chapter-reciter-audio-files",
         "parameters": [
           {
@@ -22333,7 +22333,7 @@
           "Audio"
         ],
         "summary": "Get chapter's audio file of a reciter",
-        "description": "Get chapter's audio file of a reciter. Supports `segments` (boolean query param; default `false`). When `segments=true`, verse-level timestamp entries include `segments` ([word_index, start_ms, end_ms]). All time values are milliseconds.\n\nReturned `audio_url` values are absolute CDN playback URLs (for example on `https://download.quranicaudio.com/`). Use them directly without prepending `/content/api/v4`.",
+        "description": "Get chapter's audio file of a reciter. Supports `segments` (boolean query param; default `false`). When `segments=true`, verse-level timestamp entries include `segments` ([word_index, start_ms, end_ms]). All time values are milliseconds.\n\nReturned `audio_url` values are absolute CDN playback URLs (for example on `https://download.quranicaudio.com/`). Use `http://` or `https://` URLs directly (or prepend `https:` if a response returns a protocol-relative `//...` URL) without prepending `/content/api/v4`.",
         "operationId": "chapter-reciter-audio-file",
         "parameters": [
           {
@@ -23438,7 +23438,7 @@
           "Audio"
         ],
         "summary": "Get Ayah recitations for specific Rub el Hizb (alias: /by_rub_el_hizb)",
-        "description": "Get list of ayah AudioFile for a Rub el Hizb. Alias route for the same rub el hizb filter.\n\nIf a returned audio file `url` is a relative path (for example `Alafasy/mp3/001001.mp3` or `AbdulBaset/Mujawwad/mp3/001001.mp3`), resolve it against `https://verses.quran.foundation/`; use absolute `https://` URLs as-is. Do not append audio paths to `/content/api/v4`.",
+        "description": "Get list of ayah AudioFile for a Rub el Hizb. Alias route for the same rub el hizb filter.\n\nResolve returned audio file `url` values by form: use absolute `http://` or `https://` URLs as-is, prepend `https:` to protocol-relative URLs (`//...`, for example `//mirrors.quranicaudio.com/...`), and resolve relative paths (for example `Alafasy/mp3/001001.mp3` or `AbdulBaset/Mujawwad/mp3/001001.mp3`) against `https://verses.quran.foundation/`. Do not append audio paths to `/content/api/v4`.",
         "operationId": "list-rub-el-hizb-recitation-rub-el-hizb",
         "parameters": [
           {
@@ -26669,7 +26669,7 @@
             "type": "string",
             "format": "uri",
             "example": "https://download.quranicaudio.com/qdc/abu_bakr_shatri/murattal/1.mp3",
-            "description": "Absolute CDN playback URL for the chapter audio file (for example on `https://download.quranicaudio.com/`). Use this URL directly without prepending `/content/api/v4`."
+            "description": "Absolute CDN playback URL for the chapter audio file (for example on `https://download.quranicaudio.com/`). Use `http://` or `https://` URLs directly (or prepend `https:` if protocol-relative `//...`) without prepending `/content/api/v4`."
           },
           "duration": {
             "type": "integer",
@@ -26706,7 +26706,7 @@
           },
           "url": {
             "type": "string",
-            "description": "Relative or absolute URL to the verse audio file. Resolve relative paths (for example `AbdulBaset/Mujawwad/mp3/001001.mp3`) against `https://verses.quran.foundation/`; use absolute `https://` URLs as-is. Do not append audio paths to `/content/api/v4`."
+            "description": "Relative, protocol-relative, or absolute URL to the verse audio file. Use `http://` or `https://` URLs as-is, prepend `https:` to protocol-relative URLs (`//...`, for example `//mirrors.quranicaudio.com/...`), and resolve relative paths (for example `AbdulBaset/Mujawwad/mp3/001001.mp3`) against `https://verses.quran.foundation/`. Do not append audio paths to `/content/api/v4`."
           }
         },
         "example": {
@@ -27283,7 +27283,7 @@
           },
           "audio_url": {
             "type": "string",
-            "description": "Relative word-by-word pronunciation audio path (for example `wbw/001_001_001.mp3`). Resolve relative paths against `https://audio.qurancdn.com/` (for example `https://audio.qurancdn.com/wbw/001_001_001.mp3`), or use absolute `https://` URLs as-is. Do not append audio paths to `/content/api/v4`."
+            "description": "Word-by-word pronunciation audio path (for example `wbw/001_001_001.mp3`). Use `http://` or `https://` URLs as-is, prepend `https:` to protocol-relative URLs (`//...`), and resolve relative paths against `https://audio.qurancdn.com/` (for example `https://audio.qurancdn.com/wbw/001_001_001.mp3`). Do not append audio paths to `/content/api/v4`."
           },
           "location": {
             "type": "string"
@@ -27576,7 +27576,7 @@
           },
           "audio_url": {
             "type": "string",
-            "description": "Absolute CDN playback URL for the chapter audio file (for example on `https://download.quranicaudio.com/`). Use this URL directly without prepending `/content/api/v4`."
+            "description": "Absolute CDN playback URL for the chapter audio file (for example on `https://download.quranicaudio.com/`). Use `http://` or `https://` URLs directly (or prepend `https:` if protocol-relative `//...`) without prepending `/content/api/v4`."
           },
           "duration": {
             "type": "integer",
@@ -27699,7 +27699,7 @@
           },
           "url": {
             "type": "string",
-            "description": "Relative or absolute URL to the verse audio file. Resolve relative paths (for example `Alafasy/mp3/001001.mp3`) against `https://verses.quran.foundation/`; use absolute `https://` URLs as-is. Do not append audio paths to `/content/api/v4`.",
+            "description": "Relative, protocol-relative, or absolute URL to the verse audio file. Use `http://` or `https://` URLs as-is, prepend `https:` to protocol-relative URLs (`//...`, for example `//mirrors.quranicaudio.com/...`), and resolve relative paths (for example `Alafasy/mp3/001001.mp3`) against `https://verses.quran.foundation/`. Do not append audio paths to `/content/api/v4`.",
             "example": "Alafasy/mp3/001001.mp3"
           }
         }

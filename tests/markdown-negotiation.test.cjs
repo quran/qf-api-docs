@@ -484,3 +484,79 @@ test("preserves OpenAPI schema item lists alongside parameter tables", () => {
   assert.match(markdown, /\*\*Schema\*\*/);
   assert.match(markdown, /- \*\*audio_url\*\* uri \*\*required\*\*\n  Absolute audio CDN URL\./);
 });
+
+test("preserves multi-level indentation for nested OpenAPI schema items", () => {
+  const markdown = buildMarkdown.buildMarkdownDocument({
+    html: `<!doctype html>
+      <html>
+        <head><title>Chapter Reciter Audio File</title></head>
+        <body>
+          <article>
+            <h2>Get Chapter's Audio File</h2>
+            <details open="">
+              <summary><strong>Schema</strong></summary>
+              <ul style="margin-left:1rem">
+                <div class="schemaItem_P8yX">
+                  <details open="">
+                    <summary><strong>audio_file</strong><span> object</span><strong class="required_Wlqr"> required</strong></summary>
+                    <div>
+                      <div class="collapsibleContent_i85q">
+                        <div style="margin-left:1rem">
+                          <div class="schemaItem_P8yX">
+                            <div><strong>id</strong><span class="schemaName_KIS9"> <!-- -->integer</span><strong class="required_Wlqr"> required</strong></div>
+                          </div>
+                          <div class="schemaItem_P8yX">
+                            <details open="">
+                              <summary><strong>timestamps</strong><span> object[]</span></summary>
+                              <div>
+                                <div class="collapsibleContent_i85q">
+                                  <div style="margin-left:1rem">
+                                    <div><p>Present when timing data is available.</p></div>
+                                    <li><div>Array [</div></li>
+                                    <div class="schemaItem_P8yX">
+                                      <div><strong>verse_key</strong><span class="schemaName_KIS9"> <!-- -->string</span><strong class="required_Wlqr"> required</strong></div>
+                                    </div>
+                                    <div class="schemaItem_P8yX">
+                                      <div><strong>timestamp_from</strong><span class="schemaName_KIS9"> <!-- -->int32</span><strong class="required_Wlqr"> required</strong><div><p>Start offset in milliseconds.</p></div></div>
+                                    </div>
+                                    <div class="schemaItem_P8yX">
+                                      <div><strong>segments</strong><span class="schemaName_KIS9"> <!-- -->array[]</span><strong class="nullable_MFJr"> nullable</strong><div><p>Word-level timing triplets.</p></div></div>
+                                    </div>
+                                    <li><div>]</div></li>
+                                  </div>
+                                </div>
+                              </div>
+                            </details>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </details>
+                </div>
+              </ul>
+            </details>
+          </article>
+        </body>
+      </html>`,
+    sourceUrl: "https://api-docs.quran.foundation/docs/content_apis_versioned/chapter-reciter-audio-file/",
+  });
+
+  assert.match(
+    markdown,
+    new RegExp(
+      [
+        "- \\*\\*audio_file\\*\\* object \\*\\*required\\*\\*",
+        "  - \\*\\*id\\*\\* integer \\*\\*required\\*\\*",
+        "  - \\*\\*timestamps\\*\\* object\\[\\]",
+        "    Present when timing data is available\\.",
+        "    Array \\[",
+        "    - \\*\\*verse_key\\*\\* string \\*\\*required\\*\\*",
+        "    - \\*\\*timestamp_from\\*\\* int32 \\*\\*required\\*\\*",
+        "      Start offset in milliseconds\\.",
+        "    - \\*\\*segments\\*\\* array\\[\\] \\*\\*nullable\\*\\*",
+        "      Word-level timing triplets\\.",
+        "    \\]",
+      ].join("\n"),
+    ),
+  );
+});

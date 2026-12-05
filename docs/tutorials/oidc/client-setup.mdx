@@ -30,14 +30,14 @@ Default Production Content read permissions are granted immediately with no manu
 
 ## Or Provision Apps From the CLI (`@quranjs/create-app`)
 
-You can also authenticate and create apps without opening Developer Console, or automate setup with a `QF_CLI_TOKEN` Personal CLI Key (`qf_cli_...`):
+Starting with a release of `@quranjs/create-app` newer than `0.3.0`, you can also authenticate and create apps without opening Developer Console, or automate setup with a developer `QF_CLI_TOKEN` Personal CLI Key (`qf_cli_...`, created in the Developer Console **Account** page with configurable scopes and expiration):
 
 ```bash
 npx @quranjs/create-app@latest login
 npx @quranjs/create-app@latest apps create --name my-quran-app --capability oauth --platform server --redirect-uri http://localhost:3000/callback --policy-uri https://example.com/privacy --tos-uri https://example.com/terms --env prelive --accept-terms --yes
 ```
 
-`apps create` writes `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, and `QF_ENV` into `.env` (server-side only, never `NEXT_PUBLIC_*` / `PUBLIC_*`). See [Starter With NPX](/docs/tutorials/oidc/starter-with-npx#cli-provisioning) for `whoami`, `logout`, `apps list`, `QF_CLI_TOKEN`, and all CLI flags.
+`apps create` writes `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, and `QF_ENV` into `.env` (server-side only, never `NEXT_PUBLIC_*` / `PUBLIC_*`, and keep `QF_CLI_TOKEN` out of app `.env` files). See [Starter With NPX](/docs/tutorials/oidc/starter-with-npx#cli-provisioning) for `whoami`, `logout`, `apps list`, `QF_CLI_TOKEN`, and all CLI flags.
 
 ## Choose the App Type
 

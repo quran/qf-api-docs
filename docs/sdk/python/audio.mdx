@@ -5,7 +5,13 @@ description: "Read chapter and ayah recitation audio metadata with the Python SD
 
 # Audio API
 
-Use an app access token (or pass `client_secret` with `content_scope_mode="granular"` for automatic thread-safe token caching) from trusted server-side Python code:
+:::note Package version
+
+Passing `client_secret` for automatic thread-safe token caching and `content_scope_mode` requires `quran-foundation-api >= 0.17.0`. Omit `content_scope_mode` to auto-narrow from `"legacy"` to `"granular"` when needed, or pass `content_scope_mode="granular"` explicitly for new Backend/server apps.
+
+:::
+
+Use an app access token (or pass `client_secret` from trusted server-side Python code):
 
 ```python
 import os
@@ -24,6 +30,8 @@ ayah_audio = client.get_recitations_by_ayah(recitation_id=7, verse_key="2:255")
 def resolve_audio_url(path_or_url: str, cdn_base: str) -> str:
     if path_or_url.startswith(("http://", "https://")):
         return path_or_url
+    if path_or_url.startswith("//"):
+        return f"https:{path_or_url}"
     return urljoin(cdn_base, path_or_url.lstrip("/"))
 
 first_ayah_url = resolve_audio_url(

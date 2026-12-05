@@ -59,7 +59,7 @@ Use `--template proxy` when you only want to serve Quran chapters, verses, and a
 
 ## Authenticate & Provision Apps With the CLI {#cli-provisioning}
 
-Alongside [Developer Console](https://dev-console.quran.foundation/projects), `@quranjs/create-app` can authenticate your developer account, list existing apps, and provision new apps directly into server-side `.env` or `.env.local` files.
+Alongside [Developer Console](https://dev-console.quran.foundation/projects), `@quranjs/create-app` (requires a release newer than `0.3.0`) can authenticate your developer account, list existing apps, and provision new apps directly into server-side `.env` or `.env.local` files.
 
 ### Sign In (`login`, `whoami`, `logout`, `QF_CLI_TOKEN`)
 
@@ -82,10 +82,11 @@ For CI pipelines, headless environments, and AI agents, Personal CLI Keys (`qf_c
 # Highest-precedence environment variable override
 export QF_CLI_TOKEN="qf_cli_..."
 
-# Or store a Personal CLI Key non-interactively
+# Or store a Personal CLI Key non-interactively over stdin (avoids shell history/argv leaks)
 printf '%s' "$QF_CLI_TOKEN" | npx @quranjs/create-app@latest login --token-stdin
-# Also supported: npx @quranjs/create-app@latest login --token <qf_cli_...>
 ```
+
+Personal CLI Keys (`qf_cli_...`) are created on the Developer Console **Account** page with configurable scopes and expiration. Keep `QF_CLI_TOKEN` strictly for developer or CI CLI operations — **never** write or commit `QF_CLI_TOKEN` into an app's `.env` or `.env.local` file. Those files hold only the provisioned app's `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, and `QF_ENV`.
 
 ### Provision Apps (`apps create`, `apps list`)
 
@@ -115,7 +116,7 @@ Key `apps create` and `apps list` flags:
 | `--idempotency-key <uuid>` | Optional idempotency key for safe retries. |
 | `--env prelive\|production` | Target credential environment (default `prelive`). |
 | `--env-file <path>`, `--no-env-file` | Env file to write `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, `QF_ENV` (default `.env`), or skip file write. |
-| `--api-base-url <url>`, `--show-secret`, `--json`, `--yes` | Override API host, print the secret once in output, emit JSON, or skip prompts. |
+| `--api-base-url <url>`, `--show-secret`, `--json`, `--yes` | Override API host, emit JSON (`clientSecret` stays hidden unless `--show-secret` is passed — avoid `--show-secret` in logs/CI), or skip prompts. |
 | `apps list` | Supports `[--api-base-url <url>] [--page <n>] [--per-page <n>] [--include-archived] [--json]`. |
 
 ### Provision During Project Scaffolding

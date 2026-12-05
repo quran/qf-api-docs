@@ -363,3 +363,44 @@ test('documents @quranjs/create-app CLI auth, provisioning, and proxy template a
   assert.match(aiAgents, /QF_CLI_TOKEN/);
   assert.match(aiAgents, /apps create/);
 });
+
+test('keeps Round 2 SDK, audio CDN, and CLI security guidance accurate', () => {
+  const pythonVerses = readDoc('sdk/python/verses.mdx');
+  const pythonAudio = readDoc('sdk/python/audio.mdx');
+  const pythonAuth = readDoc('sdk/python/authentication.mdx');
+  const jsVerses = readDoc('sdk/javascript/verses.mdx');
+  const jsAudio = readDoc('sdk/javascript/audio.mdx');
+  const starterWithNpx = readDoc('tutorials/oidc/starter-with-npx.mdx');
+  const aiAgents = readDoc('ai-agents/index.mdx');
+  const quickstart = readDoc('quickstart/index.md');
+  const clientSetup = readDoc('tutorials/oidc/client-setup.mdx');
+  const contentSpec = fs.readFileSync(
+    path.join(__dirname, '..', 'openAPI', 'content', 'v4.json'),
+    'utf8',
+  );
+
+  assert.doesNotMatch(pythonVerses, /get_verse_by_key\([^)]*word_fields=/);
+  assert.match(pythonVerses, /params=\{"word_fields": "audio_url,location"\}/);
+  assert.match(pythonVerses, /startswith\("\/\/"\)/);
+  assert.match(pythonAudio, /startswith\("\/\/"\)/);
+  assert.match(jsAudio, /\/\/\.\.\./);
+  assert.match(contentSpec, /protocol-relative URLs \(`\/\/\.\.\.`/);
+
+  for (const pythonDoc of [pythonVerses, pythonAudio, pythonAuth]) {
+    assert.match(pythonDoc, /quran-foundation-api >= 0\.17\.0|quran-foundation-api` `0\.17\.0/);
+  }
+
+  assert.match(jsVerses, /import \{ Language \} from "@quranjs\/api"/);
+  assert.match(jsVerses, /language: Language\.ENGLISH/);
+  assert.match(jsVerses, /3\.20\.0/);
+
+  assert.doesNotMatch(starterWithNpx, /login --token\s+</);
+  assert.match(starterWithNpx, /Developer Console \*\*Account\*\*/);
+  assert.match(starterWithNpx, /newer than `0\.3\.0`/);
+  assert.match(quickstart, /newer than `0\.3\.0`/);
+  assert.match(clientSetup, /newer than `0\.3\.0`/);
+
+  assert.match(aiAgents, /Developer Terms/);
+  assert.match(aiAgents, /--env-file/);
+  assert.match(aiAgents, /--show-secret/);
+});
