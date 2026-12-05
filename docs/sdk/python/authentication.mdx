@@ -54,6 +54,25 @@ token = client_credentials(
 )
 ```
 
+### Automatic Token Caching on `QuranClient`
+
+In `quran-foundation-api` `0.17.0` or later, pass `client_secret` to `QuranClient` so the SDK requests, caches in memory (thread-safe across threads with a 30-second expiry skew buffer), refreshes before expiry, and retries once on `401` automatically:
+
+```python
+import os
+from quran_foundation import QuranClient
+
+# New Backend/server app with granular Content scopes
+with QuranClient(
+    client_id=os.environ["QF_CLIENT_ID"],
+    client_secret=os.environ["QF_CLIENT_SECRET"],
+    content_scope_mode="granular",
+) as client:
+    chapters = client.list_chapters(language="en")
+```
+
+Set `oauth2_base_url="https://prelive-oauth2.quran.foundation"` and `base_url="https://apis-prelive.quran.foundation"` when using pre-live credentials. Leave `content_scope_mode="legacy"` (the default) for credentials that hold `content`, or pass an explicit `scope="..."` (required when calling non-Content scopes such as `search`). Direct `QuranClient(client_id=..., access_token=...)` remains fully supported.
+
 Requesting a scope your credentials were not granted fails with `invalid_scope`, raised as `QuranAuthError`. The granular scopes authorize app tokens only: keep them out of the authorization-code login below, where a user token whose only matching scope is granular is refused for Content calls (403).
 
 ## OAuth2 Helpers

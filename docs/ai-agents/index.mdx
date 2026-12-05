@@ -23,6 +23,20 @@ For SvelteKit:
 npx @quranjs/create-app@latest my-quran-app --template sveltekit --package-manager npm --install --git --sdk-source npm --yes
 ```
 
+For a thin Content + audio HTTP proxy starter:
+
+```bash
+npx @quranjs/create-app@latest my-quran-proxy --template proxy --package-manager npm --install --git --sdk-source npm --yes
+```
+
+Agents can authenticate (using a Personal CLI Key via `QF_CLI_TOKEN` or browser PKCE `login`) and provision apps non-interactively:
+
+```bash
+export QF_CLI_TOKEN="qf_cli_..."
+npx @quranjs/create-app@latest whoami --json
+npx @quranjs/create-app@latest apps create --name my-quran-app --capability api-access --platform server --env prelive --accept-terms --yes --json
+```
+
 Agents can fetch version-matched guidance from the CLI:
 
 ```bash

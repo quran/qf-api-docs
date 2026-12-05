@@ -12,7 +12,7 @@ Use this when: You have a backend, worker, or cron job.
 Do not use this when: You only have browser or mobile code.  
 Backend required: Yes.  
 Allowed runtimes: Node.js, serverless functions, workers.  
-Required credentials: A **Backend/server app** from Developer Console, its `client_id`, and its one-time `client_secret` (pre-live for safe testing, or production immediately for default Content reads).<br />
+Required credentials: A **Backend/server app** from Developer Console (or provisioned via `npx @quranjs/create-app@latest login` and `apps create`), its `client_id`, and its one-time `client_secret` (pre-live for safe testing, or production immediately for default Content reads).<br />
 Minimal import: `@quranjs/api/server`.
 
 ## Install
@@ -20,6 +20,8 @@ Minimal import: `@quranjs/api/server`.
 ```bash
 npm install @quranjs/api
 ```
+
+If you do not have a server yet and only need a safe HTTP proxy for chapters, verses, and audio recitations, scaffold one with `npx @quranjs/create-app@latest my-quran-proxy --template proxy` (see [Starter With NPX](/docs/tutorials/oidc/starter-with-npx#template-proxy)).
 
 ## Minimal Example
 

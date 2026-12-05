@@ -362,3 +362,125 @@ test("returns 406 when the Accept header rejects both HTML and markdown", async 
   assert.match(body, /text\/markdown/);
   assert.match(body, /application\/x-content-negotiation-probe/);
 });
+
+test("preserves OpenAPI path, query, and header parameter tables in markdown output", () => {
+  const markdown = buildMarkdown.buildMarkdownDocument({
+    html: `<!doctype html>
+      <html>
+        <head>
+          <title>Get content resource snapshot | Quran Foundation Documentation Portal</title>
+          <meta name="description" content="Fetch a full content resource snapshot.">
+        </head>
+        <body>
+          <article>
+            <h2>Get content resource snapshot</h2>
+            <p>Fetch a full copy of one public content resource.</p>
+            <details data-collapsed="false" open="">
+              <summary><strong>Path Parameters</strong></summary>
+              <div>
+                <div class="collapsibleContent_i85q">
+                  <div>
+                    <ul>
+                      <div class="paramsItem_PKlE">
+                        <strong>resource_group</strong>
+                        <span class="schemaName_MpGo"> ContentSyncResourceGroup</span>
+                        <strong class="paramsRequired_UKPH"> required</strong>
+                        <div><p><strong>Possible values:</strong> [<code>mushafs</code>, <code>quran_core</code>]</p></div>
+                        <div><p>Public content group from <a href="/docs/content_apis_versioned/resources-sync/">/resources/sync</a>.</p></div>
+                      </div>
+                      <div class="paramsItem_PKlE">
+                        <strong>id</strong>
+                        <span class="schemaName_MpGo"> int64</span>
+                        <strong class="paramsRequired_UKPH"> required</strong>
+                        <div><p>Resource ID within the selected group.</p></div>
+                      </div>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </details>
+            <details data-collapsed="false" open="">
+              <summary><strong>Query Parameters</strong></summary>
+              <div>
+                <ul>
+                  <div class="paramsItem">
+                    <strong>locale</strong>
+                    <span class="schemaName"> string</span>
+                    <div><p><strong>Default value:</strong> <code>en</code></p></div>
+                    <div><p>Preferred language | fallback applies.</p></div>
+                  </div>
+                </ul>
+              </div>
+            </details>
+            <details data-collapsed="false" open="">
+              <summary><strong>Header Parameters</strong></summary>
+              <div>
+                <ul>
+                  <div class="paramsItem_PKlE">
+                    <strong>If-None-Match</strong>
+                    <span class="schemaName_MpGo"> string</span>
+                    <div><p>ETag from a previous response.</p></div>
+                  </div>
+                </ul>
+              </div>
+            </details>
+          </article>
+        </body>
+      </html>`,
+    sourceUrl:
+      "https://api-docs.quran.foundation/docs/content_apis_versioned/resources-snapshot/",
+  });
+
+  assert.match(markdown, /\*\*Path Parameters\*\*/);
+  assert.doesNotMatch(markdown, /\*\*\*\*Path Parameters\*\*\*\*/);
+  assert.match(markdown, /\*\*Query Parameters\*\*/);
+  assert.match(markdown, /\*\*Header Parameters\*\*/);
+  assert.match(markdown, /\| Parameter \| Type \| Required \| Description \|/);
+  assert.match(
+    markdown,
+    /\| `resource_group` \| ContentSyncResourceGroup \| required \| \*\*Possible values:\*\* \[`mushafs`, `quran_core`\] <br> Public content group from \[\/resources\/sync\]\(https:\/\/api-docs\.quran\.foundation\/docs\/content_apis_versioned\/resources-sync\/\)\. \|/,
+  );
+  assert.match(
+    markdown,
+    /\| `id` \| int64 \| required \| Resource ID within the selected group\. \|/,
+  );
+  assert.match(
+    markdown,
+    /\| `locale` \| string \| optional \| \*\*Default value:\*\* `en` <br> Preferred language \\\| fallback applies\. \|/,
+  );
+  assert.match(
+    markdown,
+    /\| `If-None-Match` \| string \| optional \| ETag from a previous response\. \|/,
+  );
+});
+
+test("preserves OpenAPI schema item lists alongside parameter tables", () => {
+  const markdown = buildMarkdown.buildMarkdownDocument({
+    html: `<!doctype html>
+      <html>
+        <head><title>Audio Endpoint</title></head>
+        <body>
+          <article>
+            <h2>Get chapter audio</h2>
+            <details open="">
+              <summary><strong>Schema</strong></summary>
+              <ul>
+                <div class="schemaItem_P8yX">
+                  <div>
+                    <strong>audio_url</strong>
+                    <span class="schemaName_KIS9"> uri</span>
+                    <strong class="required_Wlqr"> required</strong>
+                    <div><p>Absolute audio CDN URL.</p></div>
+                  </div>
+                </div>
+              </ul>
+            </details>
+          </article>
+        </body>
+      </html>`,
+    sourceUrl: "https://api-docs.quran.foundation/docs/content_apis_versioned/chapter-reciter-audio-file/",
+  });
+
+  assert.match(markdown, /\*\*Schema\*\*/);
+  assert.match(markdown, /- \*\*audio_url\*\* uri \*\*required\*\*\n  Absolute audio CDN URL\./);
+});

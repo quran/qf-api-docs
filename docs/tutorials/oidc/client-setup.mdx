@@ -28,6 +28,17 @@ for the prelive and production environments and lets you:
 
 Default Production Content read permissions are granted immediately with no manual approval wait. Additional Production scope requests (such as Search, Analytics events, App State, or User APIs that access user data) are reviewed within 24 hours of submission.
 
+## Or Provision Apps From the CLI (`@quranjs/create-app`)
+
+You can also authenticate and create apps without opening Developer Console, or automate setup with a `QF_CLI_TOKEN` Personal CLI Key (`qf_cli_...`):
+
+```bash
+npx @quranjs/create-app@latest login
+npx @quranjs/create-app@latest apps create --name my-quran-app --capability oauth --platform server --redirect-uri http://localhost:3000/callback --policy-uri https://example.com/privacy --tos-uri https://example.com/terms --env prelive --accept-terms --yes
+```
+
+`apps create` writes `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, and `QF_ENV` into `.env` (server-side only, never `NEXT_PUBLIC_*` / `PUBLIC_*`). See [Starter With NPX](/docs/tutorials/oidc/starter-with-npx#cli-provisioning) for `whoami`, `logout`, `apps list`, `QF_CLI_TOKEN`, and all CLI flags.
+
 ## Choose the App Type
 
 The app type selected in Developer Console determines the OAuth2 client type:

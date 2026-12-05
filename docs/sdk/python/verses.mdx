@@ -6,9 +6,14 @@ description: "Read verses by key, range, chapter, page, juz, hizb, rub, manzil, 
 # Verses API
 
 ```python
+import os
 from quran_foundation import QuranClient
 
-client = QuranClient(client_id="YOUR_CLIENT_ID", access_token="APP_ACCESS_TOKEN")
+client = QuranClient(
+    client_id=os.environ["QF_CLIENT_ID"],
+    client_secret=os.environ["QF_CLIENT_SECRET"],
+    content_scope_mode="granular",
+)
 
 verse = client.get_verse_by_key("2:255", translations="131")
 range_result = client.get_verses_by_range("1:1", "1:7", translations="131")
@@ -17,7 +22,23 @@ page = client.get_verses_by_page(1)
 random_verse = client.get_random_verse()
 ```
 
-Supported helpers:
+You can also pass `access_token="APP_ACCESS_TOKEN"` instead of `client_secret`.
+
+## Word Audio Paths
+
+When `words=True`, each word object can include a relative `audio_url` such as `wbw/001_001_001.mp3`. Resolve relative word-by-word paths against `https://audio.qurancdn.com/`, not `/content/api/v4`:
+
+```python
+from urllib.parse import urljoin
+
+verse = client.get_verse_by_key("1:1", words=True, word_fields="audio_url,location")
+first_word = verse["verse"]["words"][0]
+word_audio_url = urljoin("https://audio.qurancdn.com/", first_word["audio_url"].lstrip("/"))
+```
+
+For chapter and ayah-by-ayah recitation CDN resolution, see the [Python Audio API guide](/docs/sdk/python/audio).
+
+## Supported Helpers
 
 - `get_verse_by_key(verse_key, translations="131", words=False, params=None)`
 - `get_verses_by_range(from_verse_key, to_verse_key, translations="131", words=False, params=None)`
