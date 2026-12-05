@@ -613,7 +613,7 @@
         "routeId": { "type": "string", "minLength": 1 },
         "origin": {
           "enum": ["spreadsheet", "owner-assignment"],
-          "description": "Where this operation came from. Owner-assigned operations have no spreadsheet row and no OpenAPI path."
+          "description": "Where this operation came from. Owner-assigned operations have no spreadsheet row; they link to an OpenAPI path only once their endpoint is published."
         },
         "assignmentRule": { "type": ["string", "null"] },
         "assignmentDate": { "type": ["string", "null"] },
@@ -631,7 +631,7 @@
         "operationId": {
           "type": ["string", "null"],
           "minLength": 1,
-          "description": "Null for an owner-assigned operation: these endpoints are not published in the OpenAPI documents, which is why the spreadsheet never covered them."
+          "description": "Null for an operation that is not published in the OpenAPI documents. Owner-assigned operations were unpublished when assigned, which is why the spreadsheet never covered them."
         },
         "pathParams": { "type": "array", "items": { "type": "string" } },
         "sourceRows": { "$ref": "#/definitions/sheetRows" },

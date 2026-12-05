@@ -365,9 +365,10 @@ const build = ({ policy: injectedPolicy } = {}) => {
     }
     seenRouteIds.set(routeId, `supplemental:${entry.gatewayPath}`);
 
-    // Most supplemental routes are not published in the OpenAPI documents. One that has since
-    // been documented names its path and operationId here, both or neither, and the path must be
-    // the same route as the gateway path so the link cannot point at a different operation.
+    // Supplemental routes were not published in the OpenAPI documents when they were assigned. One
+    // that has since been documented names its path and operationId here, both or neither, and
+    // the path must be the same route as the gateway path so the link cannot point at a different
+    // operation.
     const hasOpenApiPath = entry.openApiPath !== undefined && entry.openApiPath !== null;
     const hasOperationId = entry.operationId !== undefined && entry.operationId !== null;
     if (hasOpenApiPath !== hasOperationId) {

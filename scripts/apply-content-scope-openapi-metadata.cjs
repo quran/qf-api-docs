@@ -78,8 +78,8 @@ const apply = (inputDocument) => {
   const errors = [];
 
   // Every operation the contract links to an OpenAPI path is annotated: all spreadsheet-derived
-  // ones, plus any owner-assigned supplemental route that has since been published (most are
-  // not -- that is precisely why the spreadsheet never covered them -- and have a null path).
+  // ones, plus every owner-assigned supplemental route that has since been published. A route
+  // that is not published has a null path; that is why the spreadsheet never covered them.
   const documented = contract.operations.filter((operation) => operation.openApiPath);
   const byPath = new Map();
   for (const operation of documented) {
