@@ -148,13 +148,12 @@ Two readings were required, and both are recorded on the entries in `policy.json
 The eleven assigned routes are now full contract operations and behave identically to a
 sheet-derived one: the legacy alternatives stay accepted so no existing client is affected, and
 the quota buckets stay frozen to the pre-migration set. They carry `origin:
-"owner-assignment"`, empty `sourceRows` and a null `openApiPath`, because these endpoints are not
-published in the OpenAPI documents — which is why the spreadsheet never covered them. A
-consequence of that: they do not appear in the generated SDK operation catalogs either, so an SDK
-caller reaches them only through the untyped `client.fetch` path. The exception is
-`resources/word_by_word_translations`, since published as the `word-by-word-translations`
-operation in `openAPI/content/v4.json`: its entry names that `openApiPath` and `operationId`, and
-the operation carries `x-qf-scopes` like any sheet-derived one.
+"owner-assignment"` and empty `sourceRows`. The spreadsheet never covered them because none of
+them was published in the OpenAPI documents at the time. All eleven have since been published in
+`openAPI/content/v4.json` (`resources/word_by_word_translations` first, the other ten later), so
+each entry names its `openApiPath` and `operationId`, the operation carries `x-qf-scopes` like any
+sheet-derived one, and the generated SDK operation catalogs include it once they are regenerated
+from this document.
 
 `resources/changes` keeps legacy-only access through the wildcard, recorded in
 `policy.json` → `supplementalOperations.deliberatelyUnassigned`.

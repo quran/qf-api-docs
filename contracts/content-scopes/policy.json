@@ -92,52 +92,72 @@
       {
         "gatewayPath": "/api/v4/audio/qaris",
         "label": "Audio scope",
-        "rule": "/audio present in the path"
+        "rule": "/audio present in the path",
+        "openApiPath": "/audio/qaris",
+        "operationId": "list-audio-qaris"
       },
       {
         "gatewayPath": "/api/v4/audio/qaris/:id",
         "label": "Audio scope",
-        "rule": "/audio present in the path"
+        "rule": "/audio present in the path",
+        "openApiPath": "/audio/qaris/{id}",
+        "operationId": "get-audio-qari"
       },
       {
         "gatewayPath": "/api/v4/audio/qaris/related/:id",
         "label": "Audio scope",
-        "rule": "/audio present in the path"
+        "rule": "/audio present in the path",
+        "openApiPath": "/audio/qaris/related/{id}",
+        "operationId": "list-related-audio-qaris"
       },
       {
         "gatewayPath": "/api/v4/audio/qaris/:id/audio_files/:ext",
         "label": "Audio scope",
-        "rule": "/audio present in the path"
+        "rule": "/audio present in the path",
+        "openApiPath": "/audio/qaris/{id}/audio_files/{ext}",
+        "operationId": "list-audio-qari-audio-files"
       },
       {
         "gatewayPath": "/api/v4/audio/sections",
         "label": "Audio scope",
-        "rule": "/audio present in the path"
+        "rule": "/audio present in the path",
+        "openApiPath": "/audio/sections",
+        "operationId": "list-audio-sections"
       },
       {
         "gatewayPath": "/api/v4/audio/surahs",
         "label": "Audio scope",
-        "rule": "/audio present in the path"
+        "rule": "/audio present in the path",
+        "openApiPath": "/audio/surahs",
+        "operationId": "list-audio-surahs"
       },
       {
         "gatewayPath": "/api/v4/audio/surahs/:id",
         "label": "Audio scope",
-        "rule": "/audio present in the path"
+        "rule": "/audio present in the path",
+        "openApiPath": "/audio/surahs/{id}",
+        "operationId": "get-audio-surah"
       },
       {
         "gatewayPath": "/api/v4/hadith_references/by_urn/:urn",
         "label": "Hadith Scope",
-        "rule": "the word hadith present in the path"
+        "rule": "the word hadith present in the path",
+        "openApiPath": "/hadith_references/by_urn/{urn}",
+        "operationId": "hadith-by-urn"
       },
       {
         "gatewayPath": "/api/v4/verses/filter",
         "label": "Quran Scope",
-        "rule": "/verses present in the path; Quran Scope is the scope covering verses"
+        "rule": "/verses present in the path; Quran Scope is the scope covering verses",
+        "openApiPath": "/verses/filter",
+        "operationId": "verses-filter"
       },
       {
         "gatewayPath": "/api/v4/mushafs",
         "label": "Quran Scope",
-        "rule": "/mushafs assigned Quran Scope"
+        "rule": "/mushafs assigned Quran Scope",
+        "openApiPath": "/mushafs",
+        "operationId": "list-mushafs"
       },
       {
         "gatewayPath": "/api/v4/resources/word_by_word_translations",

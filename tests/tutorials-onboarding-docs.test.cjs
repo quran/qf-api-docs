@@ -396,9 +396,11 @@ test('keeps Round 2 SDK, audio CDN, and CLI security guidance accurate', () => {
     'expected Package version admonition in sdk/python/verses.mdx to precede the python code block',
   );
 
+  const jsServerQuickstart = readDoc('sdk/javascript/server-quickstart.mdx');
   assert.match(jsVerses, /import \{ Language \} from "@quranjs\/api"/);
   assert.match(jsVerses, /language: Language\.ENGLISH/);
-  assert.match(jsVerses, /3\.20\.0/);
+  assert.match(jsVerses, /3\.21\.0/);
+  assert.match(jsServerQuickstart, /3\.21\.0/);
 
   assert.doesNotMatch(starterWithNpx, /login --token\s+</);
   assert.match(starterWithNpx, /Developer Console \*\*Account\*\*/);
