@@ -389,6 +389,12 @@ test('keeps Round 2 SDK, audio CDN, and CLI security guidance accurate', () => {
   for (const pythonDoc of [pythonVerses, pythonAudio, pythonAuth]) {
     assert.match(pythonDoc, /quran-foundation-api >= 0\.17\.0|quran-foundation-api` `0\.17\.0/);
   }
+  assert.ok(
+    pythonVerses.indexOf(':::note Package version') >= 0 &&
+      pythonVerses.indexOf(':::note Package version') <
+        pythonVerses.indexOf('```python'),
+    'expected Package version admonition in sdk/python/verses.mdx to precede the python code block',
+  );
 
   assert.match(jsVerses, /import \{ Language \} from "@quranjs\/api"/);
   assert.match(jsVerses, /language: Language\.ENGLISH/);

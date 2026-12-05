@@ -5,15 +5,15 @@ description: "Read verses by key, range, chapter, page, juz, hizb, rub, manzil, 
 
 # Verses API
 
-```python
-import os
-from quran_foundation import QuranClient
-
 :::note Package version
 
 Passing `client_secret` for automatic thread-safe token caching and `content_scope_mode` requires `quran-foundation-api >= 0.17.0`. Omit `content_scope_mode` to auto-narrow from `"legacy"` to `"granular"` when needed, or pass `content_scope_mode="granular"` explicitly for new Backend/server apps.
 
 :::
+
+```python
+import os
+from quran_foundation import QuranClient
 
 client = QuranClient(
     client_id=os.environ["QF_CLIENT_ID"],
