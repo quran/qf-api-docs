@@ -163,6 +163,25 @@ test('OAuth2 tutorial documents qid_select_account for account switching', () =>
   assert.ok((tutorial.match(/\]\(#sign-in-with-a-different-account\)/g) || []).length >= 3);
 });
 
+test('OAuth2 tutorial and authorize reference document max_age', () => {
+  const tutorial = readDoc('tutorials/oidc/getting-started-with-oauth2.mdx');
+  const spec = JSON.parse(
+    fs.readFileSync(path.join(__dirname, '..', 'openAPI', 'oauth2-apis', 'v1.json'), 'utf8'),
+  );
+  const authorizeParams = Object.values(spec.paths)
+    .flatMap((item) => Object.values(item))
+    .flatMap((op) => op.parameters || []);
+  const maxAge = authorizeParams.find((param) => param.name === 'max_age');
+
+  assert.match(tutorial, /#### Require a recent sign-in with `max_age` \{#max-age\}/);
+  assert.match(tutorial, /`max_age=SECONDS` \(ask the user to sign in again/);
+  assert.match(tutorial, /`auth_time` claim/);
+  assert.match(tutorial, /`prompt=none`, a sign-in older than\s+`max_age` returns `error=login_required`/);
+  assert.ok(maxAge, 'authorize reference lists max_age');
+  assert.equal(maxAge.schema.type, 'integer');
+  assert.match(maxAge.description, /`error=login_required`/);
+});
+
 test('preserves Client Credentials as the required token path for all Content APIs', () => {
   const appShapes = readDoc('sdk/javascript/app-shapes.mdx');
   const authMatrix = readDoc('sdk/javascript/auth-matrix.mdx');
