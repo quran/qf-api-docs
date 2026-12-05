@@ -25,11 +25,18 @@ issuance and enforcement, apart from the allowlisted internal test identities de
 The approval applies to the policy and contract hashes in the tables below. If `policy.json` or the
 snapshot changes, the hashes change and the affected decisions must be re-confirmed.
 
-The hashes in the tables were last updated when the supplemental
-`/api/v4/resources/word_by_word_translations` operation gained a link to its newly published
-OpenAPI operation (`openApiPath` and `operationId` in `policy.json`). That edit changes no scope,
-legacy alternative, quota bucket, environment or client rule; the approved hashes it replaced were
-policy `72a3c89c4daf3f1b53dc4bb9ae19728a9e6311a11cf71c1616fe02248199c814` and contract `0bba34fad8ac4ecc6d782eff14ae8f5cf50bac1784c832d5d1eb7d7f8be0ed36`.
+The hashes in the tables were last updated when the remaining ten supplemental operations
+(`/api/v4/audio/qaris`, `/api/v4/audio/qaris/:id`, `/api/v4/audio/qaris/:id/audio_files/:ext`,
+`/api/v4/audio/qaris/related/:id`, `/api/v4/audio/sections`, `/api/v4/audio/surahs`,
+`/api/v4/audio/surahs/:id`, `/api/v4/hadith_references/by_urn/:urn`, `/api/v4/mushafs` and
+`/api/v4/verses/filter`) gained links to their newly published OpenAPI operations (`openApiPath` and
+`operationId` in `policy.json`). That edit changes no scope, legacy alternative, quota bucket,
+environment or client rule; the approved hashes it replaced were policy
+`248eb82cefaed4d59b53b6f530208c7087deae11c756e05fc45dd33b23f5d7ab` and contract `94a40f0f3ea812a599b109955816c331095502cd0c8c879d07fdbcbb132e1716`.
+
+Before that, they were updated when `/api/v4/resources/word_by_word_translations` gained the same
+kind of link, replacing policy `72a3c89c4daf3f1b53dc4bb9ae19728a9e6311a11cf71c1616fe02248199c814`
+and contract `0bba34fad8ac4ecc6d782eff14ae8f5cf50bac1784c832d5d1eb7d7f8be0ed36`.
 
 ## How to record an approval
 
@@ -91,7 +98,7 @@ carrying them is issued to an integrator*, and approves the app-token rule as pr
 
 | Owner role | Decision | Rationale | Date | Policy sha256 | Contract sha256 |
 | --- | --- | --- | --- | --- | --- |
-| API/security | **approved**, on merge of this PR | Nine flat read scopes with permanent machine names; granular scopes authorize application tokens only | 2026-11-04 | `248eb82cefaed4d59b53b6f530208c7087deae11c756e05fc45dd33b23f5d7ab` | `94a40f0f3ea812a599b109955816c331095502cd0c8c879d07fdbcbb132e1716` |
+| API/security | **approved**, on merge of this PR | Nine flat read scopes with permanent machine names; granular scopes authorize application tokens only | 2026-11-04 | `35d135c27a05a3c15f2c431174f95d97200164870995f4663e43d0c9b2742209` | `898e0a33b9584385f2a34a8cbb85edd890af54135d5e8bc150552dc7d5623a1d` |
 
 ## D2 — Sheet rows 47 and 48
 
@@ -110,7 +117,7 @@ activation.
 
 | Owner role | Decision | Rationale | Date | Policy sha256 | Contract sha256 |
 | --- | --- | --- | --- | --- | --- |
-| Sheet/API | **approved**, on merge of this PR | Rows 47 and 48 return translation and tafsir text, not Quran script | 2026-11-04 | `248eb82cefaed4d59b53b6f530208c7087deae11c756e05fc45dd33b23f5d7ab` | `94a40f0f3ea812a599b109955816c331095502cd0c8c879d07fdbcbb132e1716` |
+| Sheet/API | **approved**, on merge of this PR | Rows 47 and 48 return translation and tafsir text, not Quran script | 2026-11-04 | `35d135c27a05a3c15f2c431174f95d97200164870995f4663e43d0c9b2742209` | `898e0a33b9584385f2a34a8cbb85edd890af54135d5e8bc150552dc7d5623a1d` |
 
 ## D3 — Combined public-reflections successor
 
@@ -150,7 +157,7 @@ public-only behavior.
 
 | Owner role | Decision | Rationale | Date | Policy sha256 | Contract sha256 |
 | --- | --- | --- | --- | --- | --- |
-| QuranReflect/security | **approved**, on merge of this PR | Successor only where all five public routes are already covered; public reads only | 2026-11-04 | `248eb82cefaed4d59b53b6f530208c7087deae11c756e05fc45dd33b23f5d7ab` | `94a40f0f3ea812a599b109955816c331095502cd0c8c879d07fdbcbb132e1716` |
+| QuranReflect/security | **approved**, on merge of this PR | Successor only where all five public routes are already covered; public reads only | 2026-11-04 | `35d135c27a05a3c15f2c431174f95d97200164870995f4663e43d0c9b2742209` | `898e0a33b9584385f2a34a8cbb85edd890af54135d5e8bc150552dc7d5623a1d` |
 
 ## D4 — Endpoint family, not data isolation
 
@@ -171,7 +178,7 @@ strategy. Do not claim isolation from path checks, and do not strip fields from 
 
 | Owner role | Decision | Rationale | Date | Policy sha256 | Contract sha256 |
 | --- | --- | --- | --- | --- | --- |
-| API/product | **approved**, on merge of this PR | Endpoint-family permissions; existing response shapes, including cross-family embeds and snapshots, are preserved | 2026-11-04 | `248eb82cefaed4d59b53b6f530208c7087deae11c756e05fc45dd33b23f5d7ab` | `94a40f0f3ea812a599b109955816c331095502cd0c8c879d07fdbcbb132e1716` |
+| API/product | **approved**, on merge of this PR | Endpoint-family permissions; existing response shapes, including cross-family embeds and snapshots, are preserved | 2026-11-04 | `35d135c27a05a3c15f2c431174f95d97200164870995f4663e43d0c9b2742209` | `898e0a33b9584385f2a34a8cbb85edd890af54135d5e8bc150552dc7d5623a1d` |
 
 ## D5 — New-client baseline
 
@@ -216,7 +223,7 @@ environment, the public-client exclusion, and any optional subset policy.
 
 | Owner role | Decision | Rationale | Date | Policy sha256 | Contract sha256 |
 | --- | --- | --- | --- | --- | --- |
-| Provisioning/security | **approved**, on merge of this PR | Confidential clients with `client_credentials` get C8 in place of `content`; every other new client gets no Content scope | 2026-11-04 | `248eb82cefaed4d59b53b6f530208c7087deae11c756e05fc45dd33b23f5d7ab` | `94a40f0f3ea812a599b109955816c331095502cd0c8c879d07fdbcbb132e1716` |
+| Provisioning/security | **approved**, on merge of this PR | Confidential clients with `client_credentials` get C8 in place of `content`; every other new client gets no Content scope | 2026-11-04 | `35d135c27a05a3c15f2c431174f95d97200164870995f4663e43d0c9b2742209` | `898e0a33b9584385f2a34a8cbb85edd890af54135d5e8bc150552dc7d5623a1d` |
 
 ## D6 — SDK release semantics
 
@@ -231,7 +238,7 @@ granular-only credentials. Say so plainly in the docs rather than implying it wo
 
 | Owner role | Decision | Rationale | Date | Policy sha256 | Contract sha256 |
 | --- | --- | --- | --- | --- | --- |
-| SDK | **approved**, on merge of this PR | Existing behavior preserved; granular mode is opt-in, and a default changes only in a versioned release | 2026-11-04 | `248eb82cefaed4d59b53b6f530208c7087deae11c756e05fc45dd33b23f5d7ab` | `94a40f0f3ea812a599b109955816c331095502cd0c8c879d07fdbcbb132e1716` |
+| SDK | **approved**, on merge of this PR | Existing behavior preserved; granular mode is opt-in, and a default changes only in a versioned release | 2026-11-04 | `35d135c27a05a3c15f2c431174f95d97200164870995f4663e43d0c9b2742209` | `898e0a33b9584385f2a34a8cbb85edd890af54135d5e8bc150552dc7d5623a1d` |
 
 ## Out of scope: Qira'at operations
 
