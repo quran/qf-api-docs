@@ -1293,12 +1293,7 @@
                 "examples": {
                   "default_success": {
                     "summary": "Successful response",
-                    "value": [
-                      {
-                        "id": 2,
-                        "name": "Abdul Basit Abdul Samad"
-                      }
-                    ]
+                    "value": []
                   }
                 }
               }
@@ -1443,7 +1438,7 @@
           "Audio"
         ],
         "summary": "List QuranicAudio sections",
-        "description": "Get the sections QuranicAudio groups its recitations into. A qari's `section_id` refers to one of these.\n\nThis is part of the QuranicAudio API (`/audio/qaris`, `/audio/sections` and `/audio/surahs`). Its IDs are QuranicAudio recitation IDs, the same ID space as [/resources/chapter_reciters](/docs/content_apis_versioned/chapter-reciters). They are not ayah-by-ayah recitation IDs from [/resources/recitations](/docs/content_apis_versioned/recitations).",
+        "description": "Get the sections QuranicAudio groups its recitations into. A qari's `section_id` refers to one of these.\n\nThis is part of the QuranicAudio API (`/audio/qaris`, `/audio/sections` and `/audio/surahs`).",
         "operationId": "list-audio-sections",
         "responses": {
           "200": {
@@ -1618,7 +1613,7 @@
           "Audio"
         ],
         "summary": "List QuranicAudio surahs",
-        "description": "Get the 114 surahs in the QuranicAudio format, with names in English only. For localized chapter data, use [/chapters](/docs/content_apis_versioned/list-chapters).\n\nThis is part of the QuranicAudio API (`/audio/qaris`, `/audio/sections` and `/audio/surahs`). Its IDs are QuranicAudio recitation IDs, the same ID space as [/resources/chapter_reciters](/docs/content_apis_versioned/chapter-reciters). They are not ayah-by-ayah recitation IDs from [/resources/recitations](/docs/content_apis_versioned/recitations).",
+        "description": "Get the 114 surahs in the QuranicAudio format, with names in English only. For localized chapter data, use [/chapters](/docs/content_apis_versioned/list-chapters).\n\nThis is part of the QuranicAudio API (`/audio/qaris`, `/audio/sections` and `/audio/surahs`).",
         "operationId": "list-audio-surahs",
         "responses": {
           "200": {
@@ -1866,7 +1861,7 @@
           "Audio"
         ],
         "summary": "Get QuranicAudio surah",
-        "description": "Get one surah in the QuranicAudio format, with names in English only. For localized chapter data, use [/chapters/{id}](/docs/content_apis_versioned/get-chapter).\n\nThis is part of the QuranicAudio API (`/audio/qaris`, `/audio/sections` and `/audio/surahs`). Its IDs are QuranicAudio recitation IDs, the same ID space as [/resources/chapter_reciters](/docs/content_apis_versioned/chapter-reciters). They are not ayah-by-ayah recitation IDs from [/resources/recitations](/docs/content_apis_versioned/recitations).",
+        "description": "Get one surah in the QuranicAudio format, with names in English only. For localized chapter data, use [/chapters/{id}](/docs/content_apis_versioned/get-chapter).\n\nThis is part of the QuranicAudio API (`/audio/qaris`, `/audio/sections` and `/audio/surahs`).",
         "operationId": "get-audio-surah",
         "parameters": [
           {
@@ -3703,6 +3698,19 @@
                             {
                               "graded_by": null,
                               "grade": "Sahih"
+                            }
+                          ]
+                        },
+                        {
+                          "lang": "ar",
+                          "chapterNumber": "65",
+                          "chapterTitle": "باب قِرَاءَةِ فَاتِحَةِ الْكِتَابِ عَلَى الْجَنَازَةِ",
+                          "urn": 112260,
+                          "body": "<p>حَدَّثَنَا مُحَمَّدُ بْنُ بَشَّارٍ، حَدَّثَنَا غُنْدَرٌ، حَدَّثَنَا شُعْبَةُ، عَنْ سَعْدٍ، عَنْ طَلْحَةَ، قَالَ صَلَّيْتُ خَلْفَ ابْنِ عَبَّاسٍ ـ رضى الله عنهما ـ‏.‏ ...</p>",
+                          "grades": [
+                            {
+                              "graded_by": "",
+                              "grade": "صحيح"
                             }
                           ]
                         }

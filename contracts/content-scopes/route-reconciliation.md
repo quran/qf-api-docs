@@ -152,7 +152,8 @@ the quota buckets stay frozen to the pre-migration set. They carry `origin:
 them was published in the OpenAPI documents at the time. All eleven have since been published in
 `openAPI/content/v4.json` (`resources/word_by_word_translations` first, the other ten later), so
 each entry names its `openApiPath` and `operationId`, the operation carries `x-qf-scopes` like any
-sheet-derived one, and the generated SDK operation catalogs include it.
+sheet-derived one, and the generated SDK operation catalogs include it once they are regenerated
+from this document.
 
 `resources/changes` keeps legacy-only access through the wildcard, recorded in
 `policy.json` → `supplementalOperations.deliberatelyUnassigned`.
