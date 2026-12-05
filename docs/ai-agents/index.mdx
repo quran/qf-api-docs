@@ -23,6 +23,26 @@ For SvelteKit:
 npx @quranjs/create-app@latest my-quran-app --template sveltekit --package-manager npm --install --git --sdk-source npm --yes
 ```
 
+For a thin Content + audio HTTP proxy starter:
+
+```bash
+npx @quranjs/create-app@latest my-quran-proxy --template proxy --package-manager npm --install --git --sdk-source npm --yes
+```
+
+Agents can authenticate (using browser PKCE `login` or a developer-supplied Personal CLI Key via `QF_CLI_TOKEN` — requires a release of `@quranjs/create-app` newer than `0.3.0`) and provision apps without printing secrets:
+
+- Create Personal CLI Keys (`qf_cli_...`) in the Developer Console **Account** page with configurable scopes and expiration. Treat `QF_CLI_TOKEN` strictly as a developer/CI credential — never commit it or write it into an app's `.env` or `.env.local` file.
+- Before passing `--accept-terms` in non-interactive `apps create` or `--provision-app` calls, show the developer the [Quran Foundation Developer Terms](/legal/developer-terms) and obtain their **explicit confirmation** to accept those terms.
+- Pass `--env-file .env` (or `--env-file .env.local`) so `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, and `QF_ENV` are written directly to the server env file. `--json` omits `clientSecret` unless `--show-secret` is passed — never echo or log credentials or pass `--show-secret` into agent transcripts.
+
+```bash
+export QF_CLI_TOKEN="qf_cli_..."
+npx @quranjs/create-app@latest whoami --json
+
+# Only pass --accept-terms after the developer reviews /legal/developer-terms and confirms
+npx @quranjs/create-app@latest apps create --name my-quran-app --capability api-access --platform server --env prelive --env-file .env --accept-terms --yes --json
+```
+
 Agents can fetch version-matched guidance from the CLI:
 
 ```bash

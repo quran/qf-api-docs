@@ -53,11 +53,16 @@ If you use the full-stack OAuth2 example, remember that it is an interactive Rea
 
 ## Quick Start With Scaffold
 
-Use the official NPX scaffold when you want a complete app before customizing
-the UI or reading lower-level OAuth2 details:
+Use the official NPX scaffold when you want a complete Next.js or SvelteKit app (or a thin `--template proxy` backend for Content/audio APIs), or when you want to sign in (`login` / `QF_CLI_TOKEN`) and provision an app (`apps create`) from your terminal alongside Developer Console (`login`, `apps create`, `QF_CLI_TOKEN`, and `--template proxy` require a release of `@quranjs/create-app` newer than `0.3.0`):
 
 ```bash
 npx @quranjs/create-app@latest my-quran-app --template next --package-manager npm --install --git --sdk-source npm --yes
+```
+
+For a minimal Content + audio HTTP proxy without Quran ID user login:
+
+```bash
+npx @quranjs/create-app@latest my-quran-proxy --template proxy --package-manager npm --install --git --sdk-source npm --yes
 ```
 
 Then follow:

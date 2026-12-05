@@ -5,23 +5,73 @@ description: "Read chapter and ayah recitation audio metadata with the Python SD
 
 # Audio API
 
+:::note Package version
+
+Passing `client_secret` for automatic thread-safe token caching and `content_scope_mode` requires `quran-foundation-api >= 0.17.0`. Omit `content_scope_mode` to auto-narrow from `"legacy"` to `"granular"` when needed, or pass `content_scope_mode="granular"` explicitly for new Backend/server apps.
+
+:::
+
+Use an app access token (or pass `client_secret` from trusted server-side Python code):
+
 ```python
+import os
+from urllib.parse import urljoin
 from quran_foundation import QuranClient
 
-client = QuranClient(client_id="YOUR_CLIENT_ID", access_token="APP_ACCESS_TOKEN")
+client = QuranClient(
+    client_id=os.environ["QF_CLIENT_ID"],
+    client_secret=os.environ["QF_CLIENT_SECRET"],
+    content_scope_mode="granular",
+)
 
 chapter_audio = client.get_chapter_recitation(reciter_id=7, chapter_number=1)
 ayah_audio = client.get_recitations_by_ayah(recitation_id=7, verse_key="2:255")
+
+def resolve_audio_url(path_or_url: str, cdn_base: str) -> str:
+    if path_or_url.startswith(("http://", "https://")):
+        return path_or_url
+    if path_or_url.startswith("//"):
+        return f"https:{path_or_url}"
+    return urljoin(cdn_base, path_or_url.lstrip("/"))
+
+first_ayah_url = resolve_audio_url(
+    ayah_audio["audio_files"][0]["url"],
+    "https://verses.quran.foundation/",
+)
 ```
 
-Supported helpers:
+You can also pass a pre-fetched `access_token="..."` instead of `client_secret`.
+
+## Audio Sources & CDN URL Resolution
+
+Unlike `@quranjs/api`'s normalized `audioUrl` field, the Python SDK returns raw Content API JSON fields. Resolve relative audio paths against the matching public CDN host:
+
+| Use case | Response field | Returned value | Canonical CDN host |
+| --- | --- | --- | --- |
+| Single-word pronunciation | `word["audio_url"]` from verse calls with `words=True` | Relative `wbw/...` path (e.g. `wbw/001_001_001.mp3`) | `https://audio.qurancdn.com/` |
+| Ayah-by-ayah recitation | `audio_file["url"]` or `verse["audio"]["url"]` | Relative path (e.g. `Alafasy/mp3/001001.mp3`) or absolute `https://` URL | `https://verses.quran.foundation/` for relative paths; use `https://` URLs as-is |
+| Chapter recitation | `audio_file["audio_url"]` | Absolute CDN URL (for example on `https://download.quranicaudio.com/`) | Already absolute; use as-is |
+
+:::warning Use the correct ID family
+
+A chapter `reciter_id` from `list_chapter_reciters()` ([Chapter Reciters](/docs/content_apis_versioned/chapter-reciters)) is not interchangeable with an ayah-by-ayah `recitation_id` from `list_recitations()` ([Recitations](/docs/content_apis_versioned/recitations)).
+
+:::
+
+## Supported Helpers
 
 - `list_chapter_recitations(reciter_id, params=None)`
 - `get_chapter_recitation(reciter_id, chapter_number, params=None)`
 - `get_recitations_by_chapter(recitation_id, chapter_number, params=None)`
 - `get_recitations_by_ayah(recitation_id, verse_key, params=None)`
 
+## Common Mistakes
+
+- Do not append `word["audio_url"]` (`wbw/...`) or relative ayah `url` paths to `/content/api/v4`. They are public CDN assets, not authenticated Content API endpoints.
+- Do not pass a chapter `reciter_id` to `get_recitations_by_*`, or an ayah `recitation_id` to `*chapter_recitation*`.
+
 Read next:
 
+- [Verses API](/docs/sdk/python/verses)
 - [Chapter reciter audio files](/docs/content_apis_versioned/4.0.0/chapter-reciter-audio-files)
 - [Recitation audio files](/docs/content_apis_versioned/4.0.0/recitation-audio-files)

@@ -12,7 +12,7 @@ Use this when: You have a backend, worker, or cron job.
 Do not use this when: You only have browser or mobile code.  
 Backend required: Yes.  
 Allowed runtimes: Node.js, serverless functions, workers.  
-Required credentials: A **Backend/server app** from Developer Console, its `client_id`, and its one-time `client_secret` (pre-live for safe testing, or production immediately for default Content reads).<br />
+Required credentials: A **Backend/server app** from Developer Console (or provisioned via `npx @quranjs/create-app@latest login` and `apps create`), its `client_id`, and its one-time `client_secret` (pre-live for safe testing, or production immediately for default Content reads).<br />
 Minimal import: `@quranjs/api/server`.
 
 ## Install
@@ -20,6 +20,8 @@ Minimal import: `@quranjs/api/server`.
 ```bash
 npm install @quranjs/api
 ```
+
+If you do not have a server yet and only need a safe HTTP proxy for chapters, verses, and audio recitations, scaffold one with `npx @quranjs/create-app@latest my-quran-proxy --template proxy` (see [Starter With NPX](/docs/tutorials/oidc/starter-with-npx#template-proxy)).
 
 ## Minimal Example
 
@@ -45,9 +47,9 @@ The explicit service URLs keep this example in pre-live for safe testing and dev
 
 ## Content Scopes
 
-`contentScopeMode: "granular"` needs `@quranjs/api` 3.17.0 or later. It makes each Content call request the granular scope it needs, such as `content.quran.read` for `chapters.list()`, instead of `content`. A new Backend/server app is issued the [granular Content scopes](/docs/user_related_apis_versioned/scopes#granular-content-scopes) in place of `content`, so it needs this setting.
+`contentScopeMode: "granular"` needs `@quranjs/api` 3.17.0 or later. It makes each Content call request the granular scope it needs, such as `content.quran.read` for `chapters.list()`, instead of `content`. A new Backend/server app is issued the [granular Content scopes](/docs/user_related_apis_versioned/scopes#granular-content-scopes) in place of `content`.
 
-Credentials that hold `content` remove the line and keep the default `contentScopeMode: "legacy"`, which requests `content` exactly as before. Do not switch them to granular mode unless they were also granted the granular scopes: the token endpoint rejects a scope your credentials were not granted with `invalid_scope`.
+In `@quranjs/api` 3.21.0 or later, omitting `contentScopeMode` tries `"legacy"` first and automatically narrows to `"granular"` if the token endpoint rejects `content` with `invalid_scope`; passing `contentScopeMode: "legacy"` or `"granular"` explicitly pins that mode without retrying. CLI provisioning (`login`, `apps create`, `QF_CLI_TOKEN`) and `--template proxy` require a release of `@quranjs/create-app` newer than `0.3.0`.
 
 ## Add Search After Permission
 

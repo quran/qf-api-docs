@@ -54,6 +54,31 @@ token = client_credentials(
 )
 ```
 
+### Automatic Token Caching on `QuranClient`
+
+:::note Package version
+
+Automatic `client_secret` token caching and `content_scope_mode` require `quran-foundation-api >= 0.17.0`.
+
+:::
+
+In `quran-foundation-api` `0.17.0` or later, pass `client_secret` to `QuranClient` so the SDK requests, caches in memory (thread-safe across threads with a 30-second expiry skew buffer), refreshes before expiry, and retries once on `401` automatically:
+
+```python
+import os
+from quran_foundation import QuranClient
+
+# New Backend/server app with granular Content scopes
+with QuranClient(
+    client_id=os.environ["QF_CLIENT_ID"],
+    client_secret=os.environ["QF_CLIENT_SECRET"],
+    content_scope_mode="granular",
+) as client:
+    chapters = client.list_chapters(language="en")
+```
+
+Set `oauth2_base_url="https://prelive-oauth2.quran.foundation"` together with the matching pre-live service base URL (such as `content_base_url="https://apis-prelive.quran.foundation/content/api/v4"`, `search_base_url="https://apis-prelive.quran.foundation/search"`, `analytics_base_url="https://apis-prelive.quran.foundation/analytics"`, or `user_base_url="https://apis-prelive.quran.foundation/auth/v1"`) when using pre-live credentials. Omit `content_scope_mode` (the default, `None`) to let built-in Content calls try `"legacy"` first and auto-narrow once to `"granular"` if the token endpoint rejects `content` with `invalid_scope`, or pass `content_scope_mode="legacy"` / `content_scope_mode="granular"` explicitly to pin a mode without retrying. Built-in Search (`search`), Analytics (`analytics.events.write`), and Qira'at (`qiraat.read`) calls auto-resolve their scope, so pass an explicit `scope="..."` only to pin a fixed multi-scope token or call custom URLs outside the built-in service helpers. Direct `QuranClient(client_id=..., access_token=...)` remains fully supported.
+
 Requesting a scope your credentials were not granted fails with `invalid_scope`, raised as `QuranAuthError`. The granular scopes authorize app tokens only: keep them out of the authorization-code login below, where a user token whose only matching scope is granular is refused for Content calls (403).
 
 ## OAuth2 Helpers
