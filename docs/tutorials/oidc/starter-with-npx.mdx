@@ -115,7 +115,7 @@ Key `apps create` and `apps list` flags:
 | `--accept-terms` | Accept Quran Foundation Developer Terms (required when passing `--yes` / running non-interactively). |
 | `--idempotency-key <uuid>` | Optional idempotency key for safe retries. |
 | `--env prelive\|production` | Target credential environment (default `prelive`). |
-| `--env-file <path>`, `--no-env-file` | Env file to write `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, `QF_ENV` (default `.env`), or skip file write. |
+| `--env-path <path>`, `--no-env-path` | Env file to write `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, `QF_ENV` (default `.env`), or skip file write. |
 | `--api-base-url <url>`, `--show-secret`, `--json`, `--yes` | Override API host, emit JSON (`clientSecret` stays hidden unless `--show-secret` is passed — avoid `--show-secret` in logs/CI), or skip prompts. |
 | `apps list` | Supports `[--api-base-url <url>] [--page <n>] [--per-page <n>] [--include-archived] [--json]`. |
 
