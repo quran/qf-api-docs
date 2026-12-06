@@ -217,6 +217,8 @@ const authUrl = client.oauth2.v1.authorizeUrl({
 
 The callback must validate `state`, retrieve and remove the stored verifier, and pass it as `codeVerifier` to `client.oauth2.v1.exchangeCode`. See the [Public Quickstart](/docs/sdk/javascript/public-quickstart) for the complete callback example.
 
+For a "Switch account" button, add `selectAccount: true` (`@quranjs/api` 3.21.0 or later). Quran ID then shows an account chooser to a signed-in user: **Continue** keeps the current account, and **Use another account** signs in a different one. See [Let users switch accounts](/docs/sdk/javascript/public-quickstart#let-users-switch-accounts).
+
 ## First Working Examples
 
 ### Server example

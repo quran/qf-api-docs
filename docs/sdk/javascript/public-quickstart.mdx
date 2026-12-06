@@ -78,6 +78,20 @@ window.location.assign(authUrl);
 
 The service URLs explicitly keep this example in pre-live for safe testing. After your Production User API permissions are approved in Developer Console, switch the Client ID and both service URLs to production together.
 
+### Let users switch accounts
+
+For a "Switch account" or "Sign in with a different account" button, pass `selectAccount: true` (`@quranjs/api` 3.21.0 or later). The SDK adds `qid_select_account=1`, so a user who is already signed in to Quran ID sees an account chooser: **Continue** keeps the current account, and **Use another account** signs in a different one.
+
+```ts
+const switchAccountUrl = client.oauth2.v1.authorizeUrl({
+  // ...the same parameters as above, with a new state, nonce and PKCE pair
+  // stored under PKCE_STORAGE_KEY first, as in the example above
+  selectAccount: true,
+});
+```
+
+`prompt: "select_account"` is not supported and throws; use `selectAccount: true`. `prompt: "login"` always shows the sign-in form instead of the chooser. See [Let users sign in with a different account](/docs/tutorials/oidc/getting-started-with-oauth2#sign-in-with-a-different-account).
+
 ## Exchange the Callback Code
 
 On the registered callback page, validate `state`, consume the stored verifier once, and pass it to the public SDK exchange:
