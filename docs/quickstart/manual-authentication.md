@@ -247,6 +247,16 @@ Documentation to follow
 
 </details>
 
+## Signing Users In: Account Chooser
+
+This page covers app tokens for Content APIs. If your app also signs users in with Quran ID (Authorization Code with PKCE), add `qid_select_account=1` to the authorization URL for a "Switch account" or "Sign in with a different account" button:
+
+```text
+https://prelive-oauth2.quran.foundation/oauth2/auth?client_id=YOUR_CLIENT_ID&redirect_uri=https%3A%2F%2Fyour-app.com%2Fcallback&response_type=code&scope=openid%20offline_access%20user&state=RANDOM_STATE&nonce=RANDOM_NONCE&code_challenge=PKCE_CHALLENGE&code_challenge_method=S256&qid_select_account=1
+```
+
+In production, use `https://oauth2.quran.foundation` (see [Environment URLs](#environment-urls)). A user who is already signed in to Quran ID then sees an account chooser: **Continue** keeps the current account, and **Use another account** signs in a different one. `prompt=select_account` is not supported, and `prompt=login` overrides the chooser by always showing the sign-in form. See [Let users sign in with a different account](/docs/tutorials/oidc/getting-started-with-oauth2#sign-in-with-a-different-account).
+
 ## Continue the Manual Flow
 
 - [Token management](/docs/quickstart/token-management) for caching, early re-requesting, and 401 retry behavior.
