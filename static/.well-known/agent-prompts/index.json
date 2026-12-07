@@ -59,7 +59,7 @@
     {
       "id": "QF_REVIEW_EXISTING_INTEGRATION_PROMPT_V1",
       "title": "Review an existing Quran Foundation integration",
-      "description": "Audit SDK entrypoints, secret exposure, OAuth2 routes, token separation, OIDC logout, and response handling.",
+      "description": "Audit SDK entrypoints, secret exposure, OAuth2 routes, token separation, logout, and response handling.",
       "targetStack": "Existing integration",
       "status": "recommended",
       "command": "npx @quranjs/create-app@latest doctor",

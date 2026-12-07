@@ -442,7 +442,6 @@ This limitation applies to Quran content in the Content API, not to User-related
 - [Introspect OAuth2 Access and Refresh Tokens](https://api-docs.quran.foundation/docs/oauth2_apis_versioned/1.0.0/introspect-o-auth-2-token/)
 - [OAuth 2.0 Authorize Endpoint](https://api-docs.quran.foundation/docs/oauth2_apis_versioned/1.0.0/o-auth-2-authorize/)
 - [OAuth2 APIs](https://api-docs.quran.foundation/docs/oauth2_apis_versioned/1.0.0/oauth-2-apis/)
-- [OpenID Connect Logout](https://api-docs.quran.foundation/docs/oauth2_apis_versioned/1.0.0/revoke-oidc-session/)
 - [OpenID Connect Userinfo](https://api-docs.quran.foundation/docs/oauth2_apis_versioned/1.0.0/get-oidc-user-info/)
 - [The OAuth 2.0 Token Endpoint](https://api-docs.quran.foundation/docs/oauth2_apis_versioned/1.0.0/oauth-2-token-exchange/)
 
