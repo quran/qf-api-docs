@@ -625,34 +625,8 @@
           },
           {
             "in": "query",
-            "name": "prompt",
-            "description": "Set to `login` to make the user sign in again, even if they already have an active Quran Foundation session in the browser. It always shows the sign-in form. Without it, a user who is already signed in is signed in again automatically with that same account.\n\nUse it when your app needs a fresh sign-in. To let the user choose or switch accounts, use `qid_select_account=1` instead. `select_account` is not supported.",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "login"
-              ],
-              "example": "login"
-            }
-          },
-          {
-            "in": "query",
-            "name": "qid_select_account",
-            "description": "Set to `1` to show an account chooser when the user already has an active Quran Foundation session in the browser. The user can continue with that account or use another account. Using another account shows the sign-in form. The current account stays signed in until the user finishes signing in with another account, and is then signed out of Quran.com and Quran ID in that browser. Without a session, the sign-in form shows as usual.\n\nUse it when the user chooses to sign in with a different account or switch accounts. It replaces `prompt=select_account`, which is not supported. With `prompt=none`, a request that needs the chooser redirects to your redirect URI with `error=account_selection_required`.",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "1"
-              ],
-              "example": "1"
-            }
-          },
-          {
-            "in": "query",
             "name": "login_hint",
-            "description": "Email address of the account the user wants to sign in with. It prefills the email field on the sign-in form.\n\nIf the browser is signed in to a different account than this email, the account chooser shows, even without `qid_select_account`. The comparison ignores letter case but is otherwise exact, so an alias of the same mailbox counts as a different account. With `prompt=none`, such a request redirects to your redirect URI with `error=account_selection_required`.",
+            "description": "Email address of the account the user wants to sign in with. It prefills the email field on the sign-in form.\n\nIf the browser is signed in to a different account than this email, the account chooser shows. The comparison ignores letter case but is otherwise exact, so an alias of the same mailbox counts as a different account. With `prompt=none`, such a request redirects to your redirect URI with `error=account_selection_required`.",
             "required": false,
             "schema": {
               "type": "string",
@@ -662,7 +636,7 @@
           {
             "in": "query",
             "name": "max_age",
-            "description": "Maximum time in seconds since the user last signed in. If the user last signed in to Quran ID more than `max_age` seconds ago, Quran ID asks them to sign in again (password or social sign-in), even if they are still signed in in the browser. Within that time, a signed-in user is signed in automatically as usual. `0` always asks, like `prompt=login`. Use it before sensitive actions.\n\nThe ID token's `auth_time` claim tells when the user last signed in. The sign-in form replaces the account chooser and any account can sign in, so check that `sub` is the user you expected. With `prompt=none`, a sign-in older than `max_age` redirects to your redirect URI with `error=login_required`.",
+            "description": "Maximum time in seconds since the user last signed in. If the user last signed in to Quran ID more than `max_age` seconds ago, Quran ID asks them to sign in again (password or social sign-in), even if they are still signed in in the browser. Within that time, Quran ID does not ask again. `0` always asks. Use it before sensitive actions.\n\nThe ID token's `auth_time` claim tells when the user last signed in. The sign-in form replaces the account chooser and any account can sign in, so check that `sub` is the user you expected. With `prompt=none`, a sign-in older than `max_age` redirects to your redirect URI with `error=login_required`.",
             "required": false,
             "schema": {
               "type": "integer",

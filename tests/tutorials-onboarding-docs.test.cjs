@@ -144,19 +144,43 @@ test('OAuth2 tutorial documents hosted authorization UI localization', () => {
   assert.doesNotMatch(tutorial, /localhost|quran-oauth2-client-example/);
 });
 
-test('OAuth2 tutorial documents qid_select_account for account switching', () => {
+test('OAuth2 tutorial documents the default account chooser', () => {
   const tutorial = readDoc('tutorials/oidc/getting-started-with-oauth2.mdx');
 
-  assert.match(tutorial, /### Let users sign in with a different account \{#sign-in-with-a-different-account\}/);
-  assert.match(tutorial, /`qid_select_account=1` \(show an account chooser/);
-  assert.match(tutorial, /`prompt=select_account` is not supported/);
-  assert.match(tutorial, /account_selection_required/);
+  assert.match(tutorial, /### Account chooser for signed-in users \{#account-chooser\}/);
+  assert.match(tutorial, /<a id="sign-in-with-a-different-account"/);
+  assert.match(tutorial, /Your app needs no extra parameter/);
+  assert.match(tutorial, /`prompt` \(standard OpenID Connect values are accepted/);
   assert.match(tutorial, /`login_hint=EMAIL` \(prefill the sign-in form/);
   assert.doesNotMatch(tutorial, /\/oauth2\/sessions\/logout|id_token_hint|post_logout_redirect_uri/);
   assert.match(tutorial, /Signing out of your app does not sign the user out of Quran ID/);
-  assert.match(tutorial, /Offer "Sign in with a different account" by adding qid_select_account=1/);
-  assert.doesNotMatch(tutorial, /different account[^.\n]*prompt=login/);
-  assert.ok((tutorial.match(/\]\(#sign-in-with-a-different-account\)/g) || []).length >= 3);
+  assert.doesNotMatch(tutorial, /qid_select_account|select_account|prompt=login/);
+  assert.ok((tutorial.match(/\]\(#account-chooser\)/g) || []).length >= 2);
+});
+
+test('docs no longer recommend qid_select_account or the SDK selectAccount options', () => {
+  const pages = [
+    'tutorials/oidc/getting-started-with-oauth2.mdx',
+    'tutorials/oidc/example-integration.mdx',
+    'tutorials/faq.mdx',
+    'quickstart/manual-authentication.md',
+    'sdk/javascript/index.mdx',
+    'sdk/javascript/public-quickstart.mdx',
+    'sdk/python/authentication.mdx',
+    'oauth2_apis_versioned/o-auth-2-authorize.api.mdx',
+    'oauth2_apis_versioned/1.0.0/o-auth-2-authorize.api.mdx',
+  ];
+
+  for (const page of pages) {
+    assert.doesNotMatch(readDoc(page), /select_?account/i, page);
+  }
+
+  const spec = JSON.parse(
+    fs.readFileSync(path.join(__dirname, '..', 'openAPI', 'oauth2-apis', 'v1.json'), 'utf8'),
+  );
+  const names = spec.paths['/oauth2/auth'].get.parameters.map((param) => param.name);
+  assert.ok(!names.includes('prompt') && !names.includes('qid_select_account'));
+  assert.ok(names.includes('login_hint') && names.includes('max_age'));
 });
 
 test('OAuth2 tutorial and authorize reference document max_age', () => {

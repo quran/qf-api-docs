@@ -80,17 +80,7 @@ The service URLs explicitly keep this example in pre-live for safe testing. Afte
 
 ### Let users switch accounts
 
-For a "Switch account" or "Sign in with a different account" button, pass `selectAccount: true` (`@quranjs/api` 3.21.0 or later). The SDK adds `qid_select_account=1`, so a user who is already signed in to Quran ID sees an account chooser: **Continue** keeps the current account, and **Use another account** signs in a different one.
-
-```ts
-const switchAccountUrl = client.oauth2.v1.authorizeUrl({
-  // ...the same parameters as above, with a new state, nonce and PKCE pair
-  // stored under PKCE_STORAGE_KEY first, as in the example above
-  selectAccount: true,
-});
-```
-
-`prompt: "select_account"` is not supported and throws; use `selectAccount: true`. `prompt: "login"` always shows the sign-in form instead of the chooser. See [Let users sign in with a different account](/docs/tutorials/oidc/getting-started-with-oauth2#sign-in-with-a-different-account).
+Quran ID always shows an account chooser when the browser is already signed in: **Continue** keeps the current account, and **Use another account** signs in a different one. A "Switch account" or "Sign in with a different account" button needs no extra option: start the same sign-in as above, with a new state, nonce and PKCE pair. See [Account chooser for signed-in users](/docs/tutorials/oidc/getting-started-with-oauth2#account-chooser).
 
 ## Exchange the Callback Code
 

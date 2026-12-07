@@ -163,9 +163,6 @@ app.get("/auth", (req, res) => {
     nonce,
     code_challenge: codeChallenge,
     code_challenge_method: "S256",
-    // After a sign-out, show the Quran ID account chooser instead of signing
-    // the previous account back in automatically.
-    ...(req.session.selectAccount ? { qid_select_account: "1" } : {}),
   });
   res.redirect(authorizationUri);
 });
@@ -178,7 +175,6 @@ app.get("/auth", (req, res) => {
 - `state` — CSRF protection (validate on callback)
 - `nonce` — Binds the returned ID token to this login attempt
 - `code_challenge` — S256 challenge derived from the session-stored `code_verifier`
-- `qid_select_account` — Set to `1` after a sign-out so Quran ID shows its account chooser
 
 #### 3. Token Exchange with PKCE and ID Token Validation
 
@@ -212,7 +208,6 @@ app.get("/callback", async (req, res) => {
 
     req.session.token = tokenResponse.token;
     req.session.user = userInfo;
-    delete req.session.selectAccount;
 
     res.redirect("/");
   } catch (error) {
@@ -225,13 +220,12 @@ app.get("/callback", async (req, res) => {
 #### 4. Logout
 
 Signing out clears your app's session. It does not sign the user out of Quran ID,
-so the example marks the new session to send `qid_select_account=1` on the next
-sign-in. Someone else on the same browser can then choose another account.
+so the next sign-in in that browser shows the Quran ID account chooser, where the
+user can continue or use another account.
 
 ```javascript
 app.get("/logout", (req, res) => {
   req.session.regenerate(() => {
-    req.session.selectAccount = true;
     res.redirect("/");
   });
 });
