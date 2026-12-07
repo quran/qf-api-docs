@@ -19,7 +19,7 @@ Review checklist:
 - `CLIENT_SECRET` and `SESSION_SECRET` never reach browser/mobile code. Public-client user tokens use secure platform-appropriate storage and never appear in logs.
 - Content/Search app tokens are separate from signed-in user session tokens.
 - Signed-in User API calls require a valid user session.
-- Logout uses OIDC end-session.
+- Logout clears the app session and deletes or revokes stored tokens.
 - OAuth callback, refresh, session storage, and logout match the Developer Console app type: in-app for public frontend/mobile clients or server-side for confidential backend/server clients.
 - `.env.example` documents required runtime variables without real secrets.
 - Response handling covers success variations and common error status codes.
@@ -34,7 +34,7 @@ Common findings:
 - A public client that omits the PKCE verifier/challenge, or a confidential client that exchanges tokens in browser/mobile code.
 - Access tokens or refresh tokens stored in local storage.
 - App-level Content/Search tokens reused as user session tokens.
-- Logout only deletes local state.
+- Logout leaves the app session or stored tokens in place.
 - Error responses are assumed to have only one shape.
 - Python notebooks, logs, or generated artifacts expose tokens or client secrets.
 - User API routes are added without checking the matching OAuth2 scope.

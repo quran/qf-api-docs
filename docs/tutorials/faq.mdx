@@ -74,11 +74,9 @@ Store refresh tokens securely and use each one only once. Refresh tokens allow y
 
 No. These demo credentials are for testing only and should not be used in production applications.
 
-### How do I redirect users back to my app after logout?
+### How do I sign a user out of my app?
 
-Include the `post_logout_redirect_uri` parameter when calling the logout endpoint **and** pass `id_token_hint` (the ID token from the login response). The redirect URI must be pre-registered in your OAuth2 client's `post_logout_redirect_uris` configuration. If `post_logout_redirect_uri` is set without `id_token_hint`, the logout request will be rejected.
-
-See [Logout with Redirect](/docs/tutorials/oidc/example-integration#4-logout-with-redirect) for implementation examples.
+Clear your app's session and delete any tokens it stores. To make the tokens stop working too, revoke the refresh token with `POST {authBaseUrl}/oauth2/revoke`. Signing out of your app does not sign the user out of Quran ID, so the next sign-in in that browser is automatic unless you add `qid_select_account=1` or `prompt=login`. Add `qid_select_account=1` to the first sign-in after a sign-out, so someone else on the same browser can choose another account. See [Logout](/docs/tutorials/oidc/example-integration#4-logout) for an example of clearing the session.
 
 ### How do I let users sign in with a different account?
 

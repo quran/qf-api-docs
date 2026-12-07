@@ -87,13 +87,14 @@ test('prompts constrain agents to official commands, docs, SDK boundaries, and c
   assert.match(oauthPrompt, /authenticated User API smoke check/);
   assert.match(
     oauthPrompt,
-    /frontend\/mobile public client[\s\S]*end-session flow in the app/,
+    /frontend\/mobile public client[\s\S]*clear local tokens on logout/,
   );
   assert.match(
     oauthPrompt,
     /backend\/server confidential client[\s\S]*logout route/,
   );
   assert.doesNotMatch(oauthPrompt, /^- Add a logout route/m);
+  assert.doesNotMatch(oauthPrompt, /end-session/);
 
   const reviewPrompt = readPrompt('qf-review-existing-integration.md');
   assert.match(reviewPrompt, /app type selected in Developer Console/);

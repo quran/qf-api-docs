@@ -53,8 +53,16 @@
       "target": "/docs/oauth2_apis_versioned/1.0.0/oauth-2-apis/"
     },
     {
+      "source": "/docs/oauth2_apis_versioned/1.0.0/revoke-oidc-session",
+      "target": "/docs/tutorials/oidc/getting-started-with-oauth2/"
+    },
+    {
       "source": "/docs/oauth2_apis_versioned/oauth2_apis",
       "target": "/docs/oauth2_apis_versioned/1.0.0/oauth-2-apis/"
+    },
+    {
+      "source": "/docs/oauth2_apis_versioned/revoke-oidc-session",
+      "target": "/docs/tutorials/oidc/getting-started-with-oauth2/"
     },
     {
       "source": "/docs/sdk/audio",

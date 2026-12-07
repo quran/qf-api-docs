@@ -57,7 +57,7 @@ npx @quranjs/create-app@latest doctor
 - Never expose `CLIENT_SECRET` or `SESSION_SECRET` to browser/mobile code. Public-client user tokens may live in the app but must use secure platform-appropriate storage and must never be logged.
 - Keep app-level Content/Search tokens separate from signed-in user session tokens.
 - Do not call signed-in User APIs without a valid user session.
-- Do not bypass OIDC logout.
+- On logout, clear the app session and delete or revoke stored tokens.
 
 ## Prompt Registry
 
@@ -82,7 +82,7 @@ For all agents, require verification commands before finalizing changes. The gen
 - Confirm the app uses the correct SDK entrypoint for each runtime.
 - Confirm secrets and tokens are not in browser files, public config, logs, or rendered HTML.
 - Confirm OAuth callback, refresh, session storage, and logout follow the Developer Console app type: in-app for public frontend/mobile clients or server-side for confidential backend/server clients.
-- Confirm OIDC logout is preserved.
+- Confirm logout clears the app session and stored tokens.
 - Confirm signed-in User API calls require a valid user session.
 - Confirm response handling covers success variations and common error status codes.
 
