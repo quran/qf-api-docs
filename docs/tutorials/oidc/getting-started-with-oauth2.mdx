@@ -174,7 +174,7 @@ Use these docs:
 
 - `ui_locales=LANGUAGE_TAGS` (OIDC preference for the hosted login and consent UI)
 - `login_hint=EMAIL` (prefill the sign-in form; see [Suggest an account with `login_hint`](#login-hint))
-- `prompt` (standard OpenID Connect values are accepted, for example `prompt=none` for a silent session check)
+- `prompt=none` (standard OpenID Connect silent check: uses the existing Quran ID session without showing any page, or returns an error such as `login_required`)
 - `max_age=SECONDS` (ask the user to sign in again if their last sign-in was more than SECONDS ago; see [Require a recent sign-in with `max_age`](#max-age))
 
 **Environment bases**
@@ -339,16 +339,8 @@ sign-in in that browser shows the account chooser.
 If your app knows which account the user wants, send its email address as
 `login_hint`. Quran ID prefills the email field on the sign-in form.
 
-If the browser is signed in to a different account than the `login_hint`
-email, Quran ID shows the account chooser.
-The comparison ignores letter case but is otherwise exact, so an alias of the
-same mailbox (for example `name+app@example.com`) counts as a different account.
-
-:::note
-This changes how an existing `login_hint` behaves. Quran ID used to sign the
-user in with the browser's account when the hint named a different one. If your
-app sends `login_hint`, expect the account chooser in that case.
-:::
+If the browser is already signed in, Quran ID shows the account chooser first,
+whichever account the hint names.
 
 #### Require a recent sign-in with `max_age` {#max-age}
 

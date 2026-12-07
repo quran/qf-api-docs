@@ -150,7 +150,7 @@ test('OAuth2 tutorial documents the default account chooser', () => {
   assert.match(tutorial, /### Account chooser for signed-in users \{#account-chooser\}/);
   assert.match(tutorial, /<a id="sign-in-with-a-different-account"/);
   assert.match(tutorial, /Your app needs no extra parameter/);
-  assert.match(tutorial, /`prompt` \(standard OpenID Connect values are accepted/);
+  assert.match(tutorial, /`prompt=none` \(standard OpenID Connect silent check/);
   assert.match(tutorial, /`login_hint=EMAIL` \(prefill the sign-in form/);
   assert.doesNotMatch(tutorial, /\/oauth2\/sessions\/logout|id_token_hint|post_logout_redirect_uri/);
   assert.match(tutorial, /Signing out of your app does not sign the user out of Quran ID/);
