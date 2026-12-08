@@ -82,10 +82,6 @@ Clear your app's session and delete any tokens it stores. To make the tokens sto
 
 Your app needs no extra parameter. If the user is already signed in to Quran ID in that browser, Quran ID always shows an account chooser, so the user can continue with that account or use another account. See [Account chooser for signed-in users](/docs/tutorials/oidc/getting-started-with-oauth2#account-chooser).
 
-### Can I pre-fill the user's email on the Quran ID sign-in page?
-
-Yes. Send the email address as `login_hint` in the authorization URL, and Quran ID prefills the email field on the sign-in form. If the browser is already signed in, Quran ID shows the account chooser first. See [Suggest an account with `login_hint`](/docs/tutorials/oidc/getting-started-with-oauth2#login-hint).
-
 ### How do I display my app's logo on the consent page?
 
 Your logo is displayed automatically if `logo_uri` is configured in your OAuth2 client registration. See [Client Configuration](/docs/tutorials/oidc/client-setup) for details on setting up your client metadata.

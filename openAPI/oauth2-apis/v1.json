@@ -622,27 +622,6 @@
               "type": "string",
               "example": "veimvfgqexjicockrwsgcb333o3a"
             }
-          },
-          {
-            "in": "query",
-            "name": "login_hint",
-            "description": "Email address of the account the user wants to sign in with. It prefills the email field on the sign-in form.\n\nIf the browser is signed in to a different account than this email, the account chooser shows. The comparison ignores letter case but is otherwise exact, so an alias of the same mailbox counts as a different account. With `prompt=none`, such a request redirects to your redirect URI with `error=account_selection_required`.",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "example": "user@example.com"
-            }
-          },
-          {
-            "in": "query",
-            "name": "max_age",
-            "description": "Maximum time in seconds since the user last signed in. If the user last signed in to Quran ID more than `max_age` seconds ago, Quran ID asks them to sign in again (password or social sign-in), even if they are still signed in in the browser. Within that time, Quran ID does not ask again. `0` always asks. Use it before sensitive actions.\n\nThe ID token's `auth_time` claim tells when the user last signed in. The sign-in form replaces the account chooser and any account can sign in, so check that `sub` is the user you expected. With `prompt=none`, a sign-in older than `max_age` redirects to your redirect URI with `error=login_required`.",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "minimum": 0,
-              "example": 300
-            }
           }
         ],
         "responses": {

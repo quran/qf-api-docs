@@ -173,9 +173,6 @@ Use these docs:
 **Optional query params:**
 
 - `ui_locales=LANGUAGE_TAGS` (OIDC preference for the hosted login and consent UI)
-- `login_hint=EMAIL` (prefill the sign-in form; see [Suggest an account with `login_hint`](#login-hint))
-- `prompt=none` (standard OpenID Connect silent check: uses the existing Quran ID session without showing any page, or returns an error such as `login_required`)
-- `max_age=SECONDS` (ask the user to sign in again if their last sign-in was more than SECONDS ago; see [Require a recent sign-in with `max_age`](#max-age))
 
 **Environment bases**
 
@@ -333,32 +330,6 @@ On sign-out, clear your app's session. To make the user's tokens stop working
 as well, revoke them with `POST {authBaseUrl}/oauth2/revoke`.
 Signing out of your app does not sign the user out of Quran ID, so the next
 sign-in in that browser shows the account chooser.
-
-#### Suggest an account with `login_hint` {#login-hint}
-
-If your app knows which account the user wants, send its email address as
-`login_hint`. Quran ID prefills the email field on the sign-in form.
-
-If the browser is already signed in, Quran ID shows the account chooser first,
-whichever account the hint names.
-
-#### Require a recent sign-in with `max_age` {#max-age}
-
-Send `max_age` (in seconds) to require a recent sign-in, for example before a
-sensitive action. If the user last signed in to Quran ID more than that many
-seconds ago, Quran ID asks them to sign in again (password or social sign-in),
-even though they are still signed in. Within that time, Quran ID does not ask
-again. `max_age=0` always asks.
-
-```js
-params.set("max_age", "300"); // sign in again if the last sign-in was over 5 minutes ago
-```
-
-The ID token's `auth_time` claim tells when the user last signed in (seconds
-since the Unix epoch). The sign-in form replaces the account chooser, and
-`login_hint` still prefills it. Any account can sign in there, so check that
-`sub` is the user you expected. With `prompt=none`, a sign-in older than
-`max_age` returns `error=login_required`.
 
 ---
 

@@ -12,7 +12,7 @@ Requirements:
 - Keep `CLIENT_SECRET` and `SESSION_SECRET` out of browser/mobile code. Store public-client user tokens with secure platform-appropriate storage and never log them.
 - Keep app-level Content/Search tokens separate from signed-in user session tokens.
 - Do not call signed-in User APIs unless the user has a valid session.
-- On logout, clear the app session and delete or revoke stored tokens. Do not use the SDK's `oauth2.logout` helper or the OpenID Connect end-session endpoint.
+- On logout, clear the app session and delete or revoke stored tokens. The user stays signed in to Quran ID. Do not use the SDK's `oauth2.logout` helper.
 - Before adding or changing any API call, identify the official docs page or OpenAPI path, auth type, required scopes, request parameters, and success/error response shape.
 - Use SDK helpers first. Use raw endpoint calls only when there is no SDK helper, and keep them within the same public/confidential runtime boundary; Content and Search calls stay on the server.
 - Produce a short implementation note that lists each API call, SDK entrypoint, endpoint family, auth type, and verification command.
