@@ -144,38 +144,43 @@ test('OAuth2 tutorial documents hosted authorization UI localization', () => {
   assert.doesNotMatch(tutorial, /localhost|quran-oauth2-client-example/);
 });
 
-test('OAuth2 tutorial documents qid_select_account for account switching', () => {
+test('OAuth2 tutorial documents the default account chooser', () => {
   const tutorial = readDoc('tutorials/oidc/getting-started-with-oauth2.mdx');
 
-  assert.match(tutorial, /### Let users sign in with a different account \{#sign-in-with-a-different-account\}/);
-  assert.match(tutorial, /`qid_select_account=1` \(show an account chooser/);
-  assert.match(tutorial, /`prompt=select_account` is not supported/);
-  assert.match(tutorial, /account_selection_required/);
-  assert.match(tutorial, /`login_hint=EMAIL` \(prefill the sign-in form/);
-  assert.doesNotMatch(tutorial, /\/oauth2\/sessions\/logout|id_token_hint|post_logout_redirect_uri/);
+  assert.match(tutorial, /### Account chooser for signed-in users \{#account-chooser\}/);
+  assert.match(tutorial, /<a id="sign-in-with-a-different-account"/);
+  assert.match(tutorial, /Your app needs no extra parameter/);
   assert.match(tutorial, /Signing out of your app does not sign the user out of Quran ID/);
-  assert.match(tutorial, /Offer "Sign in with a different account" by adding qid_select_account=1/);
-  assert.doesNotMatch(tutorial, /different account[^.\n]*prompt=login/);
-  assert.ok((tutorial.match(/\]\(#sign-in-with-a-different-account\)/g) || []).length >= 3);
+  assert.doesNotMatch(tutorial, /qid_select_account|select_account|prompt=login/);
+  assert.ok((tutorial.match(/\]\(#account-chooser\)/g) || []).length >= 2);
 });
 
-test('OAuth2 tutorial and authorize reference document max_age', () => {
-  const tutorial = readDoc('tutorials/oidc/getting-started-with-oauth2.mdx');
+const listDocFiles = (dir) =>
+  fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) return listDocFiles(full);
+    return /\.(md|mdx|txt)$/.test(entry.name) ? [full] : [];
+  });
+
+test('docs do not document prompt, login_hint, max_age, id_token_hint, select_account or OIDC logout', () => {
+  const removed =
+    /\bprompt=|`prompt`|login_hint|loginHint|max_age|maxAge|id_token_hint|select_?account|post_logout_redirect_uri|end_session_endpoint|end-session|\/oauth2\/sessions\/logout/i;
+  const files = [
+    ...listDocFiles(docsRoot),
+    ...listDocFiles(path.join(__dirname, '..', 'static')),
+  ];
+
+  assert.ok(files.length > 50);
+  for (const file of files) {
+    assert.doesNotMatch(fs.readFileSync(file, 'utf8'), removed, file);
+  }
+
   const spec = JSON.parse(
     fs.readFileSync(path.join(__dirname, '..', 'openAPI', 'oauth2-apis', 'v1.json'), 'utf8'),
   );
-  const authorizeParams = Object.values(spec.paths)
-    .flatMap((item) => Object.values(item))
-    .flatMap((op) => op.parameters || []);
-  const maxAge = authorizeParams.find((param) => param.name === 'max_age');
-
-  assert.match(tutorial, /#### Require a recent sign-in with `max_age` \{#max-age\}/);
-  assert.match(tutorial, /`max_age=SECONDS` \(ask the user to sign in again/);
-  assert.match(tutorial, /`auth_time` claim/);
-  assert.match(tutorial, /`prompt=none`, a sign-in older than\s+`max_age` returns `error=login_required`/);
-  assert.ok(maxAge, 'authorize reference lists max_age');
-  assert.equal(maxAge.schema.type, 'integer');
-  assert.match(maxAge.description, /`error=login_required`/);
+  const names = spec.paths['/oauth2/auth'].get.parameters.map((param) => param.name);
+  assert.deepEqual(names, ['response_type', 'client_id', 'redirect_uri', 'scope', 'state']);
+  assert.ok(!Object.keys(spec.paths).some((route) => /logout/.test(route)));
 });
 
 test('preserves Client Credentials as the required token path for all Content APIs', () => {

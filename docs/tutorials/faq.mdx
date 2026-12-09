@@ -76,15 +76,11 @@ No. These demo credentials are for testing only and should not be used in produc
 
 ### How do I sign a user out of my app?
 
-Clear your app's session and delete any tokens it stores. To make the tokens stop working too, revoke the refresh token with `POST {authBaseUrl}/oauth2/revoke`. Signing out of your app does not sign the user out of Quran ID, so the next sign-in in that browser is automatic unless you add `qid_select_account=1` or `prompt=login`. Add `qid_select_account=1` to the first sign-in after a sign-out, so someone else on the same browser can choose another account. See [Logout](/docs/tutorials/oidc/example-integration#4-logout) for an example of clearing the session.
+Clear your app's session and delete any tokens it stores. To make the tokens stop working too, revoke the refresh token with `POST {authBaseUrl}/oauth2/revoke`. Signing out of your app does not sign the user out of Quran ID, so the next sign-in in that browser shows the Quran ID account chooser, where the user can continue or use another account. See [Logout](/docs/tutorials/oidc/example-integration#4-logout) for an example of clearing the session.
 
 ### How do I let users sign in with a different account?
 
-Add `qid_select_account=1` to the authorization URL. If the user is already signed in to Quran ID in that browser, Quran ID shows an account chooser: **Continue** next to the current account keeps it, and **Use another account** shows the sign-in form, while the current account stays signed in until the new sign-in finishes. Use `prompt=login` instead only when the user must sign in again, because it always shows the sign-in form without the account chooser. See [Let users sign in with a different account](/docs/tutorials/oidc/getting-started-with-oauth2#sign-in-with-a-different-account).
-
-### Can I pre-fill the user's email on the Quran ID sign-in page?
-
-Yes. Send the email address as `login_hint` in the authorization URL, and Quran ID prefills the email field on the sign-in form. If the browser is already signed in to that account, sign-in continues with it; if it is signed in to a different account, Quran ID shows the account chooser first, even without `qid_select_account`. See [Suggest an account with `login_hint`](/docs/tutorials/oidc/getting-started-with-oauth2#login-hint).
+Your app needs no extra parameter. If the user is already signed in to Quran ID in that browser, Quran ID always shows an account chooser, so the user can continue with that account or use another account. See [Account chooser for signed-in users](/docs/tutorials/oidc/getting-started-with-oauth2#account-chooser).
 
 ### How do I display my app's logo on the consent page?
 

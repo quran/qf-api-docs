@@ -77,6 +77,8 @@ test('prompts constrain agents to official commands, docs, SDK boundaries, and c
   assert.match(sdkPrompt, /Backend\/server app/);
   assert.match(sdkPrompt, /Use SDK helpers first/);
   assert.match(sdkPrompt, /implementation note that lists each API call/);
+  assert.match(sdkPrompt, /On logout, clear the app session[\s\S]*The user stays signed in to Quran ID/);
+  assert.doesNotMatch(sdkPrompt, /end-session/);
 
   const oauthPrompt = readPrompt('qf-oauth-user-apis.md');
   assert.match(oauthPrompt, /skills get oauth/);
