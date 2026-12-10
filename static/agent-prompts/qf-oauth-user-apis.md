@@ -25,9 +25,10 @@ Implementation checklist:
 
 - Add an auth start route or action that creates state, nonce, and PKCE values.
 - Validate callback state and retain the PKCE verifier until the one-time code exchange completes.
+- Handle the callback result before exchanging: read and clear the stored state and PKCE verifier first, and reject the callback if the stored or returned state is missing or they differ. `error=access_denied` almost always means the user pressed Cancel (rarely, the account no longer exists), so log `error_description` and return them to where they started, still signed out, with the sign-in button and no error message; any other `error` gets a short generic message and logs `error` and `error_description`. Use the SDK's `parseAuthorizationResponse` helper when available.
 - For a frontend/mobile public client, exchange and refresh without a secret, use secure platform-appropriate token storage, and clear local tokens on logout.
 - For a backend/server confidential client, add server callback, refresh, and logout routes; keep tokens in server session storage or secure `httpOnly` cookies; proxy signed-in User API calls through server routes; and have the logout route clear the session.
-- Add negative tests for missing session, expired token, and invalid callback state.
+- Add negative tests for missing session, expired token, invalid callback state, and a cancelled sign-in (`error=access_denied`).
 - Add at least one authenticated User API smoke check with a valid user token, or document why live auth validation was not possible.
 - Report the exact SDK entrypoints and docs/OpenAPI sources used.
 

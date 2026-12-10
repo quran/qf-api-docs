@@ -215,7 +215,7 @@ const authUrl = client.oauth2.v1.authorizeUrl({
 });
 ```
 
-The callback must validate `state`, retrieve and remove the stored verifier, and pass it as `codeVerifier` to `client.oauth2.v1.exchangeCode`. See the [Public Quickstart](/docs/sdk/javascript/public-quickstart) for the complete callback example.
+The callback must read the result with `parseAuthorizationResponse` from `@quranjs/api/public` (4.1.0 or later), retrieve and remove the stored state and verifier, reject the callback if the stored or returned `state` is missing or they differ, and pass the verifier as `codeVerifier` to `client.oauth2.v1.exchangeCode` only when sign-in succeeded. A `cancelled` result (`error=access_denied`, almost always because the user pressed Cancel) returns the user to where they started, still signed out, with no error message. See the [Public Quickstart](/docs/sdk/javascript/public-quickstart#exchange-the-callback-code) for the complete callback example.
 
 Quran ID always shows an account chooser to a user who is already signed in: **Continue** keeps the current account, and **Use another account** signs in a different one, so a "Switch account" button needs no extra option. See [Let users switch accounts](/docs/sdk/javascript/public-quickstart#let-users-switch-accounts).
 
