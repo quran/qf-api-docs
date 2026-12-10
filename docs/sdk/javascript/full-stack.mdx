@@ -50,8 +50,8 @@ Both clients explicitly use pre-live for safe development and testing. Default P
 ## Short Flow
 
 1. Frontend creates the authorize URL and sends the user to Quran ID sign-in.
-2. Frontend receives the authorization code.
-3. Frontend sends `code + code_verifier + redirect_uri` to the backend.
+2. Frontend reads the callback with `parseAuthorizationResponse(window.location.href)` from `@quranjs/api/public` (4.1.0 or later), clears the stored state and verifier, and rejects the callback if the stored or returned `state` is missing or they differ. If the result is `cancelled` (`error=access_denied`, almost always because the user pressed Cancel), it returns the user to where they started, still signed out, with no error message; for an `error` result it shows a short generic message. See [Handle the authorization response](/docs/tutorials/oidc/getting-started-with-oauth2#handle-the-authorization-response).
+3. On `success`, frontend sends `code + code_verifier + redirect_uri` to the backend.
 4. Backend exchanges the code.
 5. Backend calls Content or approved User APIs as needed. Search calls require separate Search permission in Developer Console.
 

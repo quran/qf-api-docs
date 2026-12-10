@@ -126,7 +126,7 @@ Follow these requirements:
 - Create an app in Developer Console and follow the flow for its selected app type.
 - For a backend/server app, keep QF_CLIENT_SECRET server-side. For a browser/mobile app, use PKCE without a client secret.
 - Build the authorization URL with state, nonce, code_challenge, and code_challenge_method=S256.
-- Validate state on callback, then exchange code + redirect_uri + code_verifier at POST {authBaseUrl}/oauth2/token.
+- On the callback, read and clear the stored state and code_verifier first, then reject the callback if the stored or returned state is missing or they differ. If the callback has error=access_denied (almost always the user pressed Cancel; rarely the account no longer exists), log error_description and return them to the page they started from, still signed out, with the sign-in button available and no error message. For any other error, show a short generic message and log error and error_description. Only when there is a code and no error, exchange code + redirect_uri + code_verifier at POST {authBaseUrl}/oauth2/token.
 - For confidential clients, exchange and refresh tokens on the backend with client authentication.
 - Store refresh tokens securely and refresh access tokens once when they expire.
 - Quran ID shows an account chooser when the browser is already signed in, so the user can continue or use another account; no extra parameter is needed. On sign-out, clear the app session (and revoke its tokens at POST {authBaseUrl}/oauth2/revoke if they should stop working). Signing out of the app does not sign the user out of Quran ID.
@@ -277,8 +277,8 @@ function randomString(bytes = 16) {
 
 /**
  * Store { state, nonce, codeVerifier, redirectUri } in a server session
- * BEFORE redirecting, then validate state on callback and use codeVerifier
- * in the token exchange.
+ * BEFORE redirecting, with the page the user started from (returnTo), then
+ * validate state on callback and use codeVerifier in the token exchange.
  */
 function buildAuthorizationUrl({
   redirectUri,
@@ -335,6 +335,88 @@ sign-in in that browser shows the account chooser.
 
 ## Step 3: Exchange Code for Tokens {#step-3-exchange-code-for-tokens}
 
+### Handle the authorization response {#handle-the-authorization-response}
+
+When the user finishes on Quran ID, Quran ID redirects the browser back to your
+`redirect_uri`. The query string tells you how sign-in ended.
+
+**The user approved:**
+
+```
+https://your-app.com/oauth/callback?code=AUTHORIZATION_CODE&state=VeimvfgqexjiCoCkRWSGcb333o3a
+```
+
+**The user pressed Cancel on the consent screen:**
+
+```
+https://your-app.com/oauth/callback?error=access_denied&error_description=The+resource+owner+denied+the+request&state=VeimvfgqexjiCoCkRWSGcb333o3a
+```
+
+This is the standard OAuth 2.0 error response ([RFC 6749 §4.1.2.1](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1.2.1), [OpenID Connect Core §3.1.2.6](https://openid.net/specs/openid-connect-core-1_0.html#AuthError)). Handle every callback in this order:
+
+1. **Read and clear what you stored in Step 2.** Take the stored `state`, `nonce`, and `code_verifier` out of the session first, whatever the outcome, so the cancel and error branches clear them too; a new sign-in creates new ones.
+2. **Verify `state`.** Reject the callback if the stored `state` is missing, the returned `state` is missing, or they differ. Do this for error responses too.
+3. **If `error` is `access_denied`**, the user almost always pressed Cancel. This is a normal outcome, not a failure: return the user to the page they started from, still signed out, keep the sign-in button available, and show no error message. Quran ID also sends `access_denied`, rarely, when the signed-in account no longer exists (`error_description` is "The user account no longer exists"); handle it the same way. Log `error_description` so you can tell the two apart.
+4. **If there is any other `error`**, show a short, generic message such as "Sign-in didn't work. Please try again." and log `error` and `error_description` for debugging. `error_description` is meant for developers, not for users.
+5. **Otherwise, if there is a `code`**, exchange it for tokens as described [below](#exchange-the-code). Never exchange a code when `error` is present.
+
+| `error` | What it means | What your app should do |
+| --- | --- | --- |
+| `access_denied` | Almost always, the user pressed Cancel on the consent screen; rarely, the signed-in account no longer exists | Return the user to where they started, signed out, with no error message; log `error_description` |
+| `invalid_request` | The authorization request is missing a required parameter or has an invalid one | Show a generic message; fix the authorization URL from [Step 2](#step-2-build-authorization-url-with-pkce) |
+| `invalid_scope` | A requested scope is unknown or not approved for your client | Show a generic message; request only the scopes approved for your client (see [Common Issues](#common-issues-troubleshooting)) |
+| `unauthorized_client` | Your client is not allowed to request an authorization code this way | Show a generic message; check your app in Developer Console |
+| `unsupported_response_type` | The request did not use `response_type=code` | Show a generic message; send `response_type=code` |
+| `server_error` | Quran ID hit an unexpected error | Show a generic message and let the user try again |
+| `temporarily_unavailable` | Quran ID is temporarily unable to handle the request | Show a generic message and let the user try again later |
+
+If the `client_id` or `redirect_uri` itself is invalid, Quran ID cannot redirect back safely, so it shows the error on its own page and your callback is not called.
+
+**Callback handler (Node, Express, server-side):**
+
+```js
+app.get("/oauth/callback", async (req, res) => {
+  const { code, state, error, error_description } = req.query;
+  // 1. Read and clear what Step 2 saved (state, nonce, codeVerifier,
+  //    redirectUri, returnTo), so every branch below leaves it cleared.
+  const pending = req.session.oauthRequest;
+  delete req.session.oauthRequest;
+
+  // 2. Verify state for every response, including errors.
+  if (!pending?.state || !state || state !== pending.state) {
+    return res.status(403).send("Invalid state parameter");
+  }
+
+  // 3. Almost always the user pressed Cancel (rarely, the account no longer
+  //    exists): back to where they started, signed out, no error message.
+  if (error === "access_denied") {
+    console.info("Quran ID sign-in not completed", { error_description });
+    return res.redirect(pending.returnTo || "/");
+  }
+
+  // 4. Any other error: a generic message for the user, the details in your logs.
+  if (error || !code) {
+    console.warn("Quran ID sign-in failed", { error, error_description });
+    return res.redirect("/?signin=failed");
+  }
+
+  // 5. Success: exchange the code (see the examples below).
+  const tokens = await exchangeCodeForTokensConfidential({
+    code,
+    redirectUri: pending.redirectUri,
+    codeVerifier: pending.codeVerifier,
+  });
+  // ...validate the ID token and its nonce, then start your app session.
+  res.redirect(pending.returnTo || "/");
+});
+```
+
+:::tip Using an SDK?
+The JavaScript SDK's `parseAuthorizationResponse()` and the Python SDK's `parse_authorization_response()` read the callback and return success, cancelled, or error for you. You still verify `state` yourself. See [Public Quickstart](/docs/sdk/javascript/public-quickstart#exchange-the-callback-code) and [Python Authentication](/docs/sdk/python/authentication#oauth2-helpers).
+:::
+
+### Exchange the code {#exchange-the-code}
+
 - Token endpoint: `/oauth2/token`
 - Method: `POST`
 - **How you authenticate depends on your [client type](#client-types).**
@@ -354,6 +436,8 @@ app.use(express.json());
 
 const authBaseUrl = "https://prelive-oauth2.quran.foundation";
 
+// The app calls this only after its callback verified state and found a code
+// and no error (see "Handle the authorization response" above).
 app.post("/api/auth/qf/exchange", async (req, res) => {
   const { code, codeVerifier, redirectUri } = req.body;
 
@@ -759,6 +843,7 @@ def refresh_access_token(refresh_token: str):
 | `invalid_grant`           | Bad/expired/used `code` or `refresh_token` | Ensure one-time use, check clock skew                |
 | `redirect_uri_mismatch`   | Redirect URI not exact match               | Align with registered value                          |
 | `invalid_scope`           | Scope misspelled, not approved for the client, or a child scope was requested when only the parent scope was approved | Request the exact approved scopes. If approved for `note`, request `note`, not `note.read` or `note.create` unless those child scopes were separately approved |
+| Users who cancel see an error | The callback treats `error=access_denied` (almost always the user pressed Cancel on the consent screen) as a failure | Handle `access_denied` as a normal outcome: return the user to the page they started from, still signed out, with the sign-in button and no error message. See [Handle the authorization response](#handle-the-authorization-response) |
 | `401 Unauthorized` (APIs) | Missing/expired token                      | Send `x-auth-token` and `x-client-id`, refresh token |
 | `403 Forbidden` (APIs)    | Direct browser call from a restricted origin, or scope/permission is not granted | For web apps, route the request through your backend or proxy; otherwise use a supported browser origin and request the correct scope |
 

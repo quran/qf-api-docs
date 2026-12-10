@@ -180,16 +180,28 @@ app.get("/auth", (req, res) => {
 
 ```javascript
 app.get("/callback", async (req, res) => {
-  const { code, state } = req.query;
+  const { code, state, error, error_description } = req.query;
   const oauthRequest = req.session.oauthRequest;
 
-  if (!oauthRequest || !state || state !== oauthRequest.state) {
+  // Make state, nonce, and verifier single-use, whatever the outcome.
+  delete req.session.oauthRequest;
+
+  if (!oauthRequest?.state || !state || state !== oauthRequest.state) {
     console.error("State mismatch - possible CSRF attack");
     return res.status(403).send("Invalid state parameter");
   }
 
-  // Make state, nonce, and verifier single-use.
-  delete req.session.oauthRequest;
+  // Almost always the user pressed Cancel on the consent screen (rarely, the
+  // account no longer exists): stay signed out, no error message.
+  if (error === "access_denied") {
+    console.info("Sign-in not completed:", error_description);
+    return res.redirect("/");
+  }
+
+  if (error || !code) {
+    console.error("Authorization failed:", error, error_description);
+    return res.status(400).send("Sign-in didn't work. Please try again.");
+  }
 
   try {
     const tokenResponse = await client.getToken({

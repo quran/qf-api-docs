@@ -21,6 +21,7 @@ Review checklist:
 - Signed-in User API calls require a valid user session.
 - Logout clears the app session and deletes or revokes stored tokens.
 - OAuth callback, refresh, session storage, and logout match the Developer Console app type: in-app for public frontend/mobile clients or server-side for confidential backend/server clients.
+- The OAuth callback reads and clears the stored state and PKCE verifier first, rejects the callback if the stored or returned state is missing or they differ, treats `error=access_denied` (almost always the user pressed Cancel) as a quiet return to the signed-out page with no error message, and never exchanges a code when `error` is present.
 - `.env.example` documents required runtime variables without real secrets.
 - Response handling covers success variations and common error status codes.
 - Every API call maps to an official docs page or OpenAPI path with the expected auth type and scopes.
@@ -35,6 +36,7 @@ Common findings:
 - Access tokens or refresh tokens stored in local storage.
 - App-level Content/Search tokens reused as user session tokens.
 - Logout leaves the app session or stored tokens in place.
+- A cancelled sign-in (`error=access_denied`) is shown to the user as an error.
 - Error responses are assumed to have only one shape.
 - Python notebooks, logs, or generated artifacts expose tokens or client secrets.
 - User API routes are added without checking the matching OAuth2 scope.
