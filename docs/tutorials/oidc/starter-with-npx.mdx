@@ -10,11 +10,11 @@ description: "Fastest way to scaffold a production-shaped Quran Foundation app w
 :::info Quick Summary
 **Audience:** Developers who want a complete starter app instead of wiring Quran ID sign-in (OAuth2), sessions, reader/search, and user features from scratch.
 
-**Prerequisites:** A **Backend/server app** created in [Developer Console](https://dev-console.quran.foundation/projects/new), its pre-live `client_id` and one-time `client_secret`, app URLs, and approved scopes for the user features you keep.
+**Prerequisites:** A **Backend/server app** created in [Developer Console](https://dev-console.quran.foundation/projects/new) or provisioned via the `@quranjs/create-app` CLI (`login` + `apps create`), its `client_id` and one-time `client_secret`, app URLs (for `oauth` apps), and approved scopes for the user features you keep.
 
-**Recommended path:** Start with `next` unless you specifically want SvelteKit, configure environment variables, then customize the generated app.
+**Recommended path:** Choose `--template next` (or `--template sveltekit`) for full Quran ID sign-in + Content + User APIs, or `--template proxy` for a lightweight server proxy over Content and audio APIs.
 
-**Outcome:** A local app with [Quran ID](/docs/quran-id) sign-in, Quran content, a permission-gated search surface, and signed-in user feature surfaces already wired through the SDK.
+**Outcome:** A local app with [Quran ID](/docs/quran-id) sign-in, Quran content, a permission-gated search surface, and signed-in user feature surfaces already wired through the SDK, or, with `--template proxy`, a small server that serves Quran content and audio without sign-in.
 :::
 
 Use this page when the starter app is a useful base for your product. If you already have your own UI and backend, use the [JavaScript SDK guide](/docs/sdk/javascript) and [User APIs Quickstart](/docs/tutorials/oidc/user-apis-quickstart) instead.
@@ -29,14 +29,104 @@ The scaffold includes its Search page and API route, but Search in the generated
 
 ## Primary Command
 
+Next.js full-stack template:
+
 ```bash
 npx @quranjs/create-app@latest my-quran-app --template next --package-manager npm --install --git --sdk-source npm --yes
 ```
 
-SvelteKit template:
+SvelteKit full-stack template:
 
 ```bash
 npx @quranjs/create-app@latest my-quran-app --template sveltekit --package-manager npm --install --git --sdk-source npm --yes
+```
+
+Thin backend proxy starter (`--template proxy`):
+
+```bash
+npx @quranjs/create-app@latest my-quran-proxy --template proxy --package-manager npm --install --git --sdk-source npm --yes
+```
+
+### Thin Backend Proxy (`--template proxy`) {#template-proxy}
+
+Use `--template proxy` when you only want to serve Quran chapters, verses, and audio recitations safely from behind your own server without wiring Quran ID sign-in or user sessions. It wraps `@quranjs/api/server` with the SDK's automatic Content scope resolution (set `QF_CONTENT_SCOPE_MODE=granular` or `legacy` to pin `contentScopeMode: "granular"` or `"legacy"`), a `CORS_ALLOWED_ORIGINS` origin allowlist, sliding-window rate limiting (`429 Retry-After`), and a narrow endpoint allowlist:
+
+- `GET /api/health`
+- `GET /api/chapters`
+- `GET /api/chapters/:id`
+- `GET /api/verses/by-chapter/:id` (`per_page <= 50`)
+- `GET /api/audio/recitations/:recitationId/by-chapter/:chapterId` (`per_page <= 50`)
+
+## Authenticate & Provision Apps With the CLI {#cli-provisioning}
+
+Alongside [Developer Console](https://dev-console.quran.foundation/projects), `@quranjs/create-app` (requires 0.4.0 or later) can authenticate your developer account, list existing apps, and provision new apps directly into server-side `.env` or `.env.local` files.
+
+### Sign In (`login`, `whoami`, `logout`, `QF_CLI_TOKEN`)
+
+```bash
+# Browser PKCE (S256) login via local loopback (http://127.0.0.1:<port>/callback)
+npx @quranjs/create-app@latest login
+
+# Verify your active developer session and auth source
+npx @quranjs/create-app@latest whoami [--json]
+
+# Remove locally stored CLI credentials
+npx @quranjs/create-app@latest logout [--json]
+```
+
+Interactive `login` stores tokens under `$XDG_CONFIG_HOME/quran-foundation/cli-auth.json` (fallback `~/.config/quran-foundation/cli-auth.json` with `0700`/`0600` permissions) and supports `--oauth-base-url <url>`, `--api-base-url <url>`, `--client-id <id>`, `--callback-port <port>`, `--no-browser`, `--scope <scopes>`, and `--json`. `whoami` calls `GET <apiBaseUrl>/platform/v1/developer/me` (default `https://apis.quran.foundation`), auto-refreshes PKCE tokens, and accepts `--api-base-url`, `--oauth-base-url`, `--client-id`, and `--json`.
+
+When the matching flag is not passed, `login` reads `QF_API_BASE_URL`, `QF_OAUTH_BASE_URL`, and `QF_CLI_CLIENT_ID` from the environment and saves the values it used with the session, so later commands reuse them (`QF_API_BASE_URL` also sets the API host for `QF_CLI_TOKEN`). `--oauth-base-url` defaults to `https://oauth2.quran.foundation`, or `https://prelive-oauth2.quran.foundation` when the API base URL is `https://apis-prelive.quran.foundation`. Keep the default `--client-id` unless you were given a different CLI client ID. These variables configure the CLI only; they are not app credentials.
+
+For CI pipelines, headless environments, and AI agents, Personal CLI Keys (`qf_cli_...`) avoid interactive browser login:
+
+```bash
+# Highest-precedence environment variable override
+export QF_CLI_TOKEN="qf_cli_..."
+
+# Or store a Personal CLI Key non-interactively over stdin (avoids shell history/argv leaks)
+printf '%s' "$QF_CLI_TOKEN" | npx @quranjs/create-app@latest login --token-stdin
+```
+
+Personal CLI Keys (`qf_cli_...`) are created on the Developer Console **Account** page with configurable scopes and expiration. Keep `QF_CLI_TOKEN` strictly for developer or CI CLI operations — **never** write or commit `QF_CLI_TOKEN` into an app's `.env` or `.env.local` file. Those files hold only the provisioned app's `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, and `QF_ENV`.
+
+### Provision Apps (`apps create`, `apps list`)
+
+Create an app and write `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, and `QF_ENV` strictly to a server-side env file (default `.env`; never `NEXT_PUBLIC_*` or `PUBLIC_*`):
+
+```bash
+npx @quranjs/create-app@latest apps create \
+  --name my-quran-app \
+  --capability api-access \
+  --platform server \
+  --env prelive \
+  --accept-terms \
+  --yes
+```
+
+Key `apps create` and `apps list` flags:
+
+| Flag | Values / purpose |
+| --- | --- |
+| `--name <name>` | Display name for the app (required on `apps create`). |
+| `--capability <cap>` | `api-access` (default) or `oauth`. |
+| `--platform <target>` | `server` (default), `web`, `ios`, `android`, or `desktop`. |
+| `--client-type <type>` | `confidential` or `public`. |
+| `--redirect-uri <uri>`, `--post-logout-redirect-uri <uri>` | Repeatable OAuth callback and logout redirect URIs. At least one `--redirect-uri` is required with `--capability oauth`. |
+| `--policy-uri <https-url>`, `--tos-uri <https-url>` | Optional privacy policy and terms-of-service HTTPS URLs. |
+| `--accept-terms` | Accept Quran Foundation Developer Terms (required when passing `--yes` / running non-interactively). |
+| `--idempotency-key <uuid>` | Optional idempotency key for safe retries. |
+| `--env prelive\|production` | Target credential environment (default `prelive`). |
+| `--env-path <path>`, `--no-env-path` | Env file to write `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, `QF_ENV` (default `.env`), or skip file write. |
+| `--api-base-url <url>`, `--show-secret`, `--json`, `--yes` | Override API host, emit JSON (`clientSecret` stays hidden unless `--show-secret` is passed — avoid `--show-secret` in logs/CI), or skip prompts. |
+| `apps list` | Supports `[--api-base-url <url>] [--page <n>] [--per-page <n>] [--include-archived] [--json]`. |
+
+### Provision During Project Scaffolding
+
+When creating a project, pass `--provision-app` (or `--no-provision-app` to skip) together with `--accept-terms`, `--capability api-access|oauth`, `--policy-uri <https-url>`, `--tos-uri <https-url>`, `--env prelive|production`, and `--api-base-url <url>` to write provisioned `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, and `QF_ENV` credentials directly into `.env.local`. The secret is written to the file either way; `--show-secret` only also prints it to the terminal, so leave it out of logs and CI:
+
+```bash
+npx @quranjs/create-app@latest my-quran-proxy --template proxy --provision-app --capability api-access --env prelive --accept-terms --yes
 ```
 
 ## What You Get
@@ -45,6 +135,7 @@ npx @quranjs/create-app@latest my-quran-app --template sveltekit --package-manag
 - OAuth2/OIDC login/logout flow with server-side session architecture
 - Reader, permission-gated search, and signed-in user feature surfaces
 - Production-shaped backend boundary that keeps `client_secret` server-side
+- With `--template proxy`: a thin Content and audio HTTP proxy with no sign-in or user features
 
 ## Required Environment Variables
 

@@ -287,3 +287,129 @@ test('onboarding help sends self-service setup to Developer Console first', () =
     assert.match(helpSection, /cannot resolve|still need help/i);
   }
 });
+
+test('documents canonical audio CDN resolution consistently across OpenAPI and SDK docs', () => {
+  const spec = JSON.parse(
+    fs.readFileSync(path.join(__dirname, '..', 'openAPI', 'content', 'v4.json'), 'utf8'),
+  );
+  const jsAudio = readDoc('sdk/javascript/audio.mdx');
+  const pyAudio = readDoc('sdk/python/audio.mdx');
+  const pyVerses = readDoc('sdk/python/verses.mdx');
+  const surahRecitationMdx = readDoc('content_apis_versioned/4.0.0/list-surah-recitation.api.mdx');
+
+  for (const text of [
+    spec.components.schemas.audiofile.properties.url.description,
+    spec.components.schemas.ListSurahRecitationAudioFile.properties.url.description,
+    spec.paths['/recitations/{recitation_id}/by_chapter/{chapter_number}'].get.description,
+    surahRecitationMdx,
+    jsAudio,
+    pyAudio,
+  ]) {
+    assert.match(text, /https:\/\/verses\.quran\.foundation\//);
+  }
+
+  for (const text of [
+    spec.components.schemas.word.properties.audio_url.description,
+    jsAudio,
+    pyAudio,
+    pyVerses,
+  ]) {
+    assert.match(text, /https:\/\/audio\.qurancdn\.com\//);
+  }
+
+  for (const text of [
+    spec.components.schemas.AudioFile.properties.audio_url.description,
+    spec.components.schemas['chapter-recitation'].properties.audio_url.description,
+    jsAudio,
+    pyAudio,
+  ]) {
+    assert.match(text, /https:\/\/download\.quranicaudio\.com\//);
+  }
+});
+
+test('documents @quranjs/create-app CLI auth, provisioning, and proxy template alongside Developer Console', () => {
+  const starter = readDoc('tutorials/oidc/starter-with-npx.mdx');
+  const clientSetup = readDoc('tutorials/oidc/client-setup.mdx');
+  const quickstart = readDoc('quickstart/index.md');
+  const serverQuickstart = readDoc('sdk/javascript/server-quickstart.mdx');
+  const aiAgents = readDoc('ai-agents/index.mdx');
+
+  for (const pattern of [
+    /npx @quranjs\/create-app@latest login/,
+    /npx @quranjs\/create-app@latest whoami/,
+    /npx @quranjs\/create-app@latest logout/,
+    /QF_CLI_TOKEN/,
+    /apps create/,
+    /apps list/,
+    /--capability/,
+    /`api-access` \(default\) or `oauth`/,
+    /--platform/,
+    /`server` \(default\), `web`, `ios`, `android`, or `desktop`/,
+    /--accept-terms/,
+    /--provision-app/,
+    /--template proxy/,
+    /GET \/api\/audio\/recitations\/:recitationId\/by-chapter\/:chapterId/,
+    /contentScopeMode: "granular"/,
+  ]) {
+    assert.match(starter, pattern, `expected starter-with-npx.mdx to match ${pattern}`);
+  }
+
+  assert.match(clientSetup, /@quranjs\/create-app/);
+  assert.match(clientSetup, /QF_CLI_TOKEN/);
+  assert.match(clientSetup, /apps create/);
+  assert.match(quickstart, /--template proxy/);
+  assert.match(quickstart, /QF_CLI_TOKEN/);
+  assert.match(serverQuickstart, /--template proxy/);
+  assert.match(aiAgents, /--template proxy/);
+  assert.match(aiAgents, /QF_CLI_TOKEN/);
+  assert.match(aiAgents, /apps create/);
+});
+
+test('keeps Round 2 SDK, audio CDN, and CLI security guidance accurate', () => {
+  const pythonVerses = readDoc('sdk/python/verses.mdx');
+  const pythonAudio = readDoc('sdk/python/audio.mdx');
+  const pythonAuth = readDoc('sdk/python/authentication.mdx');
+  const jsVerses = readDoc('sdk/javascript/verses.mdx');
+  const jsAudio = readDoc('sdk/javascript/audio.mdx');
+  const starterWithNpx = readDoc('tutorials/oidc/starter-with-npx.mdx');
+  const aiAgents = readDoc('ai-agents/index.mdx');
+  const quickstart = readDoc('quickstart/index.md');
+  const clientSetup = readDoc('tutorials/oidc/client-setup.mdx');
+  const contentSpec = fs.readFileSync(
+    path.join(__dirname, '..', 'openAPI', 'content', 'v4.json'),
+    'utf8',
+  );
+
+  assert.doesNotMatch(pythonVerses, /get_verse_by_key\([^)]*word_fields=/);
+  assert.match(pythonVerses, /params=\{"word_fields": "audio_url,location"\}/);
+  assert.match(pythonVerses, /startswith\("\/\/"\)/);
+  assert.match(pythonAudio, /startswith\("\/\/"\)/);
+  assert.match(jsAudio, /\/\/\.\.\./);
+  assert.match(contentSpec, /protocol-relative URLs \(`\/\/\.\.\.`/);
+
+  for (const pythonDoc of [pythonVerses, pythonAudio, pythonAuth]) {
+    assert.match(pythonDoc, /quran-foundation-api` 0\.19\.0 (?:or|and) later/);
+  }
+  assert.ok(
+    pythonVerses.indexOf(':::note Package version') >= 0 &&
+      pythonVerses.indexOf(':::note Package version') <
+        pythonVerses.indexOf('```python'),
+    'expected Package version admonition in sdk/python/verses.mdx to precede the python code block',
+  );
+
+  const jsServerQuickstart = readDoc('sdk/javascript/server-quickstart.mdx');
+  assert.match(jsVerses, /import \{ Language \} from "@quranjs\/api"/);
+  assert.match(jsVerses, /language: Language\.ENGLISH/);
+  assert.match(jsVerses, /@quranjs\/api` 4\.2\.0 (?:or|and) later/);
+  assert.match(jsServerQuickstart, /@quranjs\/api` 4\.2\.0 (?:or|and) later/);
+
+  assert.doesNotMatch(starterWithNpx, /login --token\s+</);
+  assert.match(starterWithNpx, /Developer Console \*\*Account\*\*/);
+  assert.match(starterWithNpx, /(?:create-app` |requires )0\.4\.0\b/);
+  assert.match(quickstart, /(?:create-app` |requires )0\.4\.0\b/);
+  assert.match(clientSetup, /(?:create-app` |requires )0\.4\.0\b/);
+
+  assert.match(aiAgents, /Developer Terms/);
+  assert.match(aiAgents, /--env-file/);
+  assert.match(aiAgents, /--show-secret/);
+});

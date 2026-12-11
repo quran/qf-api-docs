@@ -5,10 +5,21 @@ description: "Read verses by key, range, chapter, page, juz, hizb, rub, manzil, 
 
 # Verses API
 
+:::note Package version
+
+Passing `client_secret` for automatic thread-safe token caching and `content_scope_mode` requires `quran-foundation-api` 0.19.0 or later. Omit `content_scope_mode` to auto-narrow from `"legacy"` to `"granular"` when needed, or pass `content_scope_mode="granular"` explicitly for new Backend/server apps.
+
+:::
+
 ```python
+import os
 from quran_foundation import QuranClient
 
-client = QuranClient(client_id="YOUR_CLIENT_ID", access_token="APP_ACCESS_TOKEN")
+client = QuranClient(
+    client_id=os.environ["QF_CLIENT_ID"],
+    client_secret=os.environ["QF_CLIENT_SECRET"],
+    content_scope_mode="granular",
+)
 
 verse = client.get_verse_by_key("2:255", translations="131")
 range_result = client.get_verses_by_range("1:1", "1:7", translations="131")
@@ -17,7 +28,29 @@ page = client.get_verses_by_page(1)
 random_verse = client.get_random_verse()
 ```
 
-Supported helpers:
+You can also pass `access_token="APP_ACCESS_TOKEN"` instead of `client_secret`.
+
+## Word Audio Paths
+
+When `words=True`, each word object can include a relative `audio_url` such as `wbw/001_001_001.mp3`. Resolve relative word-by-word paths against `https://audio.qurancdn.com/`, not `/content/api/v4`:
+
+```python
+from urllib.parse import urljoin
+
+verse = client.get_verse_by_key("1:1", words=True, params={"word_fields": "audio_url,location"})
+first_word = verse["verse"]["words"][0]
+raw_audio_url = first_word["audio_url"]
+if raw_audio_url.startswith(("http://", "https://")):
+    word_audio_url = raw_audio_url
+elif raw_audio_url.startswith("//"):
+    word_audio_url = f"https:{raw_audio_url}"
+else:
+    word_audio_url = urljoin("https://audio.qurancdn.com/", raw_audio_url.lstrip("/"))
+```
+
+For chapter and ayah-by-ayah recitation CDN resolution, see the [Python Audio API guide](/docs/sdk/python/audio).
+
+## Supported Helpers
 
 - `get_verse_by_key(verse_key, translations="131", words=False, params=None)`
 - `get_verses_by_range(from_verse_key, to_verse_key, translations="131", words=False, params=None)`
