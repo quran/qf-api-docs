@@ -14,7 +14,7 @@ description: "Fastest way to scaffold a production-shaped Quran Foundation app w
 
 **Recommended path:** Choose `--template next` (or `--template sveltekit`) for full Quran ID sign-in + Content + User APIs, or `--template proxy` for a lightweight server proxy over Content and audio APIs.
 
-**Outcome:** A local app with [Quran ID](/docs/quran-id) sign-in, Quran content, a permission-gated search surface, and signed-in user feature surfaces already wired through the SDK.
+**Outcome:** A local app with [Quran ID](/docs/quran-id) sign-in, Quran content, a permission-gated search surface, and signed-in user feature surfaces already wired through the SDK, or, with `--template proxy`, a small server that serves Quran content and audio without sign-in.
 :::
 
 Use this page when the starter app is a useful base for your product. If you already have your own UI and backend, use the [JavaScript SDK guide](/docs/sdk/javascript) and [User APIs Quickstart](/docs/tutorials/oidc/user-apis-quickstart) instead.
@@ -49,7 +49,7 @@ npx @quranjs/create-app@latest my-quran-proxy --template proxy --package-manager
 
 ### Thin Backend Proxy (`--template proxy`) {#template-proxy}
 
-Use `--template proxy` when you only want to serve Quran chapters, verses, and audio recitations safely from behind your own server without wiring Quran ID sign-in or user sessions. It wraps `@quranjs/api/server` with `contentScopeMode: "granular"`, a `CORS_ALLOWED_ORIGINS` origin allowlist, sliding-window rate limiting (`429 Retry-After`), and a narrow endpoint allowlist:
+Use `--template proxy` when you only want to serve Quran chapters, verses, and audio recitations safely from behind your own server without wiring Quran ID sign-in or user sessions. It wraps `@quranjs/api/server` with the SDK's automatic Content scope resolution (set `QF_CONTENT_SCOPE_MODE=granular` or `legacy` to pin `contentScopeMode: "granular"` or `"legacy"`), a `CORS_ALLOWED_ORIGINS` origin allowlist, sliding-window rate limiting (`429 Retry-After`), and a narrow endpoint allowlist:
 
 - `GET /api/health`
 - `GET /api/chapters`
@@ -112,8 +112,8 @@ Key `apps create` and `apps list` flags:
 | `--capability <cap>` | `api-access` (default) or `oauth`. |
 | `--platform <target>` | `server` (default), `web`, `ios`, `android`, or `desktop`. |
 | `--client-type <type>` | `confidential` or `public`. |
-| `--redirect-uri <uri>`, `--post-logout-redirect-uri <uri>` | Repeatable OAuth callback and logout redirect URIs. |
-| `--policy-uri <https-url>`, `--tos-uri <https-url>` | Privacy policy and terms-of-service HTTPS URLs (required by the API when `--capability oauth` is selected). |
+| `--redirect-uri <uri>`, `--post-logout-redirect-uri <uri>` | Repeatable OAuth callback and logout redirect URIs. At least one `--redirect-uri` is required with `--capability oauth`. |
+| `--policy-uri <https-url>`, `--tos-uri <https-url>` | Optional privacy policy and terms-of-service HTTPS URLs. |
 | `--accept-terms` | Accept Quran Foundation Developer Terms (required when passing `--yes` / running non-interactively). |
 | `--idempotency-key <uuid>` | Optional idempotency key for safe retries. |
 | `--env prelive\|production` | Target credential environment (default `prelive`). |
@@ -135,6 +135,7 @@ npx @quranjs/create-app@latest my-quran-proxy --template proxy --provision-app -
 - OAuth2/OIDC login/logout flow with server-side session architecture
 - Reader, permission-gated search, and signed-in user feature surfaces
 - Production-shaped backend boundary that keeps `client_secret` server-side
+- With `--template proxy`: a thin Content and audio HTTP proxy with no sign-in or user features
 
 ## Required Environment Variables
 

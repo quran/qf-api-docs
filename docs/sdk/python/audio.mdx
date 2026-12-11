@@ -49,8 +49,8 @@ Unlike `@quranjs/api`'s normalized `audioUrl` field, the Python SDK returns raw 
 | Use case | Response field | Returned value | Canonical CDN host |
 | --- | --- | --- | --- |
 | Single-word pronunciation | `word["audio_url"]` from verse calls with `words=True` | Relative `wbw/...` path (e.g. `wbw/001_001_001.mp3`) | `https://audio.qurancdn.com/` |
-| Ayah-by-ayah recitation | `audio_file["url"]` or `verse["audio"]["url"]` | Relative path (e.g. `Alafasy/mp3/001001.mp3`) or absolute `https://` URL | `https://verses.quran.foundation/` for relative paths; use `https://` URLs as-is |
-| Chapter recitation | `audio_file["audio_url"]` | Absolute CDN URL (for example on `https://download.quranicaudio.com/`) | Already absolute; use as-is |
+| Ayah-by-ayah recitation | `audio_file["url"]` or `verse["audio"]["url"]` | Relative path (e.g. `Alafasy/mp3/001001.mp3`), protocol-relative `//...` URL, or absolute `https://` URL | `https://verses.quran.foundation/` for relative paths; prepend `https:` to `//...` URLs; use `https://` URLs as-is |
+| Chapter recitation | `audio_file["audio_url"]` | Absolute CDN URL (for example on `https://download.quranicaudio.com/`) or protocol-relative `//...` URL | Use `http://`/`https://` URLs as-is; prepend `https:` to protocol-relative `//...` URLs |
 
 :::warning Use the correct ID family
 

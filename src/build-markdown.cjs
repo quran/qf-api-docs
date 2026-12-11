@@ -200,8 +200,36 @@ const BLOCK_TAGS = new Set([
   "ul",
 ]);
 
+const INLINE_TAGS = new Set([
+  "a",
+  "abbr",
+  "b",
+  "cite",
+  "code",
+  "em",
+  "i",
+  "kbd",
+  "label",
+  "mark",
+  "q",
+  "s",
+  "samp",
+  "small",
+  "span",
+  "strong",
+  "sub",
+  "sup",
+  "time",
+  "u",
+  "var",
+]);
+
 function isBlockTag(node) {
   return Boolean(node) && isTag(node) && BLOCK_TAGS.has(node.name);
+}
+
+function isInlineTag(node) {
+  return Boolean(node) && isTag(node) && INLINE_TAGS.has(node.name);
 }
 
 function renderNodes(nodes, context) {
@@ -215,8 +243,7 @@ function renderNodes(nodes, context) {
       isText(node) &&
       /^\s*$/.test(node.data) &&
       node.data.includes("\n") &&
-      (index === 0 ||
-        index === list.length - 1 ||
+      (((index === 0 || index === list.length - 1) && !isInlineTag(node.parent)) ||
         isBlockTag(list[index - 1]) ||
         isBlockTag(list[index + 1]))
     ) {
@@ -468,21 +495,29 @@ function renderSchemaItem(node, context) {
   if (!rendered) {
     return "";
   }
+  let inFence = false;
   const lines = rendered
     .split("\n")
     .map((line) => {
       const match = line.match(/^([ \t]*)(.*)$/);
       const leadingIndent = match ? match[1].replace(/\t/g, "  ") : "";
+      const isFenceLine = /^(`{3,}|~{3,})/.test(match ? match[2] : "");
+      if (inFence && !isFenceLine) {
+        return line.replace(/\s+$/, "");
+      }
+      if (isFenceLine) {
+        inFence = !inFence;
+      }
       const body = match ? match[2].replace(/[ \t]+/g, " ").trimEnd() : "";
-      return body ? `${leadingIndent}${body}` : "";
+      return body ? `${leadingIndent}${body}` : null;
     })
-    .filter(Boolean);
+    .filter((line) => line !== null);
   if (lines.length === 0) {
     return "";
   }
   const [first, ...rest] = lines;
   const normalizedFirst = first.startsWith("- ") ? first : `- ${first}`;
-  const formattedRest = rest.map((line) => `  ${line}`);
+  const formattedRest = rest.map((line) => (line ? `  ${line}` : ""));
   return `${normalizedFirst}\n${formattedRest.length ? `${formattedRest.join("\n")}\n` : ""}`;
 }
 
