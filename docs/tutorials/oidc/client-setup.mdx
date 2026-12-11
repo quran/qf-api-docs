@@ -23,7 +23,7 @@ then sign in with your Quran Foundation account. The console issues credentials
 for the prelive and production environments and lets you:
 
 - rotate your client secret;
-- add each exact redirect URI and post-logout redirect URI separately; and
+- add each exact redirect URI separately; and
 - request the API scopes your app needs and track their status.
 
 Default Production Content read permissions are granted immediately with no manual approval wait. Additional Production scope requests (such as Search, Analytics events, App State, or User APIs that access user data) are reviewed within 24 hours of submission.
@@ -38,6 +38,32 @@ npx @quranjs/create-app@latest apps create --name my-quran-app --capability oaut
 ```
 
 `apps create` writes `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, and `QF_ENV` into `.env` (server-side only, never `NEXT_PUBLIC_*` / `PUBLIC_*`, and keep `QF_CLI_TOKEN` out of app `.env` files). See [Starter With NPX](/docs/tutorials/oidc/starter-with-npx#cli-provisioning) for `whoami`, `logout`, `apps list`, `QF_CLI_TOKEN`, and all CLI flags.
+
+## Add Your App Details
+
+Quran ID shows your app's details to users when they sign in, create an account, pick an account or approve your app. Add them in Developer Console under your app's **Settings**, in **App profile**. One save updates your prelive and production clients and does not change credentials, permissions, redirect URIs or sign-in behavior.
+
+| Field | Where users see it |
+|-------|--------------------|
+| App name | In the Quran ID screen text, such as "Use your Quran ID to sign in to *your app*." |
+| Logo URL | Above that text, and in the list of connected apps in the user's Quran.com profile |
+| Homepage URL | As the link to learn more about your app, at the bottom of the Quran ID screens |
+| Privacy policy URL | As a link when the user creates an account or picks an account |
+| Terms of service URL | As a link when the user creates an account or picks an account |
+
+On the consent screen, the learn-more link uses your homepage, or your privacy policy and then your terms when the homepage is blank.
+
+Each URL must be a public `https://` address without a `#` fragment or a username and password in it. The details are optional for Quran ID sign-in, but the app name, homepage, privacy policy and terms are required before you submit your app to the [Quran App Store](/docs/connected-apps).
+
+Once your app is listed in the Quran App Store, Quran ID shows the listing's title instead of the app name, and uses the listing icon when Logo URL is blank.
+
+### Logo requirements
+
+Your logo also pre-fills your Quran App Store icon, so it follows the same rules.
+
+- **Square**, at least **512×512 pixels**. It is shown small, at about 64 pixels, and scaled to fit, so a wide wordmark becomes a thin strip.
+- **PNG or SVG**, served from a public `https://` URL that does not need cookies or a sign-in.
+- Keep important detail away from the edges, since the corners may be rounded.
 
 ## Choose the App Type
 

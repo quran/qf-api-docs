@@ -247,6 +247,10 @@ Documentation to follow
 
 </details>
 
+## Signing Users In: Account Chooser
+
+This page covers app tokens for Content APIs. If your app also signs users in with Quran ID (Authorization Code with PKCE), Quran ID always shows an account chooser when the browser is already signed in, so the user can continue with that account or use another account. Your app needs no extra parameter for a "Switch account" or "Sign in with a different account" button. See [Account chooser for signed-in users](/docs/tutorials/oidc/getting-started-with-oauth2#account-chooser).
+
 ## Continue the Manual Flow
 
 - [Token management](/docs/quickstart/token-management) for caching, early re-requesting, and 401 retry behavior.

@@ -21,6 +21,30 @@ const LABELS = {
   "pre-live": "Pre-live",
 } as const;
 
+const QURAN_REFLECT_BASE_URLS = {
+  production: "https://apis.quran.foundation/quran-reflect",
+  "pre-live": "https://apis-prelive.quran.foundation/quran-reflect",
+} as const;
+
+const QuranReflectBaseUrlNote = ({
+  environment,
+}: {
+  environment: "production" | "pre-live";
+}) => (
+  <p>
+    <strong>QuranReflect endpoints use a different base URL.</strong> Endpoints
+    in the Posts, Comments, Rooms, Tags, and Users sections (Users paths start
+    with <code>/v1/users</code>, such as <code>GET /v1/users/my-rooms</code>)
+    are served under <code>/quran-reflect</code>, not <code>/auth</code>. For
+    example:{" "}
+    <code>
+      GET {QURAN_REFLECT_BASE_URLS[environment]}/v1/rooms/joined-rooms
+    </code>
+    . All other sections, including Connected Apps, stay on <code>/auth</code>.
+    Send the same headers and access token to both.
+  </p>
+);
+
 const getCopy = (environment: "production" | "pre-live") => {
   if (environment === "pre-live") {
     return {
@@ -64,6 +88,7 @@ const getCopy = (environment: "production" | "pre-live") => {
               pre-live testing.
             </li>
           </ul>
+          <QuranReflectBaseUrlNote environment="pre-live" />
         </>
       ),
     };
@@ -82,6 +107,7 @@ const getCopy = (environment: "production" | "pre-live") => {
           Need to test before going live? Switch to the Pre-live docs using the
           environment switcher above.
         </p>
+        <QuranReflectBaseUrlNote environment="production" />
       </>
     ),
   };

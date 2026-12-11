@@ -126,10 +126,10 @@ Follow these requirements:
 - Create an app in Developer Console and follow the flow for its selected app type.
 - For a backend/server app, keep QF_CLIENT_SECRET server-side. For a browser/mobile app, use PKCE without a client secret.
 - Build the authorization URL with state, nonce, code_challenge, and code_challenge_method=S256.
-- Validate state on callback, then exchange code + redirect_uri + code_verifier at POST {authBaseUrl}/oauth2/token.
+- On the callback, read and clear the stored state and code_verifier first, then reject the callback if the stored or returned state is missing or they differ. If the callback has error=access_denied (almost always the user pressed Cancel; rarely the account no longer exists), log error_description and return them to the page they started from, still signed out, with the sign-in button available and no error message. For any other error, show a short generic message and log error and error_description. Only when there is a code and no error, exchange code + redirect_uri + code_verifier at POST {authBaseUrl}/oauth2/token.
 - For confidential clients, exchange and refresh tokens on the backend with client authentication.
 - Store refresh tokens securely and refresh access tokens once when they expire.
-- Offer "Sign in with a different account" by adding qid_select_account=1 to the authorization URL (it shows an account chooser; prompt=select_account is not supported). On sign-out, clear the app session and use OpenID Connect logout ({authBaseUrl}/oauth2/sessions/logout with id_token_hint and a registered post_logout_redirect_uri). It also ends the Quran ID session in that browser, so the next sign-in shows the sign-in form. Without a matching id_token_hint, Quran ID first asks the user "Sign out of Quran ID?".
+- Quran ID shows an account chooser when the browser is already signed in, so the user can continue or use another account; no extra parameter is needed. On sign-out, clear the app session (and revoke its tokens at POST {authBaseUrl}/oauth2/revoke if they should stop working). Signing out of the app does not sign the user out of Quran ID.
 - Call User APIs through the backend or proxy with x-auth-token and x-client-id.
 - Never log authorization codes, code_verifier, access_token, refresh_token, id_token, or client_secret.
 
@@ -173,10 +173,6 @@ Use these docs:
 **Optional query params:**
 
 - `ui_locales=LANGUAGE_TAGS` (OIDC preference for the hosted login and consent UI)
-- `qid_select_account=1` (show an account chooser if the user is already signed in; see [Let users sign in with a different account](#sign-in-with-a-different-account))
-- `login_hint=EMAIL` (prefill the sign-in form; see [Suggest an account with `login_hint`](#login-hint))
-- `prompt=login` (always show the login form, for example to make the user sign in again)
-- `max_age=SECONDS` (ask the user to sign in again if their last sign-in was more than SECONDS ago; see [Require a recent sign-in with `max_age`](#max-age))
 
 **Environment bases**
 
@@ -281,8 +277,8 @@ function randomString(bytes = 16) {
 
 /**
  * Store { state, nonce, codeVerifier, redirectUri } in a server session
- * BEFORE redirecting, then validate state on callback and use codeVerifier
- * in the token exchange.
+ * BEFORE redirecting, with the page the user started from (returnTo), then
+ * validate state on callback and use codeVerifier in the token exchange.
  */
 function buildAuthorizationUrl({
   redirectUri,
@@ -319,121 +315,107 @@ module.exports = { buildAuthorizationUrl };
 
 
 
-### Let users sign in with a different account {#sign-in-with-a-different-account}
+<!-- Older links use #sign-in-with-a-different-account. Keep the anchor. -->
+<a id="sign-in-with-a-different-account" className="connectedAppsLegacyAnchor"></a>
 
-Quran ID remembers which account is signed in on this browser. Quran.com and
-every other app that uses Quran ID share that session. When the same user starts your
-sign-in again, Quran ID signs them in automatically with that account and skips
-the login form.
+### Account chooser for signed-in users {#account-chooser}
 
-Add `qid_select_account=1` to the authorization URL when the user should be
-able to choose an account, for example when they choose "Sign in with a
-different account" or "Switch account" in your app. In the
-[authorization URL builder](#step-2-build-authorization-url-with-pkce) above,
-that is one more query parameter:
+Quran ID remembers which account is signed in on this browser, and Quran.com and
+every other app that uses Quran ID share that session. When the browser is
+already signed in, Quran ID shows an account chooser, so the user can continue
+with that account or use another account. Your app needs no extra parameter for
+this.
 
-```js
-params.set("qid_select_account", "1"); // inside buildAuthorizationUrl, before returning the URL
-```
-
-If the user is already signed in to Quran ID in that browser, Quran ID shows an
-account chooser instead of signing them in automatically:
-
-- **Continue**, shown with the signed-in account's name and email, signs in
-  with that account.
-- **Use another account** shows the sign-in form. The current account stays
-  signed in until the user finishes signing in with another account. It is
-  then signed out of Quran.com and Quran ID in that browser (a note on the
-  account chooser says so). If the user cancels, the current account stays signed in.
-
-If the user is not signed in, the sign-in form shows as usual. The account the
-user signs in with becomes the Quran ID session for the whole browser, so
-Quran.com and other Quran ID apps will also use it. The hosted consent page
-also offers a switch: "Not you? Use another account" signs the account out of
-Quran.com and Quran ID in that browser when it is clicked, then shows the
-sign-in form.
-
-`prompt=select_account` is not supported; use `qid_select_account=1` instead.
-With `prompt=none` no page can be shown, so a request that needs the chooser
-returns `error=account_selection_required` to your redirect URI. Start an
-interactive sign-in when you get that error (or `login_required`).
-
-Use `prompt=login` only when your app needs the user to sign in again, for
-example before a sensitive action. It always shows the sign-in form, without the
-account chooser. To ask only when the last sign-in is older than a set time, use
-[`max_age`](#max-age) instead.
-
-On sign-out, clear your app's session and use
-[OpenID Connect logout](/docs/oauth2_apis_versioned/1.0.0/revoke-oidc-session)
-(`/oauth2/sessions/logout` with the user's `id_token` as `id_token_hint` and a
-registered `post_logout_redirect_uri`, as in
-the [example integration](/docs/tutorials/oidc/example-integration#4-logout-with-redirect)).
-OpenID Connect logout for the user's session ends the Quran ID session in that
-browser, and signing out of Quran.com does the same. After that, the next
-authorization request shows the sign-in form instead of signing the user in
-automatically, and a `prompt=none` request returns `error=login_required`.
-Clearing only your app's session does not sign the user out of Quran ID.
-
-A logout with the `id_token_hint` of the user's current Quran ID session signs
-out without asking. If the user is signed in to Quran ID in that browser and the
-logout has no `id_token_hint`, or one for a different account or an expired or
-different session, Quran ID first asks "Sign out of Quran ID?", as
-[RP-Initiated Logout](https://openid.net/specs/openid-connect-rpinitiated-1_0.html#RPLogout)
-requires:
-
-- **Sign out** ends the Quran ID session in that browser and returns to your
-  `post_logout_redirect_uri` (or shows the Quran ID signed-out page when none
-  was sent).
-- **Cancel** keeps the user signed in and returns to your
-  `post_logout_redirect_uri` with `state`, otherwise to your app's homepage
-  (`client_uri`), otherwise to https://quran.com. Without `id_token_hint`,
-  Quran ID cannot tell which app sent the logout, so Cancel goes to Quran.com.
-
-Cancel sends no "logout declined" signal: treat a return without a completed
-logout as "still signed in". The Quran ID signed-out page also asks first when
-it is opened while the user is still signed in.
-
-Always send the `id_token_hint` of the account your app signed in, together
-with a registered `post_logout_redirect_uri`, so users are not asked. Also set
-your app's homepage in App Settings, so Cancel returns to your app.
-
-#### Suggest an account with `login_hint` {#login-hint}
-
-If your app knows which account the user wants, send its email address as
-`login_hint`. Quran ID prefills the email field on the sign-in form.
-
-If the browser is signed in to a different account than the `login_hint`
-email, Quran ID shows the account chooser, even without `qid_select_account`.
-The comparison ignores letter case but is otherwise exact, so an alias of the
-same mailbox (for example `name+app@example.com`) counts as a different account.
-
-:::note
-This changes how an existing `login_hint` behaves. Quran ID used to sign the
-user in with the browser's account when the hint named a different one. If your
-app sends `login_hint`, expect the account chooser in that case.
-:::
-
-#### Require a recent sign-in with `max_age` {#max-age}
-
-Send `max_age` (in seconds) to require a recent sign-in, for example before a
-sensitive action. If the user last signed in to Quran ID more than that many
-seconds ago, Quran ID asks them to sign in again (password or social sign-in),
-even though they are still signed in. Within that time, sign-in stays automatic.
-`max_age=0` always asks, like `prompt=login`.
-
-```js
-params.set("max_age", "300"); // sign in again if the last sign-in was over 5 minutes ago
-```
-
-The ID token's `auth_time` claim tells when the user last signed in (seconds
-since the Unix epoch). The sign-in form replaces the account chooser, and
-`login_hint` still prefills it. Any account can sign in there, so check that
-`sub` is the user you expected. With `prompt=none`, a sign-in older than
-`max_age` returns `error=login_required`.
+On sign-out, clear your app's session. To make the user's tokens stop working
+as well, revoke them with `POST {authBaseUrl}/oauth2/revoke`.
+Signing out of your app does not sign the user out of Quran ID, so the next
+sign-in in that browser shows the account chooser.
 
 ---
 
 ## Step 3: Exchange Code for Tokens {#step-3-exchange-code-for-tokens}
+
+### Handle the authorization response {#handle-the-authorization-response}
+
+When the user finishes on Quran ID, Quran ID redirects the browser back to your
+`redirect_uri`. The query string tells you how sign-in ended.
+
+**The user approved:**
+
+```
+https://your-app.com/oauth/callback?code=AUTHORIZATION_CODE&state=VeimvfgqexjiCoCkRWSGcb333o3a
+```
+
+**The user pressed Cancel on the consent screen:**
+
+```
+https://your-app.com/oauth/callback?error=access_denied&error_description=The+resource+owner+denied+the+request&state=VeimvfgqexjiCoCkRWSGcb333o3a
+```
+
+This is the standard OAuth 2.0 error response ([RFC 6749 §4.1.2.1](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1.2.1), [OpenID Connect Core §3.1.2.6](https://openid.net/specs/openid-connect-core-1_0.html#AuthError)). Handle every callback in this order:
+
+1. **Read and clear what you stored in Step 2.** Take the stored `state`, `nonce`, and `code_verifier` out of the session first, whatever the outcome, so the cancel and error branches clear them too; a new sign-in creates new ones.
+2. **Verify `state`.** Reject the callback if the stored `state` is missing, the returned `state` is missing, or they differ. Do this for error responses too.
+3. **If `error` is `access_denied`**, the user almost always pressed Cancel. This is a normal outcome, not a failure: return the user to the page they started from, still signed out, keep the sign-in button available, and show no error message. Quran ID also sends `access_denied`, rarely, when the signed-in account no longer exists (`error_description` is "The user account no longer exists"); handle it the same way. Log `error_description` so you can tell the two apart.
+4. **If there is any other `error`**, show a short, generic message such as "Sign-in didn't work. Please try again." and log `error` and `error_description` for debugging. `error_description` is meant for developers, not for users.
+5. **Otherwise, if there is a `code`**, exchange it for tokens as described [below](#exchange-the-code). Never exchange a code when `error` is present.
+
+| `error` | What it means | What your app should do |
+| --- | --- | --- |
+| `access_denied` | Almost always, the user pressed Cancel on the consent screen; rarely, the signed-in account no longer exists | Return the user to where they started, signed out, with no error message; log `error_description` |
+| `invalid_request` | The authorization request is missing a required parameter or has an invalid one | Show a generic message; fix the authorization URL from [Step 2](#step-2-build-authorization-url-with-pkce) |
+| `invalid_scope` | A requested scope is unknown or not approved for your client | Show a generic message; request only the scopes approved for your client (see [Common Issues](#common-issues-troubleshooting)) |
+| `unauthorized_client` | Your client is not allowed to request an authorization code this way | Show a generic message; check your app in Developer Console |
+| `unsupported_response_type` | The request did not use `response_type=code` | Show a generic message; send `response_type=code` |
+| `server_error` | Quran ID hit an unexpected error | Show a generic message and let the user try again |
+| `temporarily_unavailable` | Quran ID is temporarily unable to handle the request | Show a generic message and let the user try again later |
+
+If the `client_id` or `redirect_uri` itself is invalid, Quran ID cannot redirect back safely, so it shows the error on its own page and your callback is not called.
+
+**Callback handler (Node, Express, server-side):**
+
+```js
+app.get("/oauth/callback", async (req, res) => {
+  const { code, state, error, error_description } = req.query;
+  // 1. Read and clear what Step 2 saved (state, nonce, codeVerifier,
+  //    redirectUri, returnTo), so every branch below leaves it cleared.
+  const pending = req.session.oauthRequest;
+  delete req.session.oauthRequest;
+
+  // 2. Verify state for every response, including errors.
+  if (!pending?.state || !state || state !== pending.state) {
+    return res.status(403).send("Invalid state parameter");
+  }
+
+  // 3. Almost always the user pressed Cancel (rarely, the account no longer
+  //    exists): back to where they started, signed out, no error message.
+  if (error === "access_denied") {
+    console.info("Quran ID sign-in not completed", { error_description });
+    return res.redirect(pending.returnTo || "/");
+  }
+
+  // 4. Any other error: a generic message for the user, the details in your logs.
+  if (error || !code) {
+    console.warn("Quran ID sign-in failed", { error, error_description });
+    return res.redirect("/?signin=failed");
+  }
+
+  // 5. Success: exchange the code (see the examples below).
+  const tokens = await exchangeCodeForTokensConfidential({
+    code,
+    redirectUri: pending.redirectUri,
+    codeVerifier: pending.codeVerifier,
+  });
+  // ...validate the ID token and its nonce, then start your app session.
+  res.redirect(pending.returnTo || "/");
+});
+```
+
+:::tip Using an SDK?
+The JavaScript SDK's `parseAuthorizationResponse()` and the Python SDK's `parse_authorization_response()` read the callback and return success, cancelled, or error for you. You still verify `state` yourself. See [Public Quickstart](/docs/sdk/javascript/public-quickstart#exchange-the-callback-code) and [Python Authentication](/docs/sdk/python/authentication#oauth2-helpers).
+:::
+
+### Exchange the code {#exchange-the-code}
 
 - Token endpoint: `/oauth2/token`
 - Method: `POST`
@@ -454,6 +436,8 @@ app.use(express.json());
 
 const authBaseUrl = "https://prelive-oauth2.quran.foundation";
 
+// The app calls this only after its callback verified state and found a code
+// and no error (see "Handle the authorization response" above).
 app.post("/api/auth/qf/exchange", async (req, res) => {
   const { code, codeVerifier, redirectUri } = req.body;
 
@@ -839,7 +823,7 @@ def refresh_access_token(refresh_token: str):
 - Token storage: Store `refresh_token` securely; rotate if compromised.
 - Browser-origin policy: Direct browser calls to User APIs require the calling origin to be allowlisted by the target service. If your origin is not allowlisted, call the API from your backend instead.
 - Clock skew: Ensure system time is correct (e.g., via NTP) to avoid `invalid_grant` due to time drift.
-- Account switching: Clearing only your app's session leaves the user signed in to Quran ID, so the next sign-in is automatic. OpenID Connect logout also ends the Quran ID session in that browser; send `id_token_hint` so Quran ID does not ask the user first. Send `qid_select_account=1` when the user should choose an account. See [Let users sign in with a different account](#sign-in-with-a-different-account).
+- Account switching: Signing out of your app leaves the user signed in to Quran ID, so the next sign-in shows the account chooser, where the user can continue or use another account. See [Account chooser for signed-in users](#account-chooser).
 
 > Do not mix tokens across environments. A token from Pre-Production will not work on Production, and vice versa.
 
@@ -859,6 +843,7 @@ def refresh_access_token(refresh_token: str):
 | `invalid_grant`           | Bad/expired/used `code` or `refresh_token` | Ensure one-time use, check clock skew                |
 | `redirect_uri_mismatch`   | Redirect URI not exact match               | Align with registered value                          |
 | `invalid_scope`           | Scope misspelled, not approved for the client, or a child scope was requested when only the parent scope was approved | Request the exact approved scopes. If approved for `note`, request `note`, not `note.read` or `note.create` unless those child scopes were separately approved |
+| Users who cancel see an error | The callback treats `error=access_denied` (almost always the user pressed Cancel on the consent screen) as a failure | Handle `access_denied` as a normal outcome: return the user to the page they started from, still signed out, with the sign-in button and no error message. See [Handle the authorization response](#handle-the-authorization-response) |
 | `401 Unauthorized` (APIs) | Missing/expired token                      | Send `x-auth-token` and `x-client-id`, refresh token |
 | `403 Forbidden` (APIs)    | Direct browser call from a restricted origin, or scope/permission is not granted | For web apps, route the request through your backend or proxy; otherwise use a supported browser origin and request the correct scope |
 
@@ -909,9 +894,9 @@ For web apps, your backend or serverless proxy should usually be the component t
 
 This usually means you're using some variant of the **public client** token exchange flow (sending `client_id` in the request body without a secret) when your client was actually **confidential**. For confidential clients, the token exchange must be authenticated on the server with the client secret. Check the [Troubleshooting table](#common-issues-troubleshooting) for more details.
 
-### Why does sign-in skip the login form and use the same account?
+### Why does sign-in show an account chooser instead of the login form?
 
-The user is still signed in to Quran ID in that browser (clearing only your app's session does not sign them out of Quran ID; OpenID Connect logout does), so Quran ID signs them in again automatically. To let them continue or use a different account, add `qid_select_account=1` to the authorization URL, which shows an account chooser. See [Let users sign in with a different account](#sign-in-with-a-different-account).
+The user is still signed in to Quran ID in that browser (signing out of your app does not sign them out of Quran ID), so Quran ID shows an account chooser: they can continue with that account or use another account. See [Account chooser for signed-in users](#account-chooser).
 
 ### How do I link Quran Foundation users to my own app's data?
 

@@ -50,6 +50,10 @@
   font-weight: 600;
 }
 
+.body code {
+  overflow-wrap: anywhere;
+}
+
 .list {
   margin: 0;
   padding-left: 1.25rem;

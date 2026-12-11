@@ -86,37 +86,75 @@ Requesting a scope your credentials were not granted fails with `invalid_scope`,
 Use OAuth helpers only from trusted server-side code. `exchange_code()` and `refresh_token()` use `client_secret`.
 
 ```python
+import logging
+import secrets
+
 from quran_foundation.oauth import (
     build_authorization_url,
     create_pkce_pair,
     exchange_code,
+    parse_authorization_response,
     refresh_token,
 )
 
+# Before redirecting: keep state and the verifier in the user's server-side session.
 verifier, challenge = create_pkce_pair()
+state = secrets.token_urlsafe(32)
+session["oauth_state"] = state
+session["oauth_verifier"] = verifier
 
 authorize_url = build_authorization_url(
     client_id="YOUR_CLIENT_ID",
     redirect_uri="https://your-app.com/callback",
     scope="openid offline_access user bookmark",
-    state="random-state",
+    state=state,
     code_challenge=challenge,
 )
 
-tokens = exchange_code(
-    client_id="YOUR_CLIENT_ID",
-    client_secret="YOUR_CLIENT_SECRET",
-    code="CODE_FROM_CALLBACK",
-    code_verifier=verifier,
-    redirect_uri="https://your-app.com/callback",
-)
+# On the callback: pass the callback URL or the query mapping
+# (Flask request.args, Django request.GET, a dict).
+result = parse_authorization_response(callback_url)
 
+# Read and clear the stored values first, so every branch below clears them.
+stored_state = session.pop("oauth_state", None)
+stored_verifier = session.pop("oauth_verifier", None)
+
+if not stored_state or not result.state or result.state != stored_state:
+    raise PermissionError("Invalid OAuth callback state")
+
+if result.cancelled:
+    # Almost always the user pressed Cancel on the Quran ID consent screen
+    # (rarely, the account no longer exists). Return them to where they
+    # started, still signed out, with no error message.
+    logging.info("Quran ID sign-in not completed: %s", result.error_description)
+elif not result.ok:
+    # Any other error: show a short, generic message and log the details.
+    logging.warning("Quran ID sign-in failed: %s %s", result.error, result.error_description)
+else:
+    tokens = exchange_code(
+        client_id="YOUR_CLIENT_ID",
+        client_secret="YOUR_CLIENT_SECRET",
+        code=result.code,
+        code_verifier=stored_verifier,
+        redirect_uri="https://your-app.com/callback",
+    )
+```
+
+`parse_authorization_response()` and its `AuthorizationResponse` result (`quran-foundation-api` 0.18.0 or later) are exported from `quran_foundation.oauth` and from `quran_foundation`. The function does not check `state`, so compare it with the value you stored first. A cancel is a normal outcome, not a failure: keep the sign-in button available and show no error. See [Handle the authorization response](/docs/tutorials/oidc/getting-started-with-oauth2#handle-the-authorization-response) for every `error` value.
+
+When the access token expires, refresh it with the stored refresh token:
+
+```python
 new_tokens = refresh_token(
     client_id="YOUR_CLIENT_ID",
     client_secret="YOUR_CLIENT_SECRET",
     refresh_token_value=tokens["refresh_token"],
 )
 ```
+
+### Let users switch accounts
+
+Quran ID always shows an account chooser when the browser is already signed in: **Continue** keeps the current account, and **Use another account** signs in a different one. A "Switch account" or "Sign in with a different account" button needs no extra option: call `build_authorization_url` as above, with a new state and PKCE pair. See [Account chooser for signed-in users](/docs/tutorials/oidc/getting-started-with-oauth2#account-chooser).
 
 Read next:
 

@@ -198,7 +198,11 @@ test('locks the safety-critical FAQ policy qualifiers', () => {
   );
   assert.match(
     attributionAnswer,
-    /For Connected Apps, display attribution wherever Quranic content is surfaced:/,
+    /in a clearly identifiable and reasonably accessible place in the app, such as a Settings, About, Sources, or Credits section\./,
+  );
+  assert.match(
+    attributionAnswer,
+    /You do not need to repeat it on every screen that shows Quranic content\./,
   );
   assert.match(
     attributionAnswer,

@@ -208,11 +208,6 @@
         },
         "type": "object"
       }
-    },
-    "responses": {
-      "emptyResponse": {
-        "description": "Empty responses are sent when, for example, resources are deleted. The HTTP status code for empty responses is\ntypically 201."
-      }
     }
   },
   "paths": {
@@ -627,53 +622,6 @@
               "type": "string",
               "example": "veimvfgqexjicockrwsgcb333o3a"
             }
-          },
-          {
-            "in": "query",
-            "name": "prompt",
-            "description": "Set to `login` to make the user sign in again, even if they already have an active Quran Foundation session in the browser. It always shows the sign-in form. Without it, a user who is already signed in is signed in again automatically with that same account.\n\nUse it when your app needs a fresh sign-in. To let the user choose or switch accounts, use `qid_select_account=1` instead. `select_account` is not supported.",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "login"
-              ],
-              "example": "login"
-            }
-          },
-          {
-            "in": "query",
-            "name": "qid_select_account",
-            "description": "Set to `1` to show an account chooser when the user already has an active Quran Foundation session in the browser. The user can continue with that account or use another account. Using another account shows the sign-in form. The current account stays signed in until the user finishes signing in with another account, and is then signed out of Quran.com and Quran ID in that browser. Without a session, the sign-in form shows as usual.\n\nUse it when the user chooses to sign in with a different account or switch accounts. It replaces `prompt=select_account`, which is not supported. With `prompt=none`, a request that needs the chooser redirects to your redirect URI with `error=account_selection_required`.",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "1"
-              ],
-              "example": "1"
-            }
-          },
-          {
-            "in": "query",
-            "name": "login_hint",
-            "description": "Email address of the account the user wants to sign in with. It prefills the email field on the sign-in form.\n\nIf the browser is signed in to a different account than this email, the account chooser shows, even without `qid_select_account`. The comparison ignores letter case but is otherwise exact, so an alias of the same mailbox counts as a different account. With `prompt=none`, such a request redirects to your redirect URI with `error=account_selection_required`.",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "example": "user@example.com"
-            }
-          },
-          {
-            "in": "query",
-            "name": "max_age",
-            "description": "Maximum time in seconds since the user last signed in. If the user last signed in to Quran ID more than `max_age` seconds ago, Quran ID asks them to sign in again (password or social sign-in), even if they are still signed in in the browser. Within that time, a signed-in user is signed in automatically as usual. `0` always asks, like `prompt=login`. Use it before sensitive actions.\n\nThe ID token's `auth_time` claim tells when the user last signed in. The sign-in form replaces the account chooser and any account can sign in, so check that `sub` is the user you expected. With `prompt=none`, a sign-in older than `max_age` redirects to your redirect URI with `error=login_required`.",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "minimum": 0,
-              "example": 300
-            }
           }
         ],
         "responses": {
@@ -764,52 +712,6 @@
           }
         },
         "security": [{ "bearerToken": [] }],
-        "tags": ["OIDC"]
-      }
-    },
-    "/oauth2/sessions/logout": {
-      "get": {
-        "summary": "OpenID Connect Logout",
-        "description": "This endpoint handles the user logout process in Quran Foundation's OAuth2 & OpenID Connect system. When called, it ends the user's current session.\n\nLogout does not revoke access or refresh tokens. To invalidate them, call the [Revoke OAuth2 Token](/docs/oauth2_apis_versioned/revoke-o-auth-2-token) endpoint (`POST /oauth2/revoke`) with the refresh token, and delete any tokens your app stores.\n\nLogout for the user's session also ends their Quran ID session in that browser, so the next authorization request shows the sign-in form and a `prompt=none` request returns `login_required`. A logout with the `id_token_hint` of the user's current Quran ID session signs out without asking. If the user is signed in to Quran ID in that browser and the logout has no `id_token_hint`, or one for a different account or an expired or different session, Quran ID first asks \"Sign out of Quran ID?\", as [RP-Initiated Logout](https://openid.net/specs/openid-connect-rpinitiated-1_0.html#RPLogout) requires. **Sign out** ends the Quran ID session in that browser and returns to `post_logout_redirect_uri` (or shows the Quran ID signed-out page when none was sent). **Cancel** keeps the user signed in and returns to `post_logout_redirect_uri` with `state`, otherwise to the app's homepage (`client_uri`), otherwise to https://quran.com. Cancel sends no \"logout declined\" signal, so treat a return without a completed logout as \"still signed in\". Always send `id_token_hint` so users are not asked.\n\nTo redirect users back to your app after logout, include `post_logout_redirect_uri`. The redirect URI must be pre-registered in your OAuth2 client configuration. Post-logout redirect: If you pass `post_logout_redirect_uri`, you must also include `id_token_hint` (the ID token from the login response). Requests with `post_logout_redirect_uri` but without `id_token_hint` will be rejected.\n\nThe logout process follows the OpenID Connect specifications:\n- [RP-Initiated Logout](https://openid.net/specs/openid-connect-rpinitiated-1_0.html)\n- [Front-Channel Logout](https://openid.net/specs/openid-connect-frontchannel-1_0.html)\n- [Back-Channel Logout](https://openid.net/specs/openid-connect-backchannel-1_0.html)",
-        "operationId": "revokeOidcSession",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "id_token_hint",
-            "description": "The ID token received during authentication. Required when `post_logout_redirect_uri` is provided; otherwise optional but recommended for identifying the user session.",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "example": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9..."
-            }
-          },
-          {
-            "in": "query",
-            "name": "post_logout_redirect_uri",
-            "description": "Where to redirect the user after logout. Must be pre-registered in your OAuth2 client's `post_logout_redirect_uris`. Requires `id_token_hint` (the ID token from the login response); requests with this parameter but without `id_token_hint` will be rejected.",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "example": "https://your-app.com/"
-            }
-          },
-          {
-            "in": "query",
-            "name": "state",
-            "description": "Opaque value passed back to the `post_logout_redirect_uri` for CSRF protection.",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "example": "af0ifjsldkj"
-            }
-          }
-        ],
-        "responses": {
-          "302": {
-            "$ref": "#/components/responses/emptyResponse",
-            "description": "Successful logout. The user will be redirected to complete the logout process."
-          }
-        },
         "tags": ["OIDC"]
       }
     }

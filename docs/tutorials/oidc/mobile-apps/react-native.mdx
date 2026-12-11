@@ -72,7 +72,14 @@ export default function App() {
         return;
       }
 
-      if (response.error) {
+      if (response.type === "error") {
+        // Almost always the user pressed Cancel on the Quran ID consent screen
+        // (rarely, the account no longer exists): stay signed out, keep the
+        // sign-in button, and show no error message.
+        if (response.params.error === "access_denied") {
+          console.info("Sign-in not completed:", response.params.error_description);
+          return;
+        }
         console.error("Auth error:", response.params.error_description);
         return;
       }

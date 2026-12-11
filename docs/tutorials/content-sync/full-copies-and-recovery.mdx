@@ -11,7 +11,7 @@ A full copy, called a `snapshot` in the API, is the complete current row list fo
 
 For example:
 
-- Full copy of `mushafs:1` returns its metadata, page mappings, and positioned words. Font files and images are not included.
+- Full copy of `mushafs:1` returns its metadata, page mappings, and positioned words. Font files and images are not included. See [Mushaf Records](#mushaf-records).
 - A full copy of `quran_core:1` returns canonical Uthmani verse text, word-level IndoPak, Uthmani Tajweed, and Imla'i text, Surah metadata, and Juz/Hizb/Rub-el-Hizb boundaries. It has no Mushaf-specific pages.
 - Full copy of `translations:19` returns all current translation rows for translation resource `19`.
 - Full copy of `word_by_word_translations:85` returns all current word translation rows for word-by-word translation resource content `85`.
@@ -92,6 +92,61 @@ and `updated_at`. Key local rows by `(record_type, id)` within `quran_core:1`.
 Continue using `mushafs:<id>` for page/line/glyph/font layout. Use of the
 canonical text remains subject to the Developer Terms and attribution
 requirements.
+
+### Mushaf Records
+
+A `mushafs:<id>` snapshot contains one `mushaf` record, one `mushaf_page`
+record per page, and the `mushaf_word` rows that place each word on a page and
+line. For example, four records from `mushafs:2` (QCF V1), with some fields
+left out:
+
+```json
+{
+  "resource_group": "mushafs",
+  "resource_id": 2,
+  "resource_content_id": null,
+  "schema_version": 1,
+  "sync_sequence": 550632,
+  "records": [
+    {"record_type": "mushaf", "id": 2, "resource_content_id": null, "name": "QCF V1", "pages_count": 604, "lines_per_page": 15, "default_font_name": "v1", "mapping_mode": "reference", "qirat": {"id": 1, "name": "Hafs"}},
+    {"record_type": "mushaf_page", "id": 1, "mushaf_id": 2, "page_number": 1, "first_verse_id": 1, "last_verse_id": 7, "first_word_id": 1, "last_word_id": 8420, "verses_count": 7, "verse_mapping": {"1": "1-7"}, "updated_at": "2021-10-10T10:31:02.383Z"},
+    {"record_type": "mushaf_word", "id": 441171, "mushaf_id": 2, "word_id": 1, "verse_id": 1, "text": "ﭑ", "char_type_id": 1, "char_type_name": "word", "page_number": 1, "line_number": 2, "position_in_verse": 1, "position_in_page": 1},
+    {"record_type": "mushaf_word", "id": 441175, "mushaf_id": 2, "word_id": 5, "verse_id": 1, "text": "ﭕ", "char_type_id": 3, "char_type_name": "end", "page_number": 1, "line_number": 2, "position_in_verse": 5, "position_in_page": 5}
+  ]
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `mushaf.lines_per_page` | Number of line slots on a page. |
+| `mushaf_page.first_verse_id`, `last_verse_id` | First and last verse on the page, as `quran_core` verse `id`s. `verses_count` is the number of verses on the page. |
+| `mushaf_page.first_word_id`, `last_word_id` | The `word_id` of the page's first and last row in reading order. They are not an ID range: other rows on the page can have a `word_id` outside it. |
+| `mushaf_page.verse_mapping` | Verses on the page by chapter number, as `"first-last"` verse numbers, for example `{"4": "176-176", "5": "1-2"}`. |
+| `mushaf_word.id` | The row's own key. Sync mutations for this row use it, as a string, as `record_key`. |
+| `mushaf_word.word_id`, `verse_id` | The `quran_core` word `id` and verse `id` for this row. |
+| `mushaf_word.text` | The word in this Mushaf's font. For QCF Mushafs it is a glyph code for the page font. |
+| `mushaf_word.char_type_name` | `word` for a word, or `end` for the ayah-end marker (`char_type_id` `1` and `3`). |
+| `mushaf_word.page_number`, `line_number`, `position_in_page` | Where the row sits. `position_in_verse` matches the `quran_core` word `position`. |
+
+Word rows also carry `position_in_line`, `css_class`, and `css_style`.
+
+Client rules:
+
+- Word `id`s and `word_id`s are not in reading order. To lay out a page, order
+  its rows by `page_number`, `line_number`, then `position_in_page`.
+- Word rows are only words and ayah-end markers. Each verse has one `end` row,
+  which is its last row in reading order. Pause marks are part of the word
+  glyphs, and there are no separate rows for sajdah or rub el hizb signs.
+- An `end` row can wrap to the line after the verse's last word, so a verse ends
+  at its `end` row's page and line. In `mushafs:2`, every verse is on a single
+  page.
+- Surah-name and bismillah lines have no rows. The empty line slots just before
+  a chapter's first line hold its surah name and, when the chapter's
+  `bismillah_pre` in `quran_core` is `true`, its bismillah; these slots can
+  start at the end of the previous page. Pages 1 and 2 use fewer lines. See
+  [Surah Headings and Bismillah](/docs/tutorials/fonts/font-rendering#surah-headings-and-bismillah).
+- Sajdah verses (`sajdah_type`, `sajdah_number` on `verse` rows) and
+  `rub_el_hizb` boundaries come from `quran_core:1`, not from Mushaf records.
 
 ### Word-by-Word Transliteration Records
 
