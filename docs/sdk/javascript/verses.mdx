@@ -72,7 +72,7 @@ Use `word.audioUrl` for single-word pronunciation playback. For chapter or ayah 
 
 ## Pagination and Default Language
 
-`byChapter`, `byRange`, `byPage`, `byJuz`, `byHizb`, and `byRub` return the `verses` array directly. When you need pagination metadata (`pagination.totalPages`, `pagination.nextPage`, `pagination.totalRecords`), use the matching `*Response` helper (`byChapterResponse`, `byRangeResponse`, `byPageResponse`, `byJuzResponse`, `byHizbResponse`, `byRubResponse`) in `@quranjs/api` `3.21.0` or later:
+`byChapter`, `byRange`, `byPage`, `byJuz`, `byHizb`, and `byRub` return the `verses` array directly. When you need pagination metadata (`pagination.totalPages`, `pagination.nextPage`, `pagination.totalRecords`), use the matching `*Response` helper (`byChapterResponse`, `byRangeResponse`, `byPageResponse`, `byJuzResponse`, `byHizbResponse`, `byRubResponse`) in a release of `@quranjs/api` newer than `4.1.0`:
 
 ```ts
 import { Language } from "@quranjs/api";
@@ -91,7 +91,7 @@ When `language` is omitted on `@quranjs/api` calls, the Content API client defau
 
 :::note Package version
 
-The `*Response` verse pagination helpers and automatic `contentScopeMode` narrowing when `contentScopeMode` is omitted require `@quranjs/api` `3.21.0` or later (newer than `3.20.0`). Note that `Pagination.nextPage` is typed as `number | null` under `strictNullChecks`.
+The `*Response` verse pagination helpers and automatic `contentScopeMode` narrowing when `contentScopeMode` is omitted require a release of `@quranjs/api` newer than `4.1.0`. Note that `Pagination.nextPage` is typed as `number | null` under `strictNullChecks`.
 
 :::
 

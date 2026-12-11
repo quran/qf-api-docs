@@ -76,6 +76,8 @@ npx @quranjs/create-app@latest logout [--json]
 
 Interactive `login` stores tokens under `$XDG_CONFIG_HOME/quran-foundation/cli-auth.json` (fallback `~/.config/quran-foundation/cli-auth.json` with `0700`/`0600` permissions) and supports `--oauth-base-url <url>`, `--api-base-url <url>`, `--client-id <id>`, `--callback-port <port>`, `--no-browser`, `--scope <scopes>`, and `--json`. `whoami` calls `GET <apiBaseUrl>/platform/v1/developer/me` (default `https://apis.quran.foundation`), auto-refreshes PKCE tokens, and accepts `--api-base-url`, `--oauth-base-url`, `--client-id`, and `--json`.
 
+When the matching flag is not passed, `login` reads `QF_API_BASE_URL`, `QF_OAUTH_BASE_URL`, and `QF_CLI_CLIENT_ID` from the environment and saves the values it used with the session, so later commands reuse them (`QF_API_BASE_URL` also sets the API host for `QF_CLI_TOKEN`). `--oauth-base-url` defaults to `https://oauth2.quran.foundation`, or `https://prelive-oauth2.quran.foundation` when the API base URL is `https://apis-prelive.quran.foundation`. Keep the default `--client-id` unless you were given a different CLI client ID. These variables configure the CLI only; they are not app credentials.
+
 For CI pipelines, headless environments, and AI agents, Personal CLI Keys (`qf_cli_...`) avoid interactive browser login:
 
 ```bash
@@ -121,7 +123,7 @@ Key `apps create` and `apps list` flags:
 
 ### Provision During Project Scaffolding
 
-When creating a project, pass `--provision-app` (or `--no-provision-app` to skip) together with `--accept-terms`, `--capability api-access|oauth`, `--policy-uri <https-url>`, `--tos-uri <https-url>`, `--env prelive|production`, `--api-base-url <url>`, and `--show-secret` to write provisioned `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, and `QF_ENV` credentials directly into `.env.local`:
+When creating a project, pass `--provision-app` (or `--no-provision-app` to skip) together with `--accept-terms`, `--capability api-access|oauth`, `--policy-uri <https-url>`, `--tos-uri <https-url>`, `--env prelive|production`, and `--api-base-url <url>` to write provisioned `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, and `QF_ENV` credentials directly into `.env.local`. The secret is written to the file either way; `--show-secret` only also prints it to the terminal, so leave it out of logs and CI:
 
 ```bash
 npx @quranjs/create-app@latest my-quran-proxy --template proxy --provision-app --capability api-access --env prelive --accept-terms --yes

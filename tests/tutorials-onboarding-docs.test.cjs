@@ -388,7 +388,7 @@ test('keeps Round 2 SDK, audio CDN, and CLI security guidance accurate', () => {
   assert.match(contentSpec, /protocol-relative URLs \(`\/\/\.\.\.`/);
 
   for (const pythonDoc of [pythonVerses, pythonAudio, pythonAuth]) {
-    assert.match(pythonDoc, /quran-foundation-api >= 0\.17\.0|quran-foundation-api` `0\.17\.0/);
+    assert.match(pythonDoc, /quran-foundation-api` newer than `0\.18\.0`/);
   }
   assert.ok(
     pythonVerses.indexOf(':::note Package version') >= 0 &&
@@ -400,8 +400,8 @@ test('keeps Round 2 SDK, audio CDN, and CLI security guidance accurate', () => {
   const jsServerQuickstart = readDoc('sdk/javascript/server-quickstart.mdx');
   assert.match(jsVerses, /import \{ Language \} from "@quranjs\/api"/);
   assert.match(jsVerses, /language: Language\.ENGLISH/);
-  assert.match(jsVerses, /3\.21\.0/);
-  assert.match(jsServerQuickstart, /3\.21\.0/);
+  assert.match(jsVerses, /@quranjs\/api` newer than `4\.1\.0`/);
+  assert.match(jsServerQuickstart, /@quranjs\/api` newer than `4\.1\.0`/);
 
   assert.doesNotMatch(starterWithNpx, /login --token\s+</);
   assert.match(starterWithNpx, /Developer Console \*\*Account\*\*/);
