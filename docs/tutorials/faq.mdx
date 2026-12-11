@@ -82,9 +82,9 @@ Clear your app's session and delete any tokens it stores. To make the tokens sto
 
 Your app needs no extra parameter. If the user is already signed in to Quran ID in that browser, Quran ID always shows an account chooser, so the user can continue with that account or use another account. See [Account chooser for signed-in users](/docs/tutorials/oidc/getting-started-with-oauth2#account-chooser).
 
-### How do I display my app's logo on the consent page?
+### How do I display my app's logo on the Quran ID sign-in screen? {#how-do-i-display-my-apps-logo-on-the-consent-page}
 
-Your logo is displayed automatically if `logo_uri` is configured in your OAuth2 client registration. See [Client Configuration](/docs/tutorials/oidc/client-setup) for details on setting up your client metadata.
+Add a **Logo URL** in Developer Console under your app's **Settings**, in **App profile**. Quran ID then shows it on the sign-in and consent screens, and Quran.com shows it in the user's list of connected apps. Use a square PNG or SVG, at least 512×512 pixels. See [Add your app details](/docs/tutorials/oidc/client-setup#add-your-app-details) for the full requirements and the other fields shown to users.
 
 ### How do I know when a user deletes their Quran Foundation account?
 
