@@ -29,7 +29,7 @@ For a thin Content + audio HTTP proxy starter:
 npx @quranjs/create-app@latest my-quran-proxy --template proxy --package-manager npm --install --git --sdk-source npm --yes
 ```
 
-Agents can authenticate (using browser PKCE `login` or a developer-supplied Personal CLI Key via `QF_CLI_TOKEN` — requires a release of `@quranjs/create-app` newer than `0.3.0`) and provision apps without printing secrets:
+Agents can authenticate (using browser PKCE `login` or a developer-supplied Personal CLI Key via `QF_CLI_TOKEN` — requires `@quranjs/create-app` 0.4.0 or later) and provision apps without printing secrets:
 
 - Create Personal CLI Keys (`qf_cli_...`) in the Developer Console **Account** page with configurable scopes and expiration. Treat `QF_CLI_TOKEN` strictly as a developer/CI credential — never commit it or write it into an app's `.env` or `.env.local` file.
 - Before passing `--accept-terms` in non-interactive `apps create` or `--provision-app` calls, show the developer the [Quran Foundation Developer Terms](/legal/developer-terms) and obtain their **explicit confirmation** to accept those terms.

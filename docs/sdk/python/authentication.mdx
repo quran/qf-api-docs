@@ -58,11 +58,11 @@ token = client_credentials(
 
 :::note Package version
 
-Automatic `client_secret` token caching and `content_scope_mode` require a release of `quran-foundation-api` newer than `0.18.0`.
+Automatic `client_secret` token caching and `content_scope_mode` require `quran-foundation-api` 0.19.0 or later.
 
 :::
 
-In releases of `quran-foundation-api` newer than `0.18.0`, pass `client_secret` to `QuranClient` so the SDK requests, caches in memory (thread-safe across threads with a 30-second expiry skew buffer), refreshes before expiry, and retries once on `401` automatically:
+In `quran-foundation-api` 0.19.0 and later, pass `client_secret` to `QuranClient` so the SDK requests, caches in memory (thread-safe across threads with a 30-second expiry skew buffer), refreshes before expiry, and retries once on `401` automatically:
 
 ```python
 import os
