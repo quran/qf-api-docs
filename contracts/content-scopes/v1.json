@@ -11,7 +11,7 @@
     },
     "policy": {
       "path": "contracts/content-scopes/policy.json",
-      "sha256": "35d135c27a05a3c15f2c431174f95d97200164870995f4663e43d0c9b2742209"
+      "sha256": "6ff0a3cafe5db5ca502342777ae367be04a49b5936d8dd2e60d1d38619ab9c3d"
     }
   },
   "responseBoundary": {
@@ -55,7 +55,7 @@
       "description": "Chapters, structure, pages, verses and scripts.",
       "grantType": "read",
       "operationCount": 37,
-      "supplementalOperationCount": 2,
+      "supplementalOperationCount": 7,
       "sourceRows": [
         18,
         19,
@@ -925,6 +925,41 @@
         "rule": "/mushafs assigned Quran Scope"
       },
       {
+        "gatewayPath": "/api/v4/related_verses/by_key/:verse_key",
+        "granularAnyOf": [
+          "content.quran.read"
+        ],
+        "rule": "the word verses present in the path segment related_verses; Quran Scope is the scope covering verses"
+      },
+      {
+        "gatewayPath": "/api/v4/related_verses/by_key/:verse_key/grouped",
+        "granularAnyOf": [
+          "content.quran.read"
+        ],
+        "rule": "the word verses present in the path segment related_verses; Quran Scope is the scope covering verses"
+      },
+      {
+        "gatewayPath": "/api/v4/related_verses/relations",
+        "granularAnyOf": [
+          "content.quran.read"
+        ],
+        "rule": "the word verses present in the path segment related_verses; Quran Scope is the scope covering verses"
+      },
+      {
+        "gatewayPath": "/api/v4/related_verses/relations/:id",
+        "granularAnyOf": [
+          "content.quran.read"
+        ],
+        "rule": "the word verses present in the path segment related_verses; Quran Scope is the scope covering verses"
+      },
+      {
+        "gatewayPath": "/api/v4/related_verses/relations/:id/:sub_relation_id",
+        "granularAnyOf": [
+          "content.quran.read"
+        ],
+        "rule": "the word verses present in the path segment related_verses; Quran Scope is the scope covering verses"
+      },
+      {
         "gatewayPath": "/api/v4/resources/word_by_word_translations",
         "granularAnyOf": [
           "content.translations.read"
@@ -957,9 +992,9 @@
   "counts": {
     "sheetRowsTotal": 208,
     "contentRowsMapped": 95,
-    "supplementalOperationsAssigned": 11,
+    "supplementalOperationsAssigned": 16,
     "supplementalOperationsUnassigned": 3,
-    "operationsTotal": 106,
+    "operationsTotal": 111,
     "outOfScopeOperations": 11,
     "regressionInventoryRows": 113,
     "byScope": {
@@ -5802,6 +5837,245 @@
       "sourceRows": [],
       "assignmentRule": "/mushafs assigned Quran Scope",
       "assignmentDate": "2026-09-10",
+      "assignmentSource": "owner instruction",
+      "sheetLabel": "Quran Scope",
+      "sheetLabelOriginal": null,
+      "labelOverride": null,
+      "environments": [
+        "production"
+      ],
+      "authContext": "app-compatible-public-read",
+      "legacyAnyOf": [
+        "content.read",
+        "content"
+      ],
+      "legacyMatchSource": "src/utils/scopes/index.ts :: Oauth2WildcardScopes['GET /content/*']",
+      "legacyRuleId": "gateway-wildcard-content-get",
+      "granularAnyOf": [
+        "content.quran.read"
+      ],
+      "quotaBuckets": [
+        "content.read",
+        "content"
+      ],
+      "rateLimitPolicyId": "preserve-existing-content-read-policy",
+      "responseBoundary": "endpoint-family-not-data-isolation",
+      "appCredentialsOnlyScopes": [
+        "content.quran.read"
+      ],
+      "deprecatedForNewClients": [
+        "content.read",
+        "content"
+      ]
+    },
+    {
+      "routeId": "content.v4.supplemental.related_verses.by_key.verse_key",
+      "origin": "owner-assignment",
+      "service": "content",
+      "gatewayService": "content",
+      "method": "GET",
+      "gatewayPath": "/api/v4/related_verses/by_key/:verse_key",
+      "upstreamPath": "/api/v4/related_verses/by_key/:verse_key",
+      "openApiPath": "/related_verses/by_key/{verse_key}",
+      "openApiDocument": "openAPI/content/v4.json",
+      "operationId": "list-related-verses-by-key",
+      "pathParams": [
+        "verse_key"
+      ],
+      "sourceRows": [],
+      "assignmentRule": "the word verses present in the path segment related_verses; Quran Scope is the scope covering verses",
+      "assignmentDate": "2026-12-11",
+      "assignmentSource": "owner instruction",
+      "sheetLabel": "Quran Scope",
+      "sheetLabelOriginal": null,
+      "labelOverride": null,
+      "environments": [
+        "production"
+      ],
+      "authContext": "app-compatible-public-read",
+      "legacyAnyOf": [
+        "content.read",
+        "content"
+      ],
+      "legacyMatchSource": "src/utils/scopes/index.ts :: Oauth2WildcardScopes['GET /content/*']",
+      "legacyRuleId": "gateway-wildcard-content-get",
+      "granularAnyOf": [
+        "content.quran.read"
+      ],
+      "quotaBuckets": [
+        "content.read",
+        "content"
+      ],
+      "rateLimitPolicyId": "preserve-existing-content-read-policy",
+      "responseBoundary": "endpoint-family-not-data-isolation",
+      "appCredentialsOnlyScopes": [
+        "content.quran.read"
+      ],
+      "deprecatedForNewClients": [
+        "content.read",
+        "content"
+      ]
+    },
+    {
+      "routeId": "content.v4.supplemental.related_verses.by_key.verse_key.grouped",
+      "origin": "owner-assignment",
+      "service": "content",
+      "gatewayService": "content",
+      "method": "GET",
+      "gatewayPath": "/api/v4/related_verses/by_key/:verse_key/grouped",
+      "upstreamPath": "/api/v4/related_verses/by_key/:verse_key/grouped",
+      "openApiPath": "/related_verses/by_key/{verse_key}/grouped",
+      "openApiDocument": "openAPI/content/v4.json",
+      "operationId": "list-related-verses-grouped-by-key",
+      "pathParams": [
+        "verse_key"
+      ],
+      "sourceRows": [],
+      "assignmentRule": "the word verses present in the path segment related_verses; Quran Scope is the scope covering verses",
+      "assignmentDate": "2026-12-11",
+      "assignmentSource": "owner instruction",
+      "sheetLabel": "Quran Scope",
+      "sheetLabelOriginal": null,
+      "labelOverride": null,
+      "environments": [
+        "production"
+      ],
+      "authContext": "app-compatible-public-read",
+      "legacyAnyOf": [
+        "content.read",
+        "content"
+      ],
+      "legacyMatchSource": "src/utils/scopes/index.ts :: Oauth2WildcardScopes['GET /content/*']",
+      "legacyRuleId": "gateway-wildcard-content-get",
+      "granularAnyOf": [
+        "content.quran.read"
+      ],
+      "quotaBuckets": [
+        "content.read",
+        "content"
+      ],
+      "rateLimitPolicyId": "preserve-existing-content-read-policy",
+      "responseBoundary": "endpoint-family-not-data-isolation",
+      "appCredentialsOnlyScopes": [
+        "content.quran.read"
+      ],
+      "deprecatedForNewClients": [
+        "content.read",
+        "content"
+      ]
+    },
+    {
+      "routeId": "content.v4.supplemental.related_verses.relations",
+      "origin": "owner-assignment",
+      "service": "content",
+      "gatewayService": "content",
+      "method": "GET",
+      "gatewayPath": "/api/v4/related_verses/relations",
+      "upstreamPath": "/api/v4/related_verses/relations",
+      "openApiPath": "/related_verses/relations",
+      "openApiDocument": "openAPI/content/v4.json",
+      "operationId": "list-related-verse-relations",
+      "pathParams": [],
+      "sourceRows": [],
+      "assignmentRule": "the word verses present in the path segment related_verses; Quran Scope is the scope covering verses",
+      "assignmentDate": "2026-12-11",
+      "assignmentSource": "owner instruction",
+      "sheetLabel": "Quran Scope",
+      "sheetLabelOriginal": null,
+      "labelOverride": null,
+      "environments": [
+        "production"
+      ],
+      "authContext": "app-compatible-public-read",
+      "legacyAnyOf": [
+        "content.read",
+        "content"
+      ],
+      "legacyMatchSource": "src/utils/scopes/index.ts :: Oauth2WildcardScopes['GET /content/*']",
+      "legacyRuleId": "gateway-wildcard-content-get",
+      "granularAnyOf": [
+        "content.quran.read"
+      ],
+      "quotaBuckets": [
+        "content.read",
+        "content"
+      ],
+      "rateLimitPolicyId": "preserve-existing-content-read-policy",
+      "responseBoundary": "endpoint-family-not-data-isolation",
+      "appCredentialsOnlyScopes": [
+        "content.quran.read"
+      ],
+      "deprecatedForNewClients": [
+        "content.read",
+        "content"
+      ]
+    },
+    {
+      "routeId": "content.v4.supplemental.related_verses.relations.id",
+      "origin": "owner-assignment",
+      "service": "content",
+      "gatewayService": "content",
+      "method": "GET",
+      "gatewayPath": "/api/v4/related_verses/relations/:id",
+      "upstreamPath": "/api/v4/related_verses/relations/:id",
+      "openApiPath": "/related_verses/relations/{id}",
+      "openApiDocument": "openAPI/content/v4.json",
+      "operationId": "get-related-verse-relation",
+      "pathParams": [
+        "id"
+      ],
+      "sourceRows": [],
+      "assignmentRule": "the word verses present in the path segment related_verses; Quran Scope is the scope covering verses",
+      "assignmentDate": "2026-12-11",
+      "assignmentSource": "owner instruction",
+      "sheetLabel": "Quran Scope",
+      "sheetLabelOriginal": null,
+      "labelOverride": null,
+      "environments": [
+        "production"
+      ],
+      "authContext": "app-compatible-public-read",
+      "legacyAnyOf": [
+        "content.read",
+        "content"
+      ],
+      "legacyMatchSource": "src/utils/scopes/index.ts :: Oauth2WildcardScopes['GET /content/*']",
+      "legacyRuleId": "gateway-wildcard-content-get",
+      "granularAnyOf": [
+        "content.quran.read"
+      ],
+      "quotaBuckets": [
+        "content.read",
+        "content"
+      ],
+      "rateLimitPolicyId": "preserve-existing-content-read-policy",
+      "responseBoundary": "endpoint-family-not-data-isolation",
+      "appCredentialsOnlyScopes": [
+        "content.quran.read"
+      ],
+      "deprecatedForNewClients": [
+        "content.read",
+        "content"
+      ]
+    },
+    {
+      "routeId": "content.v4.supplemental.related_verses.relations.id.sub_relation_id",
+      "origin": "owner-assignment",
+      "service": "content",
+      "gatewayService": "content",
+      "method": "GET",
+      "gatewayPath": "/api/v4/related_verses/relations/:id/:sub_relation_id",
+      "upstreamPath": "/api/v4/related_verses/relations/:id/:sub_relation_id",
+      "openApiPath": "/related_verses/relations/{id}/{sub_relation_id}",
+      "openApiDocument": "openAPI/content/v4.json",
+      "operationId": "get-related-verse-sub-relation",
+      "pathParams": [
+        "id",
+        "sub_relation_id"
+      ],
+      "sourceRows": [],
+      "assignmentRule": "the word verses present in the path segment related_verses; Quran Scope is the scope covering verses",
+      "assignmentDate": "2026-12-11",
       "assignmentSource": "owner instruction",
       "sheetLabel": "Quran Scope",
       "sheetLabelOriginal": null,

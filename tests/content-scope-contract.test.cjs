@@ -517,6 +517,8 @@ test('a missing or malformed policy section is reported, never a TypeError', () 
     [(p) => { delete p.newClientBaseline.byClientKind.confidential.addOnlyIfBaselineHeldLegacyContentRead; }, /addOnlyIfBaselineHeldLegacyContentRead to true/u],
     [(p) => { p.newClientBaseline.byClientKind.confidential.addOnlyIfBaselineHeldLegacyContentRead = false; }, /addOnlyIfBaselineHeldLegacyContentRead to true/u],
     [(p) => { p.newClientBaseline.byClientKind.confidential.addReflectionSuccessorOnlyIfBaselineCoversAllPublicReflectionRoutes = 'true'; }, /addReflectionSuccessorOnlyIfBaselineCoversAllPublicReflectionRoutes to true/u],
+    [(p) => { p.supplementalOperations.operations[0].assignmentDate = ''; }, /assignmentDate must be a non-empty string/u],
+    [(p) => { p.supplementalOperations.operations[0].assignmentSource = null; }, /assignmentSource must be a non-empty string/u],
   ];
   for (const [mutate, expected] of cases) {
     let error;
@@ -598,7 +600,14 @@ test('owner-assigned operations are recorded with their rule and OpenAPI linkage
     // The rule that produced the assignment is recorded, so a reviewer can check the mapping
     // rather than take it on trust.
     assert.ok(op.assignmentRule, `${op.routeId} has no assignment rule`);
-    assert.equal(op.assignmentDate, contract.supplementalOperations.assignmentDate);
+    // The original instruction's date, unless the route was assigned by a later instruction.
+    const laterAssignment = op.gatewayPath.startsWith('/api/v4/related_verses/');
+    assert.equal(
+      op.assignmentDate,
+      laterAssignment ? '2026-12-11' : contract.supplementalOperations.assignmentDate,
+      op.routeId,
+    );
+    assert.equal(op.assignmentSource, 'owner instruction', op.routeId);
     assert.equal(op.granularAnyOf.length, 1);
   }
 });
@@ -636,6 +645,11 @@ test('the owner assignment rules produced the expected scopes', () => {
       ['/api/v4/audio/surahs/:id', 'content.audio.read'],
       ['/api/v4/hadith_references/by_urn/:urn', 'content.hadith.read'],
       ['/api/v4/mushafs', 'content.quran.read'],
+      ['/api/v4/related_verses/by_key/:verse_key', 'content.quran.read'],
+      ['/api/v4/related_verses/by_key/:verse_key/grouped', 'content.quran.read'],
+      ['/api/v4/related_verses/relations', 'content.quran.read'],
+      ['/api/v4/related_verses/relations/:id', 'content.quran.read'],
+      ['/api/v4/related_verses/relations/:id/:sub_relation_id', 'content.quran.read'],
       ['/api/v4/resources/word_by_word_translations', 'content.translations.read'],
       ['/api/v4/verses/filter', 'content.quran.read'],
     ].sort(),

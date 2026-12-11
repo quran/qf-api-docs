@@ -454,7 +454,11 @@
       "description": "Live routes the spreadsheet never covered. Their scope assignments are an owner instruction recorded in policy.json, never inferred from the path by the generator.",
       "properties": {
         "$comment": { "type": "string" },
-        "assignmentDate": { "type": "string", "minLength": 1 },
+        "assignmentDate": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Date of the original owner instruction. An operation assigned by a later instruction records its own date on the operation."
+        },
         "assignmentSource": { "type": "string", "minLength": 1 },
         "assigned": {
           "type": "array",
@@ -616,7 +620,10 @@
           "description": "Where this operation came from. Owner-assigned operations have no spreadsheet row; they link to an OpenAPI path only once their endpoint is published."
         },
         "assignmentRule": { "type": ["string", "null"] },
-        "assignmentDate": { "type": ["string", "null"] },
+        "assignmentDate": {
+          "type": ["string", "null"],
+          "description": "Date of the owner instruction that assigned this operation. An operation assigned by a later instruction carries its own date instead of supplementalOperations.assignmentDate."
+        },
         "assignmentSource": { "type": ["string", "null"] },
         "service": { "enum": ["content", "quran-reflect"] },
         "gatewayService": { "enum": ["content", "quran-reflect"] },

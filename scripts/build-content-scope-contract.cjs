@@ -387,6 +387,19 @@ const build = ({ policy: injectedPolicy } = {}) => {
       }
     }
 
+    // An entry assigned by a later owner instruction records its own date and source; the
+    // block-level values cover every entry that does not.
+    const assignmentDate = entry.assignmentDate ?? supplemental.assignmentDate ?? null;
+    const assignmentSource = entry.assignmentSource ?? supplemental.assignmentSource ?? null;
+    for (const [field, value] of [
+      ['assignmentDate', entry.assignmentDate],
+      ['assignmentSource', entry.assignmentSource],
+    ]) {
+      if (value !== undefined && (typeof value !== 'string' || value === '')) {
+        fail(`supplemental ${entry.gatewayPath}: ${field} must be a non-empty string`);
+      }
+    }
+
     supplementalOperations.push({
       routeId,
       origin: 'owner-assignment',
@@ -403,8 +416,8 @@ const build = ({ policy: injectedPolicy } = {}) => {
       pathParams: [...entry.gatewayPath.matchAll(/:([^/]+)/gu)].map((match) => match[1]),
       sourceRows: [],
       assignmentRule: entry.rule,
-      assignmentDate: supplemental.assignmentDate ?? null,
-      assignmentSource: supplemental.assignmentSource ?? null,
+      assignmentDate,
+      assignmentSource,
       sheetLabel: entry.label,
       sheetLabelOriginal: null,
       labelOverride: null,
