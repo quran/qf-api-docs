@@ -84,6 +84,8 @@ This limitation applies to Quran content in the Content API, not to User-related
 - [Legacy Migration Guide](https://api-docs.quran.foundation/docs/sdk/javascript/v1-migration-guide/)
 - [QuranReflect Posts](https://api-docs.quran.foundation/docs/sdk/javascript/quranreflect-posts/)
 - [QuranReflect Posts](https://api-docs.quran.foundation/docs/sdk/python/quranreflect-posts/)
+- [Related Verses API](https://api-docs.quran.foundation/docs/sdk/javascript/related-verses/)
+- [Related Verses API](https://api-docs.quran.foundation/docs/sdk/python/related-verses/)
 - [Resources API](https://api-docs.quran.foundation/docs/sdk/javascript/resources/)
 - [Resources API](https://api-docs.quran.foundation/docs/sdk/python/resources/)
 - [SDKs](https://api-docs.quran.foundation/docs/sdk/)
