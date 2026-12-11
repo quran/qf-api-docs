@@ -610,6 +610,18 @@ test('owner-assigned operations are recorded with their rule and OpenAPI linkage
     assert.equal(op.assignmentSource, 'owner instruction', op.routeId);
     assert.equal(op.granularAnyOf.length, 1);
   }
+
+  // The summary shows the later instruction's date on the routes it assigned, and leaves every
+  // other entry on the block-level date.
+  for (const entry of contract.supplementalOperations.assigned) {
+    if (entry.gatewayPath.startsWith('/api/v4/related_verses/')) {
+      assert.equal(entry.assignmentDate, '2026-12-11', entry.gatewayPath);
+      assert.equal(entry.assignmentSource, 'owner instruction', entry.gatewayPath);
+    } else {
+      assert.equal('assignmentDate' in entry, false, entry.gatewayPath);
+      assert.equal('assignmentSource' in entry, false, entry.gatewayPath);
+    }
+  }
 });
 
 test('owner-assigned operations are additive in exactly the same way', () => {

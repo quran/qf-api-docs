@@ -929,35 +929,45 @@
         "granularAnyOf": [
           "content.quran.read"
         ],
-        "rule": "the word verses present in the path segment related_verses; Quran Scope is the scope covering verses"
+        "rule": "the word verses present in the path segment related_verses; Quran Scope is the scope covering verses",
+        "assignmentDate": "2026-12-11",
+        "assignmentSource": "owner instruction"
       },
       {
         "gatewayPath": "/api/v4/related_verses/by_key/:verse_key/grouped",
         "granularAnyOf": [
           "content.quran.read"
         ],
-        "rule": "the word verses present in the path segment related_verses; Quran Scope is the scope covering verses"
+        "rule": "the word verses present in the path segment related_verses; Quran Scope is the scope covering verses",
+        "assignmentDate": "2026-12-11",
+        "assignmentSource": "owner instruction"
       },
       {
         "gatewayPath": "/api/v4/related_verses/relations",
         "granularAnyOf": [
           "content.quran.read"
         ],
-        "rule": "the word verses present in the path segment related_verses; Quran Scope is the scope covering verses"
+        "rule": "the word verses present in the path segment related_verses; Quran Scope is the scope covering verses",
+        "assignmentDate": "2026-12-11",
+        "assignmentSource": "owner instruction"
       },
       {
         "gatewayPath": "/api/v4/related_verses/relations/:id",
         "granularAnyOf": [
           "content.quran.read"
         ],
-        "rule": "the word verses present in the path segment related_verses; Quran Scope is the scope covering verses"
+        "rule": "the word verses present in the path segment related_verses; Quran Scope is the scope covering verses",
+        "assignmentDate": "2026-12-11",
+        "assignmentSource": "owner instruction"
       },
       {
         "gatewayPath": "/api/v4/related_verses/relations/:id/:sub_relation_id",
         "granularAnyOf": [
           "content.quran.read"
         ],
-        "rule": "the word verses present in the path segment related_verses; Quran Scope is the scope covering verses"
+        "rule": "the word verses present in the path segment related_verses; Quran Scope is the scope covering verses",
+        "assignmentDate": "2026-12-11",
+        "assignmentSource": "owner instruction"
       },
       {
         "gatewayPath": "/api/v4/resources/word_by_word_translations",

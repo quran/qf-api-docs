@@ -478,6 +478,16 @@
                 "type": "string",
                 "minLength": 1,
                 "description": "The assignment rule that produced this scope, so a reviewer can check the mapping rather than trust it."
+              },
+              "assignmentDate": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Present only when a later owner instruction assigned this route; it then replaces supplementalOperations.assignmentDate for this entry."
+              },
+              "assignmentSource": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Present only when this entry records its own source; it then replaces supplementalOperations.assignmentSource for this entry."
               }
             }
           }

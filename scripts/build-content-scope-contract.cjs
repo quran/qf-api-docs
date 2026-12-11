@@ -790,11 +790,20 @@ const build = ({ policy: injectedPolicy } = {}) => {
         'Routes absent from the spreadsheet. Assignments are an owner instruction, not inferred here.',
       assignmentDate: supplemental.assignmentDate ?? null,
       assignmentSource: supplemental.assignmentSource ?? null,
-      assigned: supplementalOperations.map((op) => ({
-        gatewayPath: op.gatewayPath,
-        granularAnyOf: op.granularAnyOf,
-        rule: op.assignmentRule,
-      })),
+      // An entry assigned by a later owner instruction carries its own date and source here too,
+      // so the summary never presents it as covered by the block-level instruction.
+      assigned: supplementalOperations.map((op) => {
+        const entry = (supplemental.operations ?? []).find(
+          (candidate) => candidate.gatewayPath === op.gatewayPath,
+        );
+        return {
+          gatewayPath: op.gatewayPath,
+          granularAnyOf: op.granularAnyOf,
+          rule: op.assignmentRule,
+          ...(entry?.assignmentDate !== undefined && { assignmentDate: op.assignmentDate }),
+          ...(entry?.assignmentSource !== undefined && { assignmentSource: op.assignmentSource }),
+        };
+      }),
       deliberatelyUnassigned: supplemental.deliberatelyUnassigned ?? [],
     },
     counts: {

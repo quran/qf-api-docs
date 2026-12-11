@@ -227,7 +227,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.audio-reciter-timestamp",
           "service": "content",
@@ -503,7 +503,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.audio-reciter-lookup",
           "service": "content",
@@ -712,7 +712,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.audio.qaris",
           "service": "content",
@@ -921,7 +921,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.audio.qaris.id",
           "service": "content",
@@ -1213,7 +1213,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.audio.qaris.id.audio_files.ext",
           "service": "content",
@@ -1396,7 +1396,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.audio.qaris.related.id",
           "service": "content",
@@ -1571,7 +1571,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.audio.sections",
           "service": "content",
@@ -1819,7 +1819,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.audio.surahs",
           "service": "content",
@@ -2073,7 +2073,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.audio.surahs.id",
           "service": "content",
@@ -2347,7 +2347,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-chapters",
           "service": "content",
@@ -2584,7 +2584,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.GET-chapter",
           "service": "content",
@@ -2856,7 +2856,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.get-chapter-info",
           "service": "content",
@@ -3086,7 +3086,7 @@
         },
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.hadith-references-by-ayah",
           "service": "content",
@@ -3418,7 +3418,7 @@
         },
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.hadiths-by-ayah",
           "service": "content",
@@ -3579,7 +3579,7 @@
         },
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.hadith-count-within-range",
           "service": "content",
@@ -3889,7 +3889,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.hadith_references.by_urn.urn",
           "service": "content",
@@ -4086,7 +4086,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-pages",
           "service": "content",
@@ -4370,7 +4370,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.get-pages-lookup",
           "service": "content",
@@ -4545,7 +4545,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.get-pages-page-number",
           "service": "content",
@@ -4957,7 +4957,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.verses-by_chapter_number",
           "service": "content",
@@ -5376,7 +5376,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.verses-by_page_number",
           "service": "content",
@@ -5787,7 +5787,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.verses-by_juz_number",
           "service": "content",
@@ -6199,7 +6199,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.verses-by_hizb_number",
           "service": "content",
@@ -6591,7 +6591,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.verses-by_rub_el_hizb_number",
           "service": "content",
@@ -7005,7 +7005,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.verses-by_manzil_number",
           "service": "content",
@@ -7833,7 +7833,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.verses-by_ruku_number",
           "service": "content",
@@ -8252,7 +8252,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.verses-by_range",
           "service": "content",
@@ -8612,7 +8612,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.verses-by_verse_key",
           "service": "content",
@@ -9032,7 +9032,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.random_verse",
           "service": "content",
@@ -9333,7 +9333,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.verses.filter",
           "service": "content",
@@ -9391,7 +9391,7 @@
           {
             "name": "language",
             "in": "query",
-            "description": "Language ISO code (for example `en`) or language ID for relation, sub relation and chapter names. Defaults to `en`. A relation or sub relation name with no translation in this language falls back to English. Chapter names are in Arabic for `ar` and `ur`, and transliterated otherwise.",
+            "description": "Language ISO code (for example `en`) or language ID for relation, sub relation and chapter names. Defaults to `en`. A relation or sub relation name with no translation in this language falls back to English, then to the record's display name, which can be in Arabic. A code or ID that matches no language does not fall back to `en`: relation and sub relation names are then their display names. Chapter names are in Arabic for `ar` and `ur`, and transliterated otherwise, including for an unrecognized code.",
             "schema": {
               "type": "string",
               "default": "en",
@@ -9582,12 +9582,12 @@
           {
             "lang": "text",
             "label": "🤖 AI Prompt",
-            "source": "Implement a function to list related verses by verse key using the Quran Foundation API.\n\nEndpoint: GET /related_verses/by_key/{verse_key}\nBase URL: https://apis.quran.foundation/content/api/v4\n\nRequired Headers (copy exactly):\n  x-auth-token: <YOUR_ACCESS_TOKEN>\n  x-client-id: <YOUR_CLIENT_ID>\nPath Parameters:\n  verse_key: Verse key in chapter:verse form (e.g., \"5:90\")\nOptional Query Parameters:\n  language: Language ISO code (for example `en`) or language ID for relation, sub relation and chapter names. Defaults to `en`. A relation or sub relation name with no translation in this language falls back to English. Chapter names are in Arabic for `ar` and `ur`, and transliterated otherwise.\n  page: 1-based page number. Defaults to `1`.\n  per_page: Number of entries per page. Defaults to `10`.\n\nImplementation Requirements:\n1. Build the request URL: {baseUrl}/related_verses/by_key/{verse_key}?{queryParams}\n2. Inject both required headers on every request\n3. Handle errors safely:\n   - 401: Token expired → re-request token and retry once\n   - 403: Access denied → check client credentials\n   - 429: Rate limited → implement exponential backoff\n\nAcceptance Checklist:\n- [ ] Function accepts verse_key and optional parameters\n- [ ] Headers x-auth-token and x-client-id are sent\n- [ ] 401/403/429 errors are handled gracefully"
+            "source": "Implement a function to list related verses by verse key using the Quran Foundation API.\n\nEndpoint: GET /related_verses/by_key/{verse_key}\nBase URL: https://apis.quran.foundation/content/api/v4\n\nRequired Headers (copy exactly):\n  x-auth-token: <YOUR_ACCESS_TOKEN>\n  x-client-id: <YOUR_CLIENT_ID>\nPath Parameters:\n  verse_key: Verse key in chapter:verse form (e.g., \"5:90\")\nOptional Query Parameters:\n  language: Language ISO code (for example `en`) or language ID for relation, sub relation and chapter names. Defaults to `en`. A relation or sub relation name with no translation in this language falls back to English, then to the record's display name, which can be in Arabic. A code or ID that matches no language does not fall back to `en`: relation and sub relation names are then their display names. Chapter names are in Arabic for `ar` and `ur`, and transliterated otherwise, including for an unrecognized code.\n  page: 1-based page number. Defaults to `1`.\n  per_page: Number of entries per page. Defaults to `10`.\n\nImplementation Requirements:\n1. Build the request URL: {baseUrl}/related_verses/by_key/{verse_key}?{queryParams}\n2. Inject both required headers on every request\n3. Handle errors safely:\n   - 401: Token expired → re-request token and retry once\n   - 403: Access denied → check client credentials\n   - 429: Rate limited → implement exponential backoff\n\nAcceptance Checklist:\n- [ ] Function accepts verse_key and optional parameters\n- [ ] Headers x-auth-token and x-client-id are sent\n- [ ] 401/403/429 errors are handled gracefully"
           }
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.related_verses.by_key.verse_key",
           "service": "content",
@@ -9645,7 +9645,7 @@
           {
             "name": "language",
             "in": "query",
-            "description": "Language ISO code (for example `en`) or language ID for relation, sub relation and chapter names. Defaults to `en`. A relation or sub relation name with no translation in this language falls back to English. Chapter names are in Arabic for `ar` and `ur`, and transliterated otherwise.",
+            "description": "Language ISO code (for example `en`) or language ID for relation, sub relation and chapter names. Defaults to `en`. A relation or sub relation name with no translation in this language falls back to English, then to the record's display name, which can be in Arabic. A code or ID that matches no language does not fall back to `en`: relation and sub relation names are then their display names. Chapter names are in Arabic for `ar` and `ur`, and transliterated otherwise, including for an unrecognized code.",
             "schema": {
               "type": "string",
               "default": "en",
@@ -9859,12 +9859,12 @@
           {
             "lang": "text",
             "label": "🤖 AI Prompt",
-            "source": "Implement a function to list related verses grouped by relation using the Quran Foundation API.\n\nEndpoint: GET /related_verses/by_key/{verse_key}/grouped\nBase URL: https://apis.quran.foundation/content/api/v4\n\nRequired Headers (copy exactly):\n  x-auth-token: <YOUR_ACCESS_TOKEN>\n  x-client-id: <YOUR_CLIENT_ID>\nPath Parameters:\n  verse_key: Verse key in chapter:verse form (e.g., \"5:90\")\nOptional Query Parameters:\n  language: Language ISO code (for example `en`) or language ID for relation, sub relation and chapter names. Defaults to `en`. A relation or sub relation name with no translation in this language falls back to English. Chapter names are in Arabic for `ar` and `ur`, and transliterated otherwise.\n  page: 1-based page number. Defaults to `1`.\n  per_page: Number of relations per page. Defaults to `10`.\n\nImplementation Requirements:\n1. Build the request URL: {baseUrl}/related_verses/by_key/{verse_key}/grouped?{queryParams}\n2. Inject both required headers on every request\n3. Handle errors safely:\n   - 401: Token expired → re-request token and retry once\n   - 403: Access denied → check client credentials\n   - 429: Rate limited → implement exponential backoff\n\nAcceptance Checklist:\n- [ ] Function accepts verse_key and optional parameters\n- [ ] Headers x-auth-token and x-client-id are sent\n- [ ] 401/403/429 errors are handled gracefully"
+            "source": "Implement a function to list related verses grouped by relation using the Quran Foundation API.\n\nEndpoint: GET /related_verses/by_key/{verse_key}/grouped\nBase URL: https://apis.quran.foundation/content/api/v4\n\nRequired Headers (copy exactly):\n  x-auth-token: <YOUR_ACCESS_TOKEN>\n  x-client-id: <YOUR_CLIENT_ID>\nPath Parameters:\n  verse_key: Verse key in chapter:verse form (e.g., \"5:90\")\nOptional Query Parameters:\n  language: Language ISO code (for example `en`) or language ID for relation, sub relation and chapter names. Defaults to `en`. A relation or sub relation name with no translation in this language falls back to English, then to the record's display name, which can be in Arabic. A code or ID that matches no language does not fall back to `en`: relation and sub relation names are then their display names. Chapter names are in Arabic for `ar` and `ur`, and transliterated otherwise, including for an unrecognized code.\n  page: 1-based page number. Defaults to `1`.\n  per_page: Number of relations per page. Defaults to `10`.\n\nImplementation Requirements:\n1. Build the request URL: {baseUrl}/related_verses/by_key/{verse_key}/grouped?{queryParams}\n2. Inject both required headers on every request\n3. Handle errors safely:\n   - 401: Token expired → re-request token and retry once\n   - 403: Access denied → check client credentials\n   - 429: Rate limited → implement exponential backoff\n\nAcceptance Checklist:\n- [ ] Function accepts verse_key and optional parameters\n- [ ] Headers x-auth-token and x-client-id are sent\n- [ ] 401/403/429 errors are handled gracefully"
           }
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.related_verses.by_key.verse_key.grouped",
           "service": "content",
@@ -9912,7 +9912,7 @@
           {
             "name": "language",
             "in": "query",
-            "description": "Language ISO code (for example `en`) or language ID for relation, sub relation and chapter names. Defaults to `en`. A relation or sub relation name with no translation in this language falls back to English. Chapter names are in Arabic for `ar` and `ur`, and transliterated otherwise.",
+            "description": "Language ISO code (for example `en`) or language ID for relation names. Defaults to `en`. A relation name with no translation in this language falls back to English, then to the relation's display name, which can be in Arabic. A code or ID that matches no language does not fall back to `en`: relation names are then their display names.",
             "schema": {
               "type": "string",
               "default": "en",
@@ -10052,12 +10052,12 @@
           {
             "lang": "text",
             "label": "🤖 AI Prompt",
-            "source": "Implement a function to list related verse relations using the Quran Foundation API.\n\nEndpoint: GET /related_verses/relations\nBase URL: https://apis.quran.foundation/content/api/v4\n\nRequired Headers (copy exactly):\n  x-auth-token: <YOUR_ACCESS_TOKEN>\n  x-client-id: <YOUR_CLIENT_ID>\nOptional Query Parameters:\n  language: Language ISO code (for example `en`) or language ID for relation, sub relation and chapter names. Defaults to `en`. A relation or sub relation name with no translation in this language falls back to English. Chapter names are in Arabic for `ar` and `ur`, and transliterated otherwise.\n  source_id: Only return relations from this source. Take the ID from `sources[].id`. An ID that matches no source returns an empty `relations` list.\n\nImplementation Requirements:\n1. Build the request URL: {baseUrl}/related_verses/relations?{queryParams}\n2. Inject both required headers on every request\n3. Handle errors safely:\n   - 401: Token expired → re-request token and retry once\n   - 403: Access denied → check client credentials\n   - 429: Rate limited → implement exponential backoff\n\nAcceptance Checklist:\n- [ ] Function accepts optional parameters\n- [ ] Headers x-auth-token and x-client-id are sent\n- [ ] 401/403/429 errors are handled gracefully"
+            "source": "Implement a function to list related verse relations using the Quran Foundation API.\n\nEndpoint: GET /related_verses/relations\nBase URL: https://apis.quran.foundation/content/api/v4\n\nRequired Headers (copy exactly):\n  x-auth-token: <YOUR_ACCESS_TOKEN>\n  x-client-id: <YOUR_CLIENT_ID>\nOptional Query Parameters:\n  language: Language ISO code (for example `en`) or language ID for relation names. Defaults to `en`. A relation name with no translation in this language falls back to English, then to the relation's display name, which can be in Arabic. A code or ID that matches no language does not fall back to `en`: relation names are then their display names.\n  source_id: Only return relations from this source. Take the ID from `sources[].id`. An ID that matches no source returns an empty `relations` list.\n\nImplementation Requirements:\n1. Build the request URL: {baseUrl}/related_verses/relations?{queryParams}\n2. Inject both required headers on every request\n3. Handle errors safely:\n   - 401: Token expired → re-request token and retry once\n   - 403: Access denied → check client credentials\n   - 429: Rate limited → implement exponential backoff\n\nAcceptance Checklist:\n- [ ] Function accepts optional parameters\n- [ ] Headers x-auth-token and x-client-id are sent\n- [ ] 401/403/429 errors are handled gracefully"
           }
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.related_verses.relations",
           "service": "content",
@@ -10115,7 +10115,7 @@
           {
             "name": "language",
             "in": "query",
-            "description": "Language ISO code (for example `en`) or language ID for relation, sub relation and chapter names. Defaults to `en`. A relation or sub relation name with no translation in this language falls back to English. Chapter names are in Arabic for `ar` and `ur`, and transliterated otherwise.",
+            "description": "Language ISO code (for example `en`) or language ID for relation, sub relation and chapter names. Defaults to `en`. A relation or sub relation name with no translation in this language falls back to English, then to the record's display name, which can be in Arabic. A code or ID that matches no language does not fall back to `en`: relation and sub relation names are then their display names. Chapter names are in Arabic for `ar` and `ur`, and transliterated otherwise, including for an unrecognized code.",
             "schema": {
               "type": "string",
               "default": "en",
@@ -10382,12 +10382,12 @@
           {
             "lang": "text",
             "label": "🤖 AI Prompt",
-            "source": "Implement a function to get a related verse relation using the Quran Foundation API.\n\nEndpoint: GET /related_verses/relations/{id}\nBase URL: https://apis.quran.foundation/content/api/v4\n\nRequired Headers (copy exactly):\n  x-auth-token: <YOUR_ACCESS_TOKEN>\n  x-client-id: <YOUR_CLIENT_ID>\nPath Parameters:\n  id: Relation slug or numeric ID (e.g., \"adam\")\nOptional Query Parameters:\n  language: Language ISO code (for example `en`) or language ID for relation, sub relation and chapter names. Defaults to `en`. A relation or sub relation name with no translation in this language falls back to English. Chapter names are in Arabic for `ar` and `ur`, and transliterated otherwise.\n  page: 1-based page number. Defaults to `1`.\n  per_page: Number of sub relations per page. Defaults to `10`.\n\nImplementation Requirements:\n1. Build the request URL: {baseUrl}/related_verses/relations/{id}?{queryParams}\n2. Inject both required headers on every request\n3. Handle errors safely:\n   - 401: Token expired → re-request token and retry once\n   - 403: Access denied → check client credentials\n   - 429: Rate limited → implement exponential backoff\n\nAcceptance Checklist:\n- [ ] Function accepts id and optional parameters\n- [ ] Headers x-auth-token and x-client-id are sent\n- [ ] 401/403/429 errors are handled gracefully"
+            "source": "Implement a function to get a related verse relation using the Quran Foundation API.\n\nEndpoint: GET /related_verses/relations/{id}\nBase URL: https://apis.quran.foundation/content/api/v4\n\nRequired Headers (copy exactly):\n  x-auth-token: <YOUR_ACCESS_TOKEN>\n  x-client-id: <YOUR_CLIENT_ID>\nPath Parameters:\n  id: Relation slug or numeric ID (e.g., \"adam\")\nOptional Query Parameters:\n  language: Language ISO code (for example `en`) or language ID for relation, sub relation and chapter names. Defaults to `en`. A relation or sub relation name with no translation in this language falls back to English, then to the record's display name, which can be in Arabic. A code or ID that matches no language does not fall back to `en`: relation and sub relation names are then their display names. Chapter names are in Arabic for `ar` and `ur`, and transliterated otherwise, including for an unrecognized code.\n  page: 1-based page number. Defaults to `1`.\n  per_page: Number of sub relations per page. Defaults to `10`.\n\nImplementation Requirements:\n1. Build the request URL: {baseUrl}/related_verses/relations/{id}?{queryParams}\n2. Inject both required headers on every request\n3. Handle errors safely:\n   - 401: Token expired → re-request token and retry once\n   - 403: Access denied → check client credentials\n   - 429: Rate limited → implement exponential backoff\n\nAcceptance Checklist:\n- [ ] Function accepts id and optional parameters\n- [ ] Headers x-auth-token and x-client-id are sent\n- [ ] 401/403/429 errors are handled gracefully"
           }
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.related_verses.relations.id",
           "service": "content",
@@ -10455,7 +10455,7 @@
           {
             "name": "language",
             "in": "query",
-            "description": "Language ISO code (for example `en`) or language ID for relation, sub relation and chapter names. Defaults to `en`. A relation or sub relation name with no translation in this language falls back to English. Chapter names are in Arabic for `ar` and `ur`, and transliterated otherwise.",
+            "description": "Language ISO code (for example `en`) or language ID for relation, sub relation and chapter names. Defaults to `en`. A relation or sub relation name with no translation in this language falls back to English, then to the record's display name, which can be in Arabic. A code or ID that matches no language does not fall back to `en`: relation and sub relation names are then their display names. Chapter names are in Arabic for `ar` and `ur`, and transliterated otherwise, including for an unrecognized code.",
             "schema": {
               "type": "string",
               "default": "en",
@@ -10692,12 +10692,12 @@
           {
             "lang": "text",
             "label": "🤖 AI Prompt",
-            "source": "Implement a function to get a related verse sub relation using the Quran Foundation API.\n\nEndpoint: GET /related_verses/relations/{id}/{sub_relation_id}\nBase URL: https://apis.quran.foundation/content/api/v4\n\nRequired Headers (copy exactly):\n  x-auth-token: <YOUR_ACCESS_TOKEN>\n  x-client-id: <YOUR_CLIENT_ID>\nPath Parameters:\n  id: Relation slug or numeric ID (e.g., \"adam\")\n  sub_relation_id: Sub relation slug or numeric ID (e.g., \"creation-of-adam\")\nOptional Query Parameters:\n  language: Language ISO code (for example `en`) or language ID for relation, sub relation and chapter names. Defaults to `en`. A relation or sub relation name with no translation in this language falls back to English. Chapter names are in Arabic for `ar` and `ur`, and transliterated otherwise.\n\nImplementation Requirements:\n1. Build the request URL: {baseUrl}/related_verses/relations/{id}/{sub_relation_id}?{queryParams}\n2. Inject both required headers on every request\n3. Handle errors safely:\n   - 401: Token expired → re-request token and retry once\n   - 403: Access denied → check client credentials\n   - 429: Rate limited → implement exponential backoff\n\nAcceptance Checklist:\n- [ ] Function accepts id, sub_relation_id and optional parameters\n- [ ] Headers x-auth-token and x-client-id are sent\n- [ ] 401/403/429 errors are handled gracefully"
+            "source": "Implement a function to get a related verse sub relation using the Quran Foundation API.\n\nEndpoint: GET /related_verses/relations/{id}/{sub_relation_id}\nBase URL: https://apis.quran.foundation/content/api/v4\n\nRequired Headers (copy exactly):\n  x-auth-token: <YOUR_ACCESS_TOKEN>\n  x-client-id: <YOUR_CLIENT_ID>\nPath Parameters:\n  id: Relation slug or numeric ID (e.g., \"adam\")\n  sub_relation_id: Sub relation slug or numeric ID (e.g., \"creation-of-adam\")\nOptional Query Parameters:\n  language: Language ISO code (for example `en`) or language ID for relation, sub relation and chapter names. Defaults to `en`. A relation or sub relation name with no translation in this language falls back to English, then to the record's display name, which can be in Arabic. A code or ID that matches no language does not fall back to `en`: relation and sub relation names are then their display names. Chapter names are in Arabic for `ar` and `ur`, and transliterated otherwise, including for an unrecognized code.\n\nImplementation Requirements:\n1. Build the request URL: {baseUrl}/related_verses/relations/{id}/{sub_relation_id}?{queryParams}\n2. Inject both required headers on every request\n3. Handle errors safely:\n   - 401: Token expired → re-request token and retry once\n   - 403: Access denied → check client credentials\n   - 429: Rate limited → implement exponential backoff\n\nAcceptance Checklist:\n- [ ] Function accepts id, sub_relation_id and optional parameters\n- [ ] Headers x-auth-token and x-client-id are sent\n- [ ] 401/403/429 errors are handled gracefully"
           }
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.related_verses.relations.id.sub_relation_id",
           "service": "content",
@@ -10878,7 +10878,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-juzs",
           "service": "content",
@@ -11199,7 +11199,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.quran-verses-by-script",
           "service": "content",
@@ -11487,7 +11487,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.QURAN-verses-indopak",
           "service": "content",
@@ -11775,7 +11775,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.QURAN-verses-indopak-nastaleeq",
           "service": "content",
@@ -12063,7 +12063,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.QURAN-verses-uthmani-tajweed",
           "service": "content",
@@ -12351,7 +12351,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.QURAN-verses-uthmani",
           "service": "content",
@@ -12639,7 +12639,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.QURAN-verses-uthmani_simple",
           "service": "content",
@@ -12927,7 +12927,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.QURAN-verses-Imlaei",
           "service": "content",
@@ -13132,7 +13132,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.recitations",
           "service": "content",
@@ -13451,7 +13451,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.recitation-audio-files",
           "service": "content",
@@ -13818,7 +13818,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.translation",
           "service": "content",
@@ -14007,7 +14007,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.chapter-reciters",
           "service": "content",
@@ -14427,7 +14427,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.tafsir",
           "service": "content",
@@ -14699,7 +14699,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.QURAN-verses-code_v1",
           "service": "content",
@@ -14971,7 +14971,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.QURAN-verses-code_v2",
           "service": "content",
@@ -15217,7 +15217,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-surah-recitation",
           "service": "content",
@@ -15449,7 +15449,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-juz-recitation",
           "service": "content",
@@ -15681,7 +15681,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-page-recitation",
           "service": "content",
@@ -15913,7 +15913,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-rub-el-hizb-recitation",
           "service": "content",
@@ -16145,7 +16145,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-hizb-recitation",
           "service": "content",
@@ -16376,7 +16376,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-ayah-recitation",
           "service": "content",
@@ -16556,7 +16556,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.recitation-info",
           "service": "content",
@@ -16735,7 +16735,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.translation-info",
           "service": "content",
@@ -16949,7 +16949,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.translations",
           "service": "content",
@@ -17204,7 +17204,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.resources.word_by_word_translations",
           "service": "content",
@@ -17419,7 +17419,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.tafsirs",
           "service": "content",
@@ -17601,7 +17601,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.tafsir-info",
           "service": "content",
@@ -17777,7 +17777,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.recitation-styles",
           "service": "content",
@@ -17993,7 +17993,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.mushafs",
           "service": "content",
@@ -18196,7 +18196,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.languages",
           "service": "content",
@@ -18426,7 +18426,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.chapter-info",
           "service": "content",
@@ -18655,7 +18655,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.verse-media",
           "service": "content",
@@ -18879,7 +18879,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-manzil-recitation",
           "service": "content",
@@ -19103,7 +19103,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-ruku-recitation",
           "service": "content",
@@ -19359,7 +19359,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-surah-translations",
           "service": "content",
@@ -19620,7 +19620,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-page-translations",
           "service": "content",
@@ -19881,7 +19881,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-juz-translations",
           "service": "content",
@@ -20142,7 +20142,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-rub-el-hizb-translations",
           "service": "content",
@@ -20403,7 +20403,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-hizb-translations",
           "service": "content",
@@ -20664,7 +20664,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-manzil-translations",
           "service": "content",
@@ -20925,7 +20925,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-ruku-translations",
           "service": "content",
@@ -21170,7 +21170,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-ayah-translations",
           "service": "content",
@@ -21424,7 +21424,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-surah-tafsirs",
           "service": "content",
@@ -21681,7 +21681,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-page-tafsirs",
           "service": "content",
@@ -21938,7 +21938,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-juz-tafsirs",
           "service": "content",
@@ -22195,7 +22195,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-rub-el-hizb-tafsirs",
           "service": "content",
@@ -22452,7 +22452,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-hizb-tafsirs",
           "service": "content",
@@ -22709,7 +22709,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-manzil-tafsirs",
           "service": "content",
@@ -22966,7 +22966,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-ruku-tafsirs",
           "service": "content",
@@ -23246,7 +23246,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-ayah-tafsirs",
           "service": "content",
@@ -23430,7 +23430,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.get-juz",
           "service": "content",
@@ -23603,7 +23603,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-hizbs",
           "service": "content",
@@ -23781,7 +23781,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.get-hizb",
           "service": "content",
@@ -23952,7 +23952,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-rub-el-hizbs",
           "service": "content",
@@ -24128,7 +24128,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.get-rub-el-hizb",
           "service": "content",
@@ -24299,7 +24299,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-rukus",
           "service": "content",
@@ -24475,7 +24475,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.get-ruku",
           "service": "content",
@@ -24646,7 +24646,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-manzils",
           "service": "content",
@@ -24822,7 +24822,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.get-manzil",
           "service": "content",
@@ -24990,7 +24990,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.get-foot-note",
           "service": "content",
@@ -25340,7 +25340,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "quran-reflect.v1.public.PostsController_feed",
           "service": "quran-reflect",
@@ -25445,7 +25445,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "quran-reflect.v1.public.PostsController_findOne",
           "service": "quran-reflect",
@@ -25603,7 +25603,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "quran-reflect.v1.public.PostsController_getUserPost",
           "service": "quran-reflect",
@@ -25765,7 +25765,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "quran-reflect.v1.public.PostsController_getComments",
           "service": "quran-reflect",
@@ -25898,7 +25898,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "quran-reflect.v1.public.PostsController_getAllComment",
           "service": "quran-reflect",
@@ -26052,7 +26052,7 @@
         },
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.chapter-reciter-audio-files",
           "service": "content",
@@ -26403,7 +26403,7 @@
         },
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.chapter-reciter-audio-file",
           "service": "content",
@@ -26743,7 +26743,7 @@
         },
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.verses-by_rub_el_hizb_number-rub-el-hizb",
           "service": "content",
@@ -26952,7 +26952,7 @@
         },
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-rub-el-hizb-translations-rub",
           "service": "content",
@@ -27157,7 +27157,7 @@
         },
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-rub-el-hizb-tafsirs-rub",
           "service": "content",
@@ -27337,7 +27337,7 @@
         },
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-rub-el-hizb-recitation-rub-el-hizb",
           "service": "content",
@@ -27538,7 +27538,7 @@
         },
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.list-ayah-answers",
           "service": "content",
@@ -27665,7 +27665,7 @@
         },
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.get-answer-by-id",
           "service": "content",
@@ -27830,7 +27830,7 @@
         },
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.count-answers-within-range",
           "service": "content",
@@ -28170,7 +28170,7 @@
         },
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.resources-sync",
           "service": "content",
@@ -28674,7 +28674,7 @@
         },
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "5af48147507637559de537095b8d0f4fc0f7eeea7c492624e501a4c1f7e0b126",
+          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
           "contractStatus": "approved",
           "routeId": "content.v4.resources-snapshot",
           "service": "content",
