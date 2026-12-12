@@ -60,7 +60,7 @@
       "which existing clients can call today through the gateway's `GET /content/*` wildcard.",
       "Without an entry here they would keep working for legacy clients and be refused for a",
       "granular-only client issued under D5, which would narrow access by omission rather than by",
-      "review. See route-reconciliation.md sections 3b and 3c.",
+      "review. See route-reconciliation.md sections 3b, 3c and 3e.",
       "",
       "These are NOT sheet-derived, so they carry no sourceRows. Their scope assignments are an",
       "owner instruction recorded on 10 September 2026, applying these rules to the route path:",
@@ -82,6 +82,12 @@
       "An entry whose endpoint has since been published in openAPI/content/v4.json names its",
       "openApiPath and operationId (both or neither), so the contract links to that operation and",
       "it gains x-qf-scopes metadata. The scope assignment is unchanged by documenting it.",
+      "",
+      "The five /related_verses routes were added to the Content API v4 after that instruction, as",
+      "aliases of the QDC related verses routes. A later owner instruction, recorded on 11 December",
+      "2026, assigned them Quran Scope: the word verses appears in the path segment",
+      "`related_verses`, read the same way as the two cases above. Each of those entries carries",
+      "its own assignmentDate and assignmentSource, which override the block-level values.",
       "",
       "Every entry is additive in exactly the same way as a sheet-derived operation: the legacy",
       "alternatives stay accepted and the quota buckets stay frozen to the pre-migration set."
@@ -165,6 +171,51 @@
         "rule": "the word translations present in the path segment word_by_word_translations",
         "openApiPath": "/resources/word_by_word_translations",
         "operationId": "word-by-word-translations"
+      },
+      {
+        "gatewayPath": "/api/v4/related_verses/by_key/:verse_key",
+        "label": "Quran Scope",
+        "rule": "the word verses present in the path segment related_verses; Quran Scope is the scope covering verses",
+        "assignmentDate": "2026-12-11",
+        "assignmentSource": "owner instruction",
+        "openApiPath": "/related_verses/by_key/{verse_key}",
+        "operationId": "list-related-verses-by-key"
+      },
+      {
+        "gatewayPath": "/api/v4/related_verses/by_key/:verse_key/grouped",
+        "label": "Quran Scope",
+        "rule": "the word verses present in the path segment related_verses; Quran Scope is the scope covering verses",
+        "assignmentDate": "2026-12-11",
+        "assignmentSource": "owner instruction",
+        "openApiPath": "/related_verses/by_key/{verse_key}/grouped",
+        "operationId": "list-related-verses-grouped-by-key"
+      },
+      {
+        "gatewayPath": "/api/v4/related_verses/relations",
+        "label": "Quran Scope",
+        "rule": "the word verses present in the path segment related_verses; Quran Scope is the scope covering verses",
+        "assignmentDate": "2026-12-11",
+        "assignmentSource": "owner instruction",
+        "openApiPath": "/related_verses/relations",
+        "operationId": "list-related-verse-relations"
+      },
+      {
+        "gatewayPath": "/api/v4/related_verses/relations/:id",
+        "label": "Quran Scope",
+        "rule": "the word verses present in the path segment related_verses; Quran Scope is the scope covering verses",
+        "assignmentDate": "2026-12-11",
+        "assignmentSource": "owner instruction",
+        "openApiPath": "/related_verses/relations/{id}",
+        "operationId": "get-related-verse-relation"
+      },
+      {
+        "gatewayPath": "/api/v4/related_verses/relations/:id/:sub_relation_id",
+        "label": "Quran Scope",
+        "rule": "the word verses present in the path segment related_verses; Quran Scope is the scope covering verses",
+        "assignmentDate": "2026-12-11",
+        "assignmentSource": "owner instruction",
+        "openApiPath": "/related_verses/relations/{id}/{sub_relation_id}",
+        "operationId": "get-related-verse-sub-relation"
       }
     ],
     "deliberatelyUnassigned": [

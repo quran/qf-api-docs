@@ -1,10 +1,11 @@
 # Route reconciliation — Content API v4 vs contract v1
 
 Disposition for every difference between the live Rails v4 route surface and the original
-90 spreadsheet-derived content operations. The current `v1.json` contains **106 operations**:
-**101 content-service operations** (90 spreadsheet-derived plus 11 owner-assigned) and five
+90 spreadsheet-derived content operations. The current `v1.json` contains **111 operations**:
+**106 content-service operations** (90 spreadsheet-derived plus 16 owner-assigned) and five
 public QuranReflect operations. The historical comparison below explains the assignments and
-leaves **16 Rails routes outside the current contract**, not 27. Required by [Appendix A3](https://app.notion.com/p/3d6ffb02507a81b2b0abf6a252383ce5)
+leaves **16 Rails routes outside the current contract**, not 27. Five routes added to Rails after
+that comparison, the related verses aliases, are recorded in section 3e. Required by [Appendix A3](https://app.notion.com/p/3d6ffb02507a81b2b0abf6a252383ce5)
 and work packages T00, T01 and T04.
 
 **Sources**
@@ -168,6 +169,37 @@ routes, down from fourteen.
 
 **Disposition: keep internal/nonpublic.** Health checks. No scope assignment; they stay on
 whatever the wildcard gives them, as today.
+
+### 3e. Related verses, added after the comparison (5 routes)
+
+| Route | Served by |
+| --- | --- |
+| `/api/v4/related_verses/by_key/:verse_key` | `Api::Qdc::RelatedVersesController#by_key` |
+| `/api/v4/related_verses/by_key/:verse_key/grouped` | `#grouped_by_key` |
+| `/api/v4/related_verses/relations` | `#relations` |
+| `/api/v4/related_verses/relations/:id` | `#relation` |
+| `/api/v4/related_verses/relations/:id/:sub_relation_id` | `#sub_relation` |
+
+These are v4 aliases of the QDC related verses routes (`/api/qdc/related_verses/...`), added to
+`config/routes/api/v4.rb` in `quran/quran.com-api` after the static parse above. They route to the
+same QDC controller, so their responses are identical to the QDC routes. Like the section 3c
+routes, they are content-service GETs that existing clients reach through the `GET /content/*`
+wildcard, and no spreadsheet row covers them.
+
+**Disposition: RESOLVED. All five reconciled into the contract as `content.quran.read`.**
+
+Owner instruction, 11 December 2026. The reading is the one already used for `verses/filter`:
+there is no separate "verses" scope, and Quran Scope is the one covering "chapters, structure,
+pages, verses and scripts". The word `verses` appears inside the path segment `related_verses`
+rather than as a `/verses` segment, matched on the word in the same way as
+`resources/word_by_word_translations`. The responses carry verse keys, verse IDs and chapter names,
+and no translation, tafsir or audio content.
+
+Each entry in `policy.json` records the rule, its own `assignmentDate` and `assignmentSource` (the
+block-level date is that of the 10 September instruction), and the `openApiPath` and
+`operationId` of its operation in `openAPI/content/v4.json`. They behave like every other
+owner-assigned operation: the legacy alternatives stay accepted and the quota buckets stay frozen
+to the pre-migration set.
 
 ## 4. Response boundaries (D4)
 
