@@ -219,8 +219,11 @@ Why the rule checks the range: tafsirs store ranges differently.
 | Verses with no entry | Most tafsirs cover every verse. A few, such as tafsir `14`, have no entry for some verses. |
 
 Do not use `group_tafsir_id` to find the range, because its value is not
-consistent across tafsirs. Tafsir row changes from sync use the same row
-fields.
+consistent across tafsirs. In tafsirs that keep a row with empty `text` for the
+other verses in a range, such as tafsir `169`, `group_tafsir_id` on every row in
+the range is the `id` of the row that holds the text. In other tafsirs it can be
+`null` or hold a value that is not a tafsir row ID. Tafsir row changes from sync
+use the same row fields.
 
 ### Chapter Recitation Records
 
