@@ -220,10 +220,11 @@ Why the rule checks the range: tafsirs store ranges differently.
 
 Do not use `group_tafsir_id` to find the range, because its value is not
 consistent across tafsirs. In tafsirs that keep a row with empty `text` for the
-other verses in a range, such as tafsir `169`, `group_tafsir_id` on every row in
-the range is the `id` of the row that holds the text. In other tafsirs it can be
-`null` or hold a value that is not a tafsir row ID. Tafsir row changes from sync
-use the same row fields.
+other verses in a range, such as tafsir `169`, each empty-text row's
+`group_tafsir_id` is the `id` of the row that holds the text; the text row itself
+may carry its own `id` or `null`. In other tafsirs the value can be `null`, the
+row's own `id`, or the `id` of a row in a different tafsir, so never look up a
+row by it. Tafsir row changes from sync use the same row fields.
 
 ### Chapter Recitation Records
 
