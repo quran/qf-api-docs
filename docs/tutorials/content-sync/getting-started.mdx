@@ -221,7 +221,7 @@ curl "https://apis.quran.foundation/content/api/v4/resources/snapshots/word_by_w
 
 Production resource `60` currently contains 77,429 records. The snapshot
 envelope's `records` are ordered by `word_id`, then `id`. Each
-`word_transliteration` record has exactly these fields:
+`word_transliteration` record has these fields:
 
 ```json
 {
@@ -232,12 +232,18 @@ envelope's `records` are ordered by `word_id`, then `id`. Each
   "language_id": 38,
   "language_name": "english",
   "text": "bis'mi",
-  "updated_at": "2026-08-19T02:43:00Z"
+  "updated_at": "2026-08-19T02:43:00Z",
+  "verse_key": "1:1",
+  "position": 1,
+  "char_type_name": "word"
 }
 ```
 
 Here `resource_id == resource_content_id == ResourceContent.id` identifies the
-transliteration resource, while `word_id` identifies the Word owner. Replace all local rows for
+transliteration resource, while `word_id` identifies the Word owner.
+`verse_key`, `position`, and `char_type_name` place the row in reading order
+(`word_id` is not in reading order); they are `null` when `word_id` matches no
+Quran word. Replace all local rows for
 `word_by_word_transliterations:60` with the returned `records` before storing
 the final sync token.
 

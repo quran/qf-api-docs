@@ -120,11 +120,19 @@ interface LocalContentRow {
 The sync contract accepts the singleton `quran_core:1` alongside `articles`, `chapter_recitations`, `mushafs`, `recitations`, `tafsirs`, `translations`, `word_by_word_translations`, and `word_by_word_transliterations`.
 
 `word_by_word_transliterations:60` uses `word_transliteration` rows. Each row
-contains exactly `id`, `resource_content_id`, `resource_id`, `word_id`,
-`language_id`, `language_name`, `text`, and `updated_at`. Here
+contains `id`, `resource_content_id`, `resource_id`, `word_id`,
+`language_id`, `language_name`, `text`, `updated_at`, `verse_key`, `position`,
+and `char_type_name`. Here
 `resource_id == resource_content_id == ResourceContent.id` identifies the
 owning resource; `word_id` identifies the Word owner. Keep this
 group separate from the translation-only `word_by_word_translations` group.
+
+Rows in both word-by-word groups carry the word's `verse_key` (such as `"1:1"`),
+`position` (1-based within the ayah), and `char_type_name` (`"word"`, or `"end"`
+for the ayah-number marker). Use them to place each row in reading order without
+`quran_core:1`, and skip `"end"` rows if you only show words. All three are
+`null` when the row's `word_id` matches no Quran word. Ignore fields you do not
+recognize, so later additive fields do not break your client.
 
 `recitations` remains the legacy ayah-by-ayah group and is keyed by
 `Recitation.id`. `chapter_recitations` is keyed by `Audio::Recitation.id` and
