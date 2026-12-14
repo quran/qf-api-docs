@@ -59,7 +59,7 @@ If a content resource is available through Content Sync, **Content Sync is the o
 
 | Resource group                 | What the full copy contains                                                           | Changes included                                                                    |
 | ------------------------------ | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `mushafs`                      | Mushaf metadata, page mappings, and positioned words. Font files and images are not included. See [Mushaf Records](/docs/tutorials/content-sync/full-copies-and-recovery#mushaf-records). | Mushaf, page, and word changes.                                                       |
+| `mushafs`                      | Mushaf metadata, page mappings, positioned words, and line types. Font files and images are not included. See [Mushaf Records](/docs/tutorials/content-sync/full-copies-and-recovery#mushaf-records). | Mushaf, page, and word changes. Line type changes replace the whole Mushaf.           |
 | `quran_core`                   | Singleton `1`: canonical Uthmani verse text, word-level IndoPak Nastaleeq, IndoPak, Uthmani Tajweed, and Imla'i text, Surah metadata, and Juz/Hizb/Rub-el-Hizb boundaries. No Mushaf-specific pages. | Chapter, verse, word, and boundary row changes.                            |
 | `translations`                 | Translation rows for the resource. Footnotes are nested inside each translation row in the `foot_notes` array, which is empty when the verse has no footnotes. | Translation row changes and footnote-driven translation row updates.                |
 | `word_by_word_translations`    | Word translation rows for an eligible one-word translation resource.                  | Word translation row changes.                                                       |
@@ -126,7 +126,7 @@ addressable chapter audio resource should use `chapter_recitations`.
 
 ### Mushaf rendering assets
 
-Mushaf Content Sync provides Mushaf metadata, page mappings, and positioned words. It does not include font files or Mushaf image files. Font files and Mushaf images obtained through Quran Foundation APIs or documented CDN URLs may be cached or bundled for use in your application if you have an active Developer Console account and credit Quran Foundation; see the [Developer Terms](/legal/developer-terms/) for the full conditions. For font implementation guidance, see the [Font Rendering guide](/docs/tutorials/fonts/font-rendering/). Positioned words do not include surah headings or the bismillah; see [Surah Headings and Bismillah](/docs/tutorials/fonts/font-rendering#surah-headings-and-bismillah) for how to place them.
+Mushaf Content Sync provides Mushaf metadata, page mappings, positioned words, and line types. It does not include font files or Mushaf image files. Font files and Mushaf images obtained through Quran Foundation APIs or documented CDN URLs may be cached or bundled for use in your application if you have an active Developer Console account and credit Quran Foundation; see the [Developer Terms](/legal/developer-terms/) for the full conditions. For font implementation guidance, see the [Font Rendering guide](/docs/tutorials/fonts/font-rendering/). Positioned words do not include surah headings or the bismillah. Where a Mushaf has line types, `mushaf_line` records mark those lines; see [Mushaf Records](/docs/tutorials/content-sync/full-copies-and-recovery#mushaf-records) and [Surah Headings and Bismillah](/docs/tutorials/fonts/font-rendering#surah-headings-and-bismillah) for how to place them.
 
 ## First Sync
 
@@ -163,7 +163,7 @@ Fetch and apply any returned `snapshot_url` values before you mark the sync as c
 
 ## Fetching a Full Copy
 
-A full copy returns all current rows for one resource. For example, a Mushaf full copy returns its metadata, page mappings, and positioned words. Font files and images are not included.
+A full copy returns all current rows for one resource. For example, a Mushaf full copy returns its metadata, page mappings, positioned words, and line types. Font files and images are not included.
 
 ```bash
 curl "https://apis.quran.foundation/content/api/v4/resources/snapshots/mushafs/1" \

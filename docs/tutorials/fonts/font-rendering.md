@@ -355,7 +355,7 @@ for each line in lines:
 
 #### Surah Headings and Bismillah
 
-Mushaf word data contains only Quran words and ayah-end markers. Neither the verse endpoints nor the Content Sync Mushaf snapshot include rows for surah headings or the bismillah, so your app draws them itself, as Quran.com does.
+Mushaf word data contains only Quran words and ayah-end markers. The verse endpoints include no rows for surah headings or the bismillah, so your app draws them itself, as Quran.com does. Content Sync Mushaf snapshots mark these lines with `mushaf_line` records for Mushafs whose line types have been entered; see [Mushaf Records](/docs/tutorials/content-sync/full-copies-and-recovery#mushaf-records). Otherwise, find the heading lines as described below.
 
 **Simple approach (used by Quran.com):** before any line whose first word is word 1 of ayah 1 (for example word `position` 1 of verse `4:1`), render the surah name, then the bismillah when the chapter's `bismillah_pre` is `true`. `bismillah_pre` comes from the [chapters endpoint](/docs/content_apis_versioned/list-chapters) and from the `quran_core` Content Sync data. It is `false` for Al-Fatihah (surah 1), whose bismillah is ayah 1 and is already in the word data, and for At-Tawbah (surah 9), which has no bismillah.
 

@@ -382,7 +382,7 @@ test('does not describe Mushaf snapshots as font or image packages', () => {
 
   assert.match(
     contentSync,
-    /Mushaf metadata, page mappings, and positioned words\. Font files and images are not included\./,
+    /Mushaf metadata, page mappings, positioned words, and line types\. Font files and images are not included\./,
   );
 });
 
