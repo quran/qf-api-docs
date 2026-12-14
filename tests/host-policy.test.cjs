@@ -18,6 +18,18 @@ test("redirects the legacy docs host to the same path on the canonical host", ()
     response.headers.get("Location"),
     `${CANONICAL_ORIGIN}/docs/api-reference/?tab=v4`,
   );
+  assert.equal(response.headers.get("Access-Control-Allow-Origin"), "*");
+});
+
+test("does not redirect CORS preflights on the legacy host", () => {
+  assert.equal(
+    legacyHostRedirect(
+      new Request("https://api-docs.quran.com/.well-known/mcp/server-card.json", {
+        method: "OPTIONS",
+      }),
+    ),
+    null,
+  );
 });
 
 test("does not redirect the canonical host or Pages hosts", () => {
