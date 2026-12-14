@@ -132,7 +132,12 @@ Rows in both word-by-word groups carry the word's `verse_key` (such as `"1:1"`),
 for the ayah-number marker). Use them to place each row in reading order without
 `quran_core:1`, and skip `"end"` rows if you only show words. All three are
 `null` when the row's `word_id` matches no Quran word. Ignore fields you do not
-recognize, so later additive fields do not break your client.
+recognize, so later additive fields do not break your client. `quran_core:1`
+word records stay the authoritative source: when a word's `verse_key`,
+`position`, or `char_type_name` changes, its word-by-word rows arrive again as
+`ROW_UPDATE` mutations (or the resource is invalidated), and such a
+`ROW_UPDATE` can keep the row's earlier `updated_at`. Apply mutations in
+`sequence` order; do not compare `updated_at` to decide whether to apply one.
 
 `recitations` remains the legacy ayah-by-ayah group and is keyed by
 `Recitation.id`. `chapter_recitations` is keyed by `Audio::Recitation.id` and
