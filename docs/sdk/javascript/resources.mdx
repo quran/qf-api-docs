@@ -62,7 +62,7 @@ const verseMedia = await client.content.v4.resources.verseMedia.list();
 
 ## Content Resource Sync
 
-Use content resource sync when your app keeps a local copy of public Mushafs, tafsirs, translations, word-by-word translations, word-by-word transliterations, ayah recitations, chapter recitations, or articles and needs to update it without downloading every row again.
+Use content resource sync when your app keeps a local copy of public Mushafs, tafsirs, chapter introductions, translations, word-by-word translations, word-by-word transliterations, ayah recitations, chapter recitations, or articles and needs to update it without downloading every row again.
 
 The flow is:
 
@@ -72,7 +72,7 @@ The flow is:
 4. Apply row mutations directly.
 5. When a mutation has a non-null `snapshot_url`, fetch the snapshot for that `resource_group` and `resource_id` and replace that local resource.
 
-The `resources` filter accepts the singleton `quran_core` and plural group names (`articles`, `chapter_recitations`, `mushafs`, `recitations`, `tafsirs`, `translations`, `word_by_word_translations`, `word_by_word_transliterations`). Use `*` for all public resources in a group or comma-separated IDs for specific resources, for example `chapter_recitations:159;mushafs:1;translations:19,20;word_by_word_transliterations:60`. Sync tokens are bound to the canonical resource filter, so use the same `resources` value for bootstrap and incremental requests.
+The `resources` filter accepts the singleton `quran_core` and plural group names (`articles`, `chapter_infos`, `chapter_recitations`, `mushafs`, `recitations`, `tafsirs`, `translations`, `word_by_word_translations`, `word_by_word_transliterations`). Use `*` for all public resources in a group or comma-separated IDs for specific resources, for example `chapter_recitations:159;mushafs:1;translations:19,20;word_by_word_transliterations:60`. Sync tokens are bound to the canonical resource filter, so use the same `resources` value for bootstrap and incremental requests.
 
 `chapter_recitations` is keyed by `Audio::Recitation.id`. Its snapshots contain
 `chapter_audio_file` records and the associated `audio_segment` verse and word
@@ -119,6 +119,33 @@ delete. A `RESOURCE_INVALIDATE` means the complete chapter-recitation snapshot
 must be fetched and replaced.
 
 `RESOURCE_UPDATE` is only a resource-level freshness marker. It does not include `snapshot_url`; keep existing local rows unless row mutations, `RESOURCE_INVALIDATE`, or `RESOURCE_DELETE` later change them.
+
+### Chapter Introductions
+
+Choose an edition from `chapterInfos.list()`. Use `authorName` and `name` for
+credits. The catalog's `languageCode` and `direction` can be `null`. Sync
+`chapter_infos:*` for all public editions or use an edition ID, not a chapter
+number, as in this example:
+
+```ts
+import type { ChapterInfoSnapshotRecord } from "@quranjs/api";
+
+const changes = await client.content.v4.resources.sync({
+  bootstrap: true,
+  resources: "chapter_infos:58",
+});
+const edition = await client.resources.findSnapshot<ChapterInfoSnapshotRecord>(
+  "chapter_infos",
+  58,
+);
+const coveredChapters = new Set(edition.records.map(row => row.chapterId));
+```
+
+Each [introduction](/docs/tutorials/content-sync/full-copies-and-recovery#chapter-info-records)
+has `resourceId === resourceContentId`. Preserve the HTML in `text` and any
+`null` values in `shortText`, `source`, or `languageName`. Snapshot rows have
+no `recordType`. Match row mutations by `recordType: "chapter_info"` and
+`recordKey: String(row.id)` within the edition.
 
 ### Skip Unchanged Snapshots
 

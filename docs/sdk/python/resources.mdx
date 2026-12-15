@@ -74,6 +74,25 @@ key. Do not depend on `source_record_id` or `data`, because either may be `None`
 for a delete. When `RESOURCE_INVALIDATE` is returned, replace the complete
 chapter-recitation snapshot.
 
+### Chapter Introductions
+
+Use `list_chapter_infos()` to choose an edition. The catalog provides
+`author_name` and `name` for credits, plus `language_code` and `direction`,
+which can each be `None`. Use `chapter_infos:*` for all public editions or
+filter by edition ID:
+
+```python
+changes = client.sync_resources(params={"bootstrap": True, "resources": "chapter_infos:58"})
+edition = client.get_resource_snapshot("chapter_infos", 58)
+covered_chapters = {row["chapter_id"] for row in edition["records"]}
+```
+
+Each [introduction](/docs/tutorials/content-sync/full-copies-and-recovery#chapter-info-records)
+has `resource_id == resource_content_id`. Preserve the HTML in `text` and any
+`None` values in `short_text`, `source`, or `language_name`. Snapshot rows have
+no `record_type`. Within the edition, match mutations with `record_type` set to
+`"chapter_info"` and `record_key` equal to `str(row["id"])`.
+
 ### Skip Unchanged Snapshots
 
 Snapshots can be large. To skip downloading one that has not changed, use

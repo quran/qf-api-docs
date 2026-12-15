@@ -18238,7 +18238,7 @@
           "Resources"
         ],
         "summary": "Chapter Infos",
-        "description": "Get the global catalog of chapter info resources in different languages. This endpoint lists resource definitions and is not filtered by chapter, so some returned ids may not have chapter-info content for a specific surah.",
+        "description": "Get the global catalog of chapter info resources in different languages. This endpoint lists resource definitions and is not filtered by chapter, so some returned ids may not have chapter-info content for a specific surah.\n\nUse `author_name` and `name` for credits. `language_code` and `direction` can each be null. For [Content Sync](/docs/content_apis_versioned/resources-sync), use the edition's `id` in `chapter_infos:<id>`. Check the `chapter_id` values in its snapshot for coverage.",
         "operationId": "chapter-info",
         "responses": {
           "200": {
@@ -18252,6 +18252,14 @@
                       "type": "array",
                       "items": {
                         "type": "object",
+                        "required": [
+                          "id",
+                          "name",
+                          "author_name",
+                          "language_name",
+                          "language_code",
+                          "direction"
+                        ],
                         "properties": {
                           "id": {
                             "type": "integer"
@@ -18264,6 +18272,16 @@
                           },
                           "language_name": {
                             "type": "string"
+                          },
+                          "language_code": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Language code for the edition, such as `ur`."
+                          },
+                          "direction": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Text direction for the edition, such as `rtl` or `ltr`."
                           },
                           "translated_name": {
                             "type": "object",
@@ -18296,6 +18314,8 @@
                           "author_name": "Hamza Roberto Piccardo",
                           "slug": "hamza-roberto-piccardo-info",
                           "language_name": "italian",
+                          "language_code": "it",
+                          "direction": "ltr",
                           "translated_name": {
                             "name": "Hamza Roberto Piccardo",
                             "language_name": "english"
@@ -18307,6 +18327,8 @@
                           "author_name": "Sayyid Abul Ala Maududi",
                           "slug": null,
                           "language_name": "malayalam",
+                          "language_code": "ml",
+                          "direction": "ltr",
                           "translated_name": {
                             "name": "Chapter Info",
                             "language_name": "english"
@@ -18318,6 +18340,8 @@
                           "author_name": "Sayyid Abul Ala Maududi",
                           "slug": null,
                           "language_name": "tamil",
+                          "language_code": "ta",
+                          "direction": "ltr",
                           "translated_name": {
                             "name": "Chapter Info",
                             "language_name": "english"
@@ -18329,6 +18353,8 @@
                           "author_name": "Sayyid Abul Ala Maududi",
                           "slug": null,
                           "language_name": "urdu",
+                          "language_code": "ur",
+                          "direction": "rtl",
                           "translated_name": {
                             "name": "Chapter Info",
                             "language_name": "english"
@@ -27872,7 +27898,7 @@
           "Resources"
         ],
         "summary": "Sync public content resources",
-        "description": "Use this endpoint when your app keeps a local copy of public Quran Foundation content and needs to know what changed without downloading everything again.\n\nA resource is one public content item, such as `quran_core:1`, `mushafs:1`, `translations:19`, `tafsirs:151`, `recitations:10`, `chapter_recitations:159`, `word_by_word_transliterations:60`, or `articles:123`. Chapter-recitation resources are keyed by `Audio::Recitation.id`; their snapshots contain `chapter_audio_file` records and `audio_segment` verse and word timing records. Segment corrections are delivered as row mutations. The legacy `recitations` group remains keyed by ayah-recitation IDs. A full copy, called a snapshot in the API, is the complete current row list for one resource. Mushaf snapshots include metadata, page mappings, positioned words, and line types. Font files and images are not included. The singleton `quran_core:1` contains canonical Uthmani verse text, word-level IndoPak, Uthmani Tajweed, and Imla'i text, Surah metadata, and Juz/Hizb/Rub-el-Hizb boundaries; Mushaf-specific pages and glyphs remain in `mushafs:<id>`.\n\n`word_by_word_translations` and `word_by_word_transliterations` are separate resource groups. The former contains translation-only rows with record type `word_translation`; the latter contains approved, shareable one-word transliteration resources with record type `word_transliteration`.\n\nWhen `next_page_url` or mutation `snapshot_url` is present and non-null, we return a relative `/api/v4/...` API path, such as `/api/v4/resources/sync?cursor=...` or `/api/v4/resources/snapshots/word_by_word_transliterations/60`. Prefix that path with `https://apis-prelive.quran.foundation/content` for prelive or `https://apis.quran.foundation/content` for production. Always use the environment that returned the path, using that environment's credentials.\n\nRecommended client flow:\n1. First sync: call with `bootstrap=true` and a `resources` filter.\n2. Follow `next_page_url` until `has_more` is `false`.\n3. Fetch every non-null `snapshot_url` and replace the local rows for that resource.\n4. Store `next_sync_token` from the final page only.\n5. Later syncs: call with `sync_token` and the same canonical `resources` filter to receive only newer changes.\n\nChange handling:\n- `RESOURCE_CREATE` and `RESOURCE_INVALIDATE`: fetch `snapshot_url`, then replace all local rows for that resource.\n- `RESOURCE_DELETE`: remove or hide the full local resource.\n- `ROW_CREATE` and `ROW_UPDATE`: upsert one local row using `record_type` and `record_key`.\n- `ROW_DELETE`: delete one local row using `record_type` and `record_key`.\n- `RESOURCE_UPDATE`: freshness marker only. Keep existing local rows.\n\nSeparate resource groups with `;`, percent-encoded as `%3B` in the raw query string. An unencoded `;` is treated as a parameter separator, so only the first group is synced.\n\nBootstrap example:\n```bash\ncurl \"https://apis.quran.foundation/content/api/v4/resources/sync?bootstrap=true&resources=chapter_recitations:159%3Bmushafs:1%3Btranslations:19%3Btafsirs:151%3Bword_by_word_transliterations:60&per_page=100\" \\\n  -H \"x-auth-token: $ACCESS_TOKEN\" \\\n  -H \"x-client-id: $CLIENT_ID\"\n```\n\nIncremental example:\n```bash\ncurl \"https://apis.quran.foundation/content/api/v4/resources/sync?sync_token=$SYNC_TOKEN&resources=chapter_recitations:159%3Bmushafs:1%3Btranslations:19%3Btafsirs:151%3Bword_by_word_transliterations:60&per_page=100\" \\\n  -H \"x-auth-token: $ACCESS_TOKEN\" \\\n  -H \"x-client-id: $CLIENT_ID\"\n```\n\nSync responses are not cacheable and return `Cache-Control: no-store`.",
+        "description": "Use this endpoint when your app keeps a local copy of public Quran Foundation content and needs to know what changed without downloading everything again.\n\nA resource is one public content item, such as `quran_core:1`, `mushafs:1`, `translations:19`, `tafsirs:151`, `recitations:10`, `chapter_recitations:159`, `word_by_word_transliterations:60`, or `articles:123`. Chapter-recitation resources are keyed by `Audio::Recitation.id`; their snapshots contain `chapter_audio_file` records and `audio_segment` verse and word timing records. Segment corrections are delivered as row mutations. The legacy `recitations` group remains keyed by ayah-recitation IDs. A full copy, called a snapshot in the API, is the complete current row list for one resource. Mushaf snapshots include metadata, page mappings, positioned words, and line types. Font files and images are not included. The singleton `quran_core:1` contains canonical Uthmani verse text, word-level IndoPak, Uthmani Tajweed, and Imla'i text, Surah metadata, and Juz/Hizb/Rub-el-Hizb boundaries; Mushaf-specific pages and glyphs remain in `mushafs:<id>`.\n\nUse `chapter_infos:*` for all public editions of chapter introductions or `chapter_infos:58` for one edition. Choose the edition ID from [`/resources/chapter_infos`](/docs/content_apis_versioned/chapter-info), not a chapter number. Row mutations use `record_type: \"chapter_info\"` and the row's `id` as a string in `record_key`.\n\n`word_by_word_translations` and `word_by_word_transliterations` are separate resource groups. The former contains translation-only rows with record type `word_translation`; the latter contains approved, shareable one-word transliteration resources with record type `word_transliteration`.\n\nWhen `next_page_url` or mutation `snapshot_url` is present and non-null, we return a relative `/api/v4/...` API path, such as `/api/v4/resources/sync?cursor=...` or `/api/v4/resources/snapshots/word_by_word_transliterations/60`. Prefix that path with `https://apis-prelive.quran.foundation/content` for prelive or `https://apis.quran.foundation/content` for production. Always use the environment that returned the path, using that environment's credentials.\n\nRecommended client flow:\n1. First sync: call with `bootstrap=true` and a `resources` filter.\n2. Follow `next_page_url` until `has_more` is `false`.\n3. Fetch every non-null `snapshot_url` and replace the local rows for that resource.\n4. Store `next_sync_token` from the final page only.\n5. Later syncs: call with `sync_token` and the same canonical `resources` filter to receive only newer changes.\n\nChange handling:\n- `RESOURCE_CREATE` and `RESOURCE_INVALIDATE`: fetch `snapshot_url`, then replace all local rows for that resource.\n- `RESOURCE_DELETE`: remove or hide the full local resource.\n- `ROW_CREATE` and `ROW_UPDATE`: upsert one local row using `record_type` and `record_key`.\n- `ROW_DELETE`: delete one local row using `record_type` and `record_key`.\n- `RESOURCE_UPDATE`: freshness marker only. Keep existing local rows.\n\nSeparate resource groups with `;`, percent-encoded as `%3B` in the raw query string. An unencoded `;` is treated as a parameter separator, so only the first group is synced.\n\nBootstrap example:\n```bash\ncurl \"https://apis.quran.foundation/content/api/v4/resources/sync?bootstrap=true&resources=chapter_recitations:159%3Bmushafs:1%3Btranslations:19%3Btafsirs:151%3Bword_by_word_transliterations:60&per_page=100\" \\\n  -H \"x-auth-token: $ACCESS_TOKEN\" \\\n  -H \"x-client-id: $CLIENT_ID\"\n```\n\nIncremental example:\n```bash\ncurl \"https://apis.quran.foundation/content/api/v4/resources/sync?sync_token=$SYNC_TOKEN&resources=chapter_recitations:159%3Bmushafs:1%3Btranslations:19%3Btafsirs:151%3Bword_by_word_transliterations:60&per_page=100\" \\\n  -H \"x-auth-token: $ACCESS_TOKEN\" \\\n  -H \"x-client-id: $CLIENT_ID\"\n```\n\nSync responses are not cacheable and return `Cache-Control: no-store`.",
         "operationId": "resources-sync",
         "parameters": [
           {
@@ -27883,7 +27909,7 @@
             "schema": {
               "type": "string"
             },
-            "example": "articles:*;chapter_recitations:159;mushafs:1;quran_core:1;recitations:10;tafsirs:151;translations:1,6;word_by_word_translations:85;word_by_word_transliterations:60"
+            "example": "articles:*;chapter_infos:58;chapter_recitations:159;mushafs:1;quran_core:1;recitations:10;tafsirs:151;translations:1,6;word_by_word_translations:85;word_by_word_transliterations:60"
           },
           {
             "name": "bootstrap",
@@ -28020,6 +28046,44 @@
                               "id": 85108,
                               "verse_key": "26:153",
                               "text": "They said: Thou art but one of the bewitched;"
+                            },
+                            "snapshot_url": null,
+                            "unavailable_reason": null
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "chapter_info_row_update_page": {
+                    "summary": "Chapter introduction update",
+                    "value": {
+                      "sync": {
+                        "sync_until_sequence": 98240,
+                        "has_more": false,
+                        "next_page_url": null,
+                        "next_sync_token": "opaque-next-sync-token",
+                        "mutations": [
+                          {
+                            "sequence": 98240,
+                            "type": "ROW_UPDATE",
+                            "resource_group": "chapter_infos",
+                            "resource_id": 58,
+                            "resource_content_id": 58,
+                            "record_type": "chapter_info",
+                            "record_key": "701",
+                            "source_record_id": 701,
+                            "changed_at": "2026-05-05T10:05:00Z",
+                            "data": {
+                              "id": 701,
+                              "resource_content_id": 58,
+                              "resource_id": 58,
+                              "chapter_id": 1,
+                              "language_id": 38,
+                              "language_name": "english",
+                              "text": "<h2>Name</h2><p>This Surah is named Al-Fatihah because it opens the Book.</p>",
+                              "short_text": "Al-Fatihah opens the Book.",
+                              "source": "Sayyid Abul Ala Maududi",
+                              "updated_at": "2026-05-05T10:05:00Z"
                             },
                             "snapshot_url": null,
                             "unavailable_reason": null
@@ -28212,13 +28276,13 @@
           "Resources"
         ],
         "summary": "Get content resource snapshot",
-        "description": "Use this endpoint to fetch a full copy of one public content resource. The API calls this full copy a snapshot.\n\nA snapshot returns all current rows for one resource in `records`. For example, a Mushaf snapshot returns metadata, page mappings, positioned words, and line types. Font files and images are not included. A translation snapshot returns all current translation rows for that translation resource. A tafsir row can cover a range of verses, given by `start_verse_id` and `end_verse_id`, so a tafsir snapshot may not have one row per verse. To show tafsir for a verse, use the row with non-empty `text` whose range contains that verse's ID. See [Tafsir Records](/docs/tutorials/content-sync/full-copies-and-recovery#tafsir-records) for details. Production word-by-word transliteration resource `60` currently contains 77,429 records. Its snapshot returns approved, shareable one-word transliteration rows ordered by `word_id` and then `id`. Its exact row fields are `id`, `resource_content_id`, `resource_id`, `word_id`, `language_id`, `language_name`, `text`, and `updated_at`. In this group, `resource_id == resource_content_id == ResourceContent.id` identifies the owning resource, while `word_id` is the normalized Word owner ID. A legacy `recitations` snapshot returns ayah audio file rows plus compatible chapter audio file and audio segment rows. A `chapter_recitations` snapshot, keyed by `Audio::Recitation.id`, returns chapter audio file rows and associated audio segment verse and word timings. Chapter-file and segment mutations may also be emitted through the legacy group for backward compatibility. The singleton `quran_core:1` snapshot contains 114 chapters, 6,236 canonical Uthmani verses, 83,665 word records with IndoPak, Uthmani Tajweed, and Imla'i text, 30 Juz, 60 Hizb, and 240 Rub-el-Hizb boundary records, ordered by chapter number, verse index, word verse/position, and boundary number. Its `resource_content_id` is `null`; records use `record_type` (`chapter`, `verse`, `word`, `juz`, `hizb`, `rub_el_hizb`) and `id`. `chapters.pages` and other Mushaf-specific layout remain in `mushafs:<id>`. Use of the canonical text remains subject to the Developer Terms and attribution requirements.\n\nTypical client flow:\n1. Call [GET /resources/sync](../resources-sync/).\n2. If a change has a non-null `snapshot_url`, call this endpoint using that change's `resource_group` and `resource_id`.\n3. Delete existing local rows for that one resource.\n4. Insert the returned `records` as the new local copy.\n5. Continue applying later sync changes normally.\n\nExample:\n```bash\ncurl \"https://apis.quran.foundation/content/api/v4/resources/snapshots/word_by_word_transliterations/60\" \\\n  -H \"x-auth-token: $ACCESS_TOKEN\" \\\n  -H \"x-client-id: $CLIENT_ID\"\n```\n\nSnapshots are current at fetch time and are not tied to a specific sync sequence.\n\nSnapshot responses include a weak `ETag`. Treat it as an opaque version token: store it and send it in `If-None-Match` when you fetch the same snapshot again. If the snapshot has not changed, the API returns `304 Not Modified` with no body, which means your copy is current. The `quran_core:1` snapshot is cached on our servers, so repeat downloads and `304` checks are fast, although the first request after a data update or deploy can still take around 10 seconds. The `ETag` is not a checksum of the body: for `quran_core:1`, a hash of the downloaded bytes will not match it, responses with the same `ETag` can differ in `sync_sequence`, and the `ETag` can change after a deploy even when the content did not.\n\nSnapshot responses return `Cache-Control: no-store`, which tells intermediary and shared HTTP caches not to store them. Your own backend or proxy may keep a copy under the conditions in [Can I cache snapshots on my own server?](/docs/tutorials/faq#can-i-cache-snapshots-on-my-own-server).",
+        "description": "Use this endpoint to fetch a full copy of one public content resource. The API calls this full copy a snapshot.\n\nA snapshot returns all current rows for one resource in `records`. For example, a Mushaf snapshot returns metadata, page mappings, positioned words, and line types. Font files and images are not included. A translation snapshot returns all current translation rows for that translation resource. A tafsir row can cover a range of verses, given by `start_verse_id` and `end_verse_id`, so a tafsir snapshot may not have one row per verse. To show tafsir for a verse, use the row with non-empty `text` whose range contains that verse's ID. See [Tafsir Records](/docs/tutorials/content-sync/full-copies-and-recovery#tafsir-records) for details. Production word-by-word transliteration resource `60` currently contains 77,429 records. Its snapshot returns approved, shareable one-word transliteration rows ordered by `word_id` and then `id`. Its exact row fields are `id`, `resource_content_id`, `resource_id`, `word_id`, `language_id`, `language_name`, `text`, and `updated_at`. In this group, `resource_id == resource_content_id == ResourceContent.id` identifies the owning resource, while `word_id` is the normalized Word owner ID. A legacy `recitations` snapshot returns ayah audio file rows plus compatible chapter audio file and audio segment rows. A `chapter_recitations` snapshot, keyed by `Audio::Recitation.id`, returns chapter audio file rows and associated audio segment verse and word timings. Chapter-file and segment mutations may also be emitted through the legacy group for backward compatibility. The singleton `quran_core:1` snapshot contains 114 chapters, 6,236 canonical Uthmani verses, 83,665 word records with IndoPak, Uthmani Tajweed, and Imla'i text, 30 Juz, 60 Hizb, and 240 Rub-el-Hizb boundary records, ordered by chapter number, verse index, word verse/position, and boundary number. Its `resource_content_id` is `null`; records use `record_type` (`chapter`, `verse`, `word`, `juz`, `hizb`, `rub_el_hizb`) and `id`. `chapters.pages` and other Mushaf-specific layout remain in `mushafs:<id>`. Use of the canonical text remains subject to the Developer Terms and attribution requirements.\n\nA `chapter_infos` snapshot contains introductions from one edition, ordered by `chapter_id` and then `id`. Check the chapter IDs present for coverage: the API adds no placeholders or fallback text. Each row has `id`, `resource_content_id`, `resource_id`, `chapter_id`, `language_id`, `language_name`, `text`, `short_text`, `source`, and `updated_at`, with no `record_type`. Both resource IDs equal the edition ID. Preserve the HTML string in `text` and any nulls in `language_name`, `short_text`, or `source`. See [Chapter Info Records](/docs/tutorials/content-sync/full-copies-and-recovery#chapter-info-records).\n\nTypical client flow:\n1. Call [GET /resources/sync](../resources-sync/).\n2. If a change has a non-null `snapshot_url`, call this endpoint using that change's `resource_group` and `resource_id`.\n3. Delete existing local rows for that one resource.\n4. Insert the returned `records` as the new local copy.\n5. Continue applying later sync changes normally.\n\nExample:\n```bash\ncurl \"https://apis.quran.foundation/content/api/v4/resources/snapshots/word_by_word_transliterations/60\" \\\n  -H \"x-auth-token: $ACCESS_TOKEN\" \\\n  -H \"x-client-id: $CLIENT_ID\"\n```\n\nSnapshots are current at fetch time and are not tied to a specific sync sequence.\n\nSnapshot responses include a weak `ETag`. Treat it as an opaque version token: store it and send it in `If-None-Match` when you fetch the same snapshot again. If the snapshot has not changed, the API returns `304 Not Modified` with no body, which means your copy is current. The `quran_core:1` snapshot is cached on our servers, so repeat downloads and `304` checks are fast, although the first request after a data update or deploy can still take around 10 seconds. The `ETag` is not a checksum of the body: for `quran_core:1`, a hash of the downloaded bytes will not match it, responses with the same `ETag` can differ in `sync_sequence`, and the `ETag` can change after a deploy even when the content did not.\n\nSnapshot responses return `Cache-Control: no-store`, which tells intermediary and shared HTTP caches not to store them. Your own backend or proxy may keep a copy under the conditions in [Can I cache snapshots on my own server?](/docs/tutorials/faq#can-i-cache-snapshots-on-my-own-server).",
         "operationId": "resources-snapshot",
         "parameters": [
           {
             "name": "resource_group",
             "in": "path",
-            "description": "Public content group. Supported values are `articles`, `chapter_recitations`, `mushafs`, `quran_core`, `recitations`, `tafsirs`, `translations`, `word_by_word_translations`, and `word_by_word_transliterations`.",
+            "description": "Public content group. Supported values are `articles`, `chapter_infos`, `chapter_recitations`, `mushafs`, `quran_core`, `recitations`, `tafsirs`, `translations`, `word_by_word_translations`, and `word_by_word_transliterations`.",
             "required": true,
             "schema": {
               "$ref": "#/components/schemas/ContentSyncResourceGroup"
@@ -28227,7 +28291,7 @@
           {
             "name": "id",
             "in": "path",
-            "description": "Resource ID within the selected group, such as singleton Quran core `1`, Mushaf `1`, translation resource `19`, tafsir resource `151`, word-by-word transliteration resource `60`, or `Audio::Recitation.id` `159` for a chapter recitation.",
+            "description": "Resource ID within the selected group, such as singleton Quran core `1`, Mushaf `1`, translation resource `19`, tafsir resource `151`, chapter introduction edition `58`, word-by-word transliteration resource `60`, or `Audio::Recitation.id` `159` for a chapter recitation.",
             "required": true,
             "schema": {
               "type": "integer",
@@ -28468,6 +28532,30 @@
                           "line_type": "bismillah",
                           "surah_number": null,
                           "updated_at": "2023-08-15T00:18:42.962Z"
+                        }
+                      ]
+                    }
+                  },
+                  "chapter_info_snapshot": {
+                    "summary": "Chapter introductions for one edition",
+                    "value": {
+                      "resource_group": "chapter_infos",
+                      "resource_id": 58,
+                      "resource_content_id": 58,
+                      "schema_version": 1,
+                      "sync_sequence": 98234,
+                      "records": [
+                        {
+                          "id": 701,
+                          "resource_content_id": 58,
+                          "resource_id": 58,
+                          "chapter_id": 1,
+                          "language_id": 38,
+                          "language_name": "english",
+                          "text": "<h2>Name</h2><p>This Surah is named Al-Fatihah because it opens the Book.</p>",
+                          "short_text": null,
+                          "source": null,
+                          "updated_at": "2026-05-05T10:00:00Z"
                         }
                       ]
                     }
@@ -33118,6 +33206,7 @@
         "description": "Public content group supported by Content Sync.",
         "enum": [
           "articles",
+          "chapter_infos",
           "chapter_recitations",
           "mushafs",
           "quran_core",
@@ -33144,7 +33233,7 @@
       "ContentSyncRecordType": {
         "type": "string",
         "nullable": true,
-        "description": "Row type inside the resource. Present for row-level changes. Current values include `chapter`, `verse`, `word`, `juz`, `hizb`, `rub_el_hizb`, `mushaf`, `mushaf_page`, `font_asset`, `mushaf_word`, `mushaf_line`, `translation`, `word_translation`, `word_transliteration`, `tafsir`, `audio_file`, `chapter_audio_file`, `audio_segment`, and `article_localization`. Quran core `word` records contain `id`, `verse_id`, `chapter_id`, `position`, `verse_key`, `location`, `char_type_id`, `char_type_name`, `text_indopak_nastaleeq`, `text_indopak`, `text_uthmani_tajweed`, `text_imlaei`, and `updated_at`. `text_imlaei` (string or null) is the word text in the Imla'i (simple) script. `text_indopak_nastaleeq` (string or null) is the IndoPak Nastaleeq word text and renders correctly only with the compatible [IndoPak Nastaleeq font](/docs/tutorials/fonts/font-rendering#indopak-nastaleeq-font) (`indopak-nastaleeq-waqf-lazim-v4.2.1`). `text_indopak` is deprecated and retained for compatibility. Clients that synced before `text_indopak_nastaleeq` was added receive it after the resource is re-snapshotted or backfilled. Clients that synced before `text_imlaei` was added receive it after the resource is re-snapshotted or invalidated. Chapter-recitation snapshots use `chapter_audio_file` records and associated `audio_segment` records. Segment records contain `id`, `audio_file_id`, `audio_recitation_id`, `chapter_id`, `verse_id`, `verse_key`, `verse_number`, `timestamp_from`, `timestamp_to`, `timestamp_median`, `duration`, `duration_ms`, `segments`, and `updated_at`. All `timestamp_*` values and segment boundaries are milliseconds from the start of the chapter audio file. Each `segments` entry is `[word_index, start_ms, end_ms]`, where `word_index` is the 1-based position in the verse. `duration_ms` is the exact verse-window length (`timestamp_to - timestamp_from`); `duration` is a legacy whole-seconds compatibility value that can lose subsecond precision. Word-by-word transliteration snapshots use `word_transliteration` records with `id`, `resource_content_id`, `resource_id`, `word_id`, `language_id`, `language_name`, `text`, and `updated_at`. Mushaf snapshots end with `mushaf_line` records, ordered by `page_number`, `line_number`, and `id`. Each has `id`, `mushaf_id`, `page_number`, `line_number`, `line_type` (`surah_name`, `bismillah`, or `center`), `surah_number`, and `updated_at`. Every `surah_name` line has a `surah_number`, the surah whose name the line shows; it is `null` on `bismillah` and `center` lines. A line with no `mushaf_line` record is justified, and `line_type` is never `justified`. `mushaf_line` records appear only in snapshots: a change to a Mushaf's lines arrives as one `RESOURCE_INVALIDATE` for that Mushaf (or a `RESOURCE_DELETE` if the Mushaf is no longer published), never as row mutations.",
+        "description": "Row type inside the resource. Present for row-level changes. Current values include `chapter`, `verse`, `word`, `juz`, `hizb`, `rub_el_hizb`, `mushaf`, `mushaf_page`, `font_asset`, `mushaf_word`, `mushaf_line`, `translation`, `word_translation`, `word_transliteration`, `tafsir`, `chapter_info`, `audio_file`, `chapter_audio_file`, `audio_segment`, and `article_localization`. Quran core `word` records contain `id`, `verse_id`, `chapter_id`, `position`, `verse_key`, `location`, `char_type_id`, `char_type_name`, `text_indopak_nastaleeq`, `text_indopak`, `text_uthmani_tajweed`, `text_imlaei`, and `updated_at`. `text_imlaei` (string or null) is the word text in the Imla'i (simple) script. `text_indopak_nastaleeq` (string or null) is the IndoPak Nastaleeq word text and renders correctly only with the compatible [IndoPak Nastaleeq font](/docs/tutorials/fonts/font-rendering#indopak-nastaleeq-font) (`indopak-nastaleeq-waqf-lazim-v4.2.1`). `text_indopak` is deprecated and retained for compatibility. Clients that synced before `text_indopak_nastaleeq` was added receive it after the resource is re-snapshotted or backfilled. Clients that synced before `text_imlaei` was added receive it after the resource is re-snapshotted or invalidated. Chapter-recitation snapshots use `chapter_audio_file` records and associated `audio_segment` records. Segment records contain `id`, `audio_file_id`, `audio_recitation_id`, `chapter_id`, `verse_id`, `verse_key`, `verse_number`, `timestamp_from`, `timestamp_to`, `timestamp_median`, `duration`, `duration_ms`, `segments`, and `updated_at`. All `timestamp_*` values and segment boundaries are milliseconds from the start of the chapter audio file. Each `segments` entry is `[word_index, start_ms, end_ms]`, where `word_index` is the 1-based position in the verse. `duration_ms` is the exact verse-window length (`timestamp_to - timestamp_from`); `duration` is a legacy whole-seconds compatibility value that can lose subsecond precision. Word-by-word transliteration snapshots use `word_transliteration` records with `id`, `resource_content_id`, `resource_id`, `word_id`, `language_id`, `language_name`, `text`, and `updated_at`. Mushaf snapshots end with `mushaf_line` records, ordered by `page_number`, `line_number`, and `id`. Each has `id`, `mushaf_id`, `page_number`, `line_number`, `line_type` (`surah_name`, `bismillah`, or `center`), `surah_number`, and `updated_at`. Every `surah_name` line has a `surah_number`, the surah whose name the line shows; it is `null` on `bismillah` and `center` lines. A line with no `mushaf_line` record is justified, and `line_type` is never `justified`. `mushaf_line` records appear only in snapshots: a change to a Mushaf's lines arrives as one `RESOURCE_INVALIDATE` for that Mushaf (or a `RESOURCE_DELETE` if the Mushaf is no longer published), never as row mutations.",
         "enum": [
           "chapter",
           "verse",
@@ -33161,12 +33250,70 @@
           "word_translation",
           "word_transliteration",
           "tafsir",
+          "chapter_info",
           "audio_file",
           "chapter_audio_file",
           "audio_segment",
           "article_localization",
           null
         ]
+      },
+      "ContentSyncChapterInfoRecord": {
+        "type": "object",
+        "description": "One chapter introduction in a snapshot or a row mutation's data.",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "resource_content_id",
+          "resource_id",
+          "chapter_id",
+          "language_id",
+          "language_name",
+          "text",
+          "short_text",
+          "source",
+          "updated_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Row ID. Mutations use its string form as `record_key`."
+          },
+          "resource_content_id": {
+            "type": "integer",
+            "description": "Edition ID from `/resources/chapter_infos`."
+          },
+          "resource_id": {
+            "type": "integer",
+            "description": "Same as `resource_content_id`."
+          },
+          "chapter_id": {
+            "type": "integer"
+          },
+          "language_id": {
+            "type": "integer"
+          },
+          "language_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "text": {
+            "type": "string",
+            "description": "Full introduction with HTML preserved."
+          },
+          "short_text": {
+            "type": "string",
+            "nullable": true
+          },
+          "source": {
+            "type": "string",
+            "nullable": true
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
       },
       "ContentSyncMutation": {
         "type": "object",
@@ -33217,7 +33364,7 @@
           "record_key": {
             "type": "string",
             "nullable": true,
-            "description": "Client row key within the resource. Use `resource_group + resource_id + record_type + record_key` as the stable local row identity."
+            "description": "Client row key within the resource. For `chapter_info`, this is the row's `id` as a string, not `chapter_id`. Use `resource_group + resource_id + record_type + record_key` as the stable local row identity."
           },
           "source_record_id": {
             "type": "integer",
@@ -33247,6 +33394,39 @@
             "description": "Present for `RESOURCE_DELETE` when a public resource became unavailable."
           }
         },
+        "anyOf": [
+          {
+            "title": "Chapter introduction create or update",
+            "required": ["record_type", "record_key", "data"],
+            "properties": {
+              "resource_group": { "enum": ["chapter_infos"] },
+              "type": { "enum": ["ROW_CREATE", "ROW_UPDATE"] },
+              "record_type": { "enum": ["chapter_info"] },
+              "record_key": { "type": "string" },
+              "data": { "$ref": "#/components/schemas/ContentSyncChapterInfoRecord" }
+            }
+          },
+          {
+            "title": "Chapter introduction deletion",
+            "required": ["record_type", "record_key"],
+            "properties": {
+              "resource_group": { "enum": ["chapter_infos"] },
+              "type": { "enum": ["ROW_DELETE"] },
+              "record_type": { "enum": ["chapter_info"] },
+              "record_key": { "type": "string" },
+              "data": { "type": "object", "nullable": true, "enum": [null] }
+            }
+          },
+          {
+            "title": "Other mutations",
+            "not": {
+              "properties": {
+                "resource_group": { "enum": ["chapter_infos"] },
+                "type": { "enum": ["ROW_CREATE", "ROW_UPDATE", "ROW_DELETE"] }
+              }
+            }
+          }
+        ],
         "example": {
           "sequence": 98100,
           "type": "ROW_UPDATE",
@@ -33271,6 +33451,15 @@
         "required": [
           "sync"
         ],
+        "example": {
+          "sync": {
+            "sync_until_sequence": 98240,
+            "has_more": false,
+            "next_page_url": null,
+            "next_sync_token": "opaque-next-sync-token",
+            "mutations": []
+          }
+        },
         "properties": {
           "sync": {
             "type": "object",
@@ -33355,6 +33544,30 @@
             }
           }
         },
+        "anyOf": [
+          {
+            "title": "Chapter introductions",
+            "required": ["resource_group", "records"],
+            "properties": {
+              "resource_group": { "type": "string", "enum": ["chapter_infos"] },
+              "records": {
+                "type": "array",
+                "items": { "$ref": "#/components/schemas/ContentSyncChapterInfoRecord" }
+              }
+            }
+          },
+          {
+            "title": "Other resource groups",
+            "required": ["resource_group"],
+            "properties": {
+              "resource_group": {
+                "type": "string",
+                "not": { "enum": ["chapter_infos"] },
+                "description": "For other groups, see the corresponding snapshot examples."
+              }
+            }
+          }
+        ],
         "example": {
           "resource_group": "translations",
           "resource_id": 19,

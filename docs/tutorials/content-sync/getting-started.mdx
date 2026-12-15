@@ -9,8 +9,8 @@ sidebar_position: 1
 
 Content Sync helps an app keep a local copy of public Quran Foundation content fresh.
 Instead of downloading every Mushaf, translation, word-by-word translation,
-word-by-word transliteration, tafsir, recitation, chapter recitation, or article
-again, your app asks:
+word-by-word transliteration, tafsir, chapter introduction, recitation,
+chapter recitation, or article again, your app asks:
 
 1. What changed since the last time I checked?
 2. Which small rows can I update directly?
@@ -53,7 +53,7 @@ When `next_page_url` or `snapshot_url` is present and non-null, we return a rela
 
 ## Content Available for Offline Sync
 
-Content Sync supports these resource groups: `quran_core`, `mushafs`, `translations`, `word_by_word_translations`, `word_by_word_transliterations`, `tafsirs`, `recitations`, `chapter_recitations`, and `articles`.
+Content Sync supports these resource groups: `quran_core`, `mushafs`, `translations`, `word_by_word_translations`, `word_by_word_transliterations`, `tafsirs`, `chapter_infos`, `recitations`, `chapter_recitations`, and `articles`.
 
 If a content resource is available through Content Sync, **Content Sync is the only permitted path for obtaining and maintaining an offline copy** of that resource; do not build an offline copy from regular API responses. Perform a [next sync](#next-sync) at least every 7 days when connectivity to Quran Foundation permits and apply all available changes. Previously synced content may remain available during connectivity outages; sync promptly when connectivity returns. See the [Developer Terms](/legal/developer-terms/) for the full storage conditions.
 
@@ -65,6 +65,7 @@ If a content resource is available through Content Sync, **Content Sync is the o
 | `word_by_word_translations`    | Word translation rows for an eligible one-word translation resource.                  | Word translation row changes.                                                       |
 | `word_by_word_transliterations` | Word transliteration rows for an eligible one-word transliteration resource.          | Word transliteration row changes.                                                   |
 | `tafsirs`                      | Tafsir rows for the resource. One row can cover several verses; see [Tafsir Records](/docs/tutorials/content-sync/full-copies-and-recovery#tafsir-records). | Tafsir row changes.                                                                 |
+| `chapter_infos`                | Chapter introductions from one edition. Coverage varies by edition; see [Chapter Info Records](/docs/tutorials/content-sync/full-copies-and-recovery#chapter-info-records). | Introduction row changes. |
 | `recitations`                  | Ayah audio files plus compatible chapter audio files and timing segments for the legacy ayah recitation. | Ayah audio file and compatible chapter audio file and segment changes.              |
 | `chapter_recitations`          | Chapter audio file rows and associated verse and word timing segment rows.             | Chapter audio file and segment changes.                                             |
 | `articles`                     | Visible article localizations.                                                        | Article localization changes and resource-level refresh, delete, or restore events. |
@@ -78,6 +79,14 @@ groups. The translation group remains translation-only (`word_translation`
 records). The transliteration group contains approved, shareable one-word
 transliteration resources (`word_transliteration` records), such as production
 resource `60`.
+
+Use `chapter_infos:*` for all public editions of chapter introductions, or
+`chapter_infos:58` for one edition. Choose the edition by `id` from
+[`GET /resources/chapter_infos`](/docs/content_apis_versioned/chapter-info),
+and use `author_name` and `name` for credits. The catalog also returns
+`language_name`, plus `language_code` and `direction` (both nullable).
+The edition ID is not a chapter number. Bootstrap returns the public editions
+that match your filter, even if they cover only some chapters.
 
 ### Canonical Quran Core and Mushaf Layout
 

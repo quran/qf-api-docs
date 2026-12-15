@@ -17,6 +17,7 @@ For example:
 - Full copy of `word_by_word_translations:85` returns all current word translation rows for word-by-word translation resource content `85`.
 - Full copy of `word_by_word_transliterations:60` returns all current word transliteration rows for production word-by-word transliteration resource `60`.
 - Full copy of `tafsirs:151` returns all current tafsir rows for tafsir resource `151`. One tafsir row can cover several verses. See [Tafsir Records](#tafsir-records).
+- A full copy of `chapter_infos:58` returns the chapter introductions available in edition `58`. See [Chapter Info Records](#chapter-info-records).
 - Full copy of `recitations:10` returns ayah audio file rows plus compatible chapter audio file and timing segment rows for legacy ayah recitation `10`.
 - Full copy of `chapter_recitations:159` returns chapter audio file rows and associated verse and word timing segment rows for `Audio::Recitation.id` `159`.
 - Full copy of `articles:123` returns visible article localization rows for article `123`.
@@ -254,6 +255,43 @@ other verses in a range, such as tafsir `169`, each empty-text row's
 may carry its own `id` or `null`. In other tafsirs the value can be `null`, the
 row's own `id`, or the `id` of a row in a different tafsir, so never look up a
 row by it. Tafsir row changes from sync use the same row fields.
+
+### Chapter Info Records
+
+A `chapter_infos` snapshot contains introductions from one edition, ordered by
+`chapter_id` and then `id`. To find which chapters it covers, collect the distinct
+`chapter_id` values in `records`. An edition can cover fewer than 114 chapters.
+The API does not insert placeholders or fill gaps from another edition or language.
+
+Example row from `records`:
+
+```json
+{
+  "id": 701,
+  "resource_content_id": 58,
+  "resource_id": 58,
+  "chapter_id": 1,
+  "language_id": 38,
+  "language_name": "english",
+  "text": "<h2>Name</h2><p>This Surah is named Al-Fatihah because it opens the Book.</p>",
+  "short_text": null,
+  "source": null,
+  "updated_at": "2026-05-05T10:00:00Z"
+}
+```
+
+All ten keys are required. Preserve the HTML string in `text` and any `null`
+values in `short_text`, `source`, or `language_name`. Both `resource_id` and
+`resource_content_id` equal the edition's `id` in the
+[chapter info catalog](/docs/content_apis_versioned/chapter-info). Use the
+catalog's `author_name` and `name` for credits. It also supplies `language_code`
+and `direction`, which can each be `null`.
+
+Snapshot rows have no `record_type`. For this row, mutations use
+`record_type: "chapter_info"` and `record_key: "701"` (the row's `id` as a
+string, not the chapter or edition ID). `ROW_CREATE` and `ROW_UPDATE` carry
+the complete row in `data`. On `ROW_DELETE`, remove it by key and recompute
+coverage from the remaining rows.
 
 ### Chapter Recitation Records
 
