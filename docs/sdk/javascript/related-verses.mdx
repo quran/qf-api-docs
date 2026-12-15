@@ -1,0 +1,90 @@
+---
+title: "Related Verses API"
+description: "Read verses that share a relation, such as a topic, with the server SDK entrypoint."
+slug: /sdk/javascript/related-verses
+sidebar_position: 12
+---
+
+# Related Verses API
+
+Purpose: Read the verses related to a verse, and the relations and sub relations that group them.  
+Use this when: You have a backend and need to show verses that share a topic with an ayah, or browse a topic and its headings.  
+Do not use this when: You only have frontend or mobile code with no backend.  
+Backend required: Yes.  
+Allowed runtimes: Node.js, serverless functions, workers.  
+Required credentials: `client_id`, `client_secret`, Content API access (`content.quran.read`, or `content` / `content.read` for credentials that hold them).  
+Minimal import: `@quranjs/api/server`.
+
+Related verses come in approved groups: verses that share a relation, such as a topic of a subject index of the Quran, and optionally a sub relation, such as a heading of that topic.
+
+Use `@quranjs/api/server` (`@quranjs/api` 4.3.0 or later).
+
+```ts
+import { createServerClient } from "@quranjs/api/server";
+
+const client = createServerClient({
+  clientId: process.env.QF_CLIENT_ID!,
+  clientSecret: process.env.QF_CLIENT_SECRET!,
+  // New Backend/server apps hold granular Content scopes. Remove this line
+  // for credentials that hold `content`.
+  contentScopeMode: "granular",
+});
+
+const related = await client.content.v4.relatedVerses.byKey("5:90", {
+  language: "en",
+  perPage: 10,
+});
+const grouped = await client.content.v4.relatedVerses.groupedByKey("5:90");
+const { relations, sources } =
+  await client.content.v4.relatedVerses.relations.list({ language: "en" });
+const adam = await client.content.v4.relatedVerses.relations.get("adam", {
+  perPage: 1,
+});
+const creationOfAdam =
+  await client.content.v4.relatedVerses.relations.getSubRelation(
+    "adam",
+    "creation-of-adam",
+  );
+```
+
+The same methods are also available from the root content client:
+
+```ts
+const related = await client.relatedVerses.findByKey("5:90", { perPage: 10 });
+const grouped = await client.relatedVerses.findGroupedByKey("5:90");
+const { relations } = await client.relatedVerses.findAllRelations({
+  sourceId: 1,
+});
+const adam = await client.relatedVerses.findRelationById("adam", {
+  page: 1,
+  perPage: 1,
+});
+const creationOfAdam = await client.relatedVerses.findSubRelationById(
+  "adam",
+  "creation-of-adam",
+);
+```
+
+`language` takes an ISO code or a language ID and defaults to `en`. Relations and sub relations are given by slug (case-insensitive) or numeric ID. The SDK throws before sending a request for a verse key that is not `chapter:verse`, and for a relation or sub relation ID that is empty, `"."`, `".."`, `null`, `undefined` or a non-finite number.
+
+## Response Shape
+
+- `findByKey` / `byKey` returns `relatedVerses` and `pagination`. Each entry is a verse or a range of consecutive verses (`verseKeyFrom` to `verseKeyTo`) with the name of its `relation`, for example `"Intoxicants and Gambling"` and `"Divining Arrows"` for `5:90`.
+- `findGroupedByKey` / `groupedByKey` returns `verseKey`, `relations` and `pagination`. Each relation lists its groups as `subRelations`, each with the other verses of the group in `verses`. `perPage` counts relations.
+- `findAllRelations` / `relations.list` returns every relation with approved groups in `relations`, and their sources in `sources`. It is not paginated, and `sourceId` filters `relations` only.
+- `findRelationById` / `relations.get` returns the `relation`, its groups as `subRelations` with every verse of each group, and `pagination`. `perPage` counts groups.
+- `findSubRelationById` / `relations.getSubRelation` returns the `relation` and one `subRelation` with every verse of its groups.
+
+A missing verse, relation or sub relation returns `404`.
+
+## Common Mistake
+
+Do not call Related Verses from `@quranjs/api/public`. These are Content API reads and require the server SDK entrypoint.
+
+Read next:
+
+- [List related verses by verse key](/docs/content_apis_versioned/4.0.0/list-related-verses-by-key)
+- [List related verses grouped by relation](/docs/content_apis_versioned/4.0.0/list-related-verses-grouped-by-key)
+- [List related verse relations](/docs/content_apis_versioned/4.0.0/list-related-verse-relations)
+- [Get a related verse relation](/docs/content_apis_versioned/4.0.0/get-related-verse-relation)
+- [Get a related verse sub relation](/docs/content_apis_versioned/4.0.0/get-related-verse-sub-relation)

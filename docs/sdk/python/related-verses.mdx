@@ -1,0 +1,42 @@
+---
+title: "Related Verses API"
+description: "Read verses that share a relation, such as a topic, with the Python SDK."
+---
+
+# Related Verses API
+
+Related verses come in approved groups: verses that share a relation, such as a topic of a subject index of the Quran, and optionally a sub relation, such as a heading of that topic. These helpers (`quran-foundation-api` 0.19.0 or later) use the `content.quran.read` scope, like the verse helpers; credentials that hold `content` or `content.read` can call them too.
+
+```python
+from quran_foundation import QuranClient
+
+client = QuranClient(client_id="YOUR_CLIENT_ID", access_token="APP_ACCESS_TOKEN")
+
+related = client.get_related_verses_by_key("5:90", page=1, per_page=10)
+grouped = client.get_related_verses_grouped_by_key("5:90", language="en")
+relations = client.list_related_verse_relations(source_id=1)
+adam = client.get_related_verse_relation("adam", per_page=1)
+creation_of_adam = client.get_related_verse_sub_relation("adam", "creation-of-adam")
+```
+
+Supported helpers:
+
+- `get_related_verses_by_key(verse_key, language=None, page=None, per_page=None, params=None)`
+- `get_related_verses_grouped_by_key(verse_key, language=None, page=None, per_page=None, params=None)`
+- `list_related_verse_relations(language=None, source_id=None, params=None)`
+- `get_related_verse_relation(relation_id, language=None, page=None, per_page=None, params=None)`
+- `get_related_verse_sub_relation(relation_id, sub_relation_id, language=None, params=None)`
+
+Every argument after the positional ones is keyword-only. `language` takes an ISO code or a language ID and defaults to `en` on the server. A relation or sub relation is given by slug (case-insensitive) or ID.
+
+For `5:90`, the related verses come from the relations "Intoxicants and Gambling" and "Divining Arrows". The grouped helper paginates relations, and the relation helper paginates its groups (sub relations). `list_related_verse_relations` is not paginated, and `source_id` filters `relations` only: `sources` always lists every source.
+
+The helpers raise `ValueError` before sending a request for a `verse_key` that is not `chapter:verse`, an empty, `"."` or `".."` relation or sub relation ID, and a `page`, `per_page` or `source_id` keyword argument that is not a positive integer. They raise `TypeError` for a `verse_key` that is not a string, or a relation or sub relation ID that is neither a string nor an integer. Only those keyword arguments are checked: values passed in `params` are sent as given. A missing verse, relation or sub relation raises `QuranHttpError` with status 404.
+
+Read next:
+
+- [List related verses by verse key](/docs/content_apis_versioned/4.0.0/list-related-verses-by-key)
+- [List related verses grouped by relation](/docs/content_apis_versioned/4.0.0/list-related-verses-grouped-by-key)
+- [List related verse relations](/docs/content_apis_versioned/4.0.0/list-related-verse-relations)
+- [Get a related verse relation](/docs/content_apis_versioned/4.0.0/get-related-verse-relation)
+- [Get a related verse sub relation](/docs/content_apis_versioned/4.0.0/get-related-verse-sub-relation)
