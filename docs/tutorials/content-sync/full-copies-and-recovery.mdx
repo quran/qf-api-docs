@@ -130,9 +130,9 @@ fields left out:
 | `mushaf_word.text` | The word in this Mushaf's font. For QCF Mushafs it is a glyph code for the page font. |
 | `mushaf_word.char_type_name` | `word` for a word, or `end` for the ayah-end marker (`char_type_id` `1` and `3`). |
 | `mushaf_word.page_number`, `line_number`, `position_in_page` | Where the row sits. `position_in_verse` matches the `quran_core` word `position`. |
-| `mushaf_line.page_number`, `line_number` | The line the record describes. `line_number` is 1-based within the page, the same numbering as `mushaf_word.line_number`. |
-| `mushaf_line.line_type` | `surah_name` (the line shows a surah's name), `bismillah`, `center` (a line of Quran words that is centered rather than justified), or `justified`. |
-| `mushaf_line.surah_number` | The surah whose name a `surah_name` line shows. `null` for every other line type. |
+| `mushaf_line.page_number`, `line_number` | The line the record describes. `line_number` is 1-based within the page and uses the same numbering as `mushaf_word.line_number` on every page, including pages 1 and 2. |
+| `mushaf_line.line_type` | `surah_name` (the line shows a surah's name), `bismillah`, or `center` (a line of Quran words that is centered rather than justified). It is never `justified`: a justified line has no record. |
+| `mushaf_line.surah_number` | The surah whose name a `surah_name` line shows. Always set on `surah_name` lines; `null` on `bismillah` and `center` lines. |
 
 Word rows also carry `position_in_line`, `css_class`, and `css_style`. Line
 records also carry `id`, `mushaf_id`, and `updated_at`.
@@ -148,22 +148,23 @@ Client rules:
   at its `end` row's page and line. In `mushafs:2`, every verse is on a single
   page.
 - Surah-name and bismillah lines have no word rows. A `mushaf_line` record
-  marks each of them, and each `center` line. A line that has words but no
-  `mushaf_line` record is justified, so most lines have no record. Line
-  records come after all other records, ordered by `page_number`,
-  `line_number`, then `id`, with at most one per line.
-- Line types have not been entered for every Mushaf yet, so a snapshot can
-  have no `mushaf_line` records or only some. A local copy fetched before
-  `mushaf_line` was added has none until a `RESOURCE_INVALIDATE` for that Mushaf
-  replaces it. Without a record, an empty line slot can still be a heading:
+  marks each of them, and each `center` line. A line with no `mushaf_line`
+  record is justified, so most lines have no record. Line records come after
+  all other records, ordered by `page_number`, `line_number`, then `id`, with
+  at most one per line.
+- Line types have not been entered for every Mushaf yet, so a Mushaf may have
+  no `mushaf_line` records. A local copy fetched before `mushaf_line` was added
+  has none until a `RESOURCE_INVALIDATE` for that Mushaf replaces it. In a
+  Mushaf without line records, an empty line slot can still be a heading:
   the empty slots just before a chapter's first line hold its surah name and,
   when the chapter's `bismillah_pre` in `quran_core` is `true`, its bismillah;
   these slots can start at the end of the previous page. Pages 1 and 2 use
   fewer lines. See
   [Surah Headings and Bismillah](/docs/tutorials/fonts/font-rendering#surah-headings-and-bismillah).
 - `mushaf_line` records arrive only in snapshots. When a Mushaf's line types
-  change, sync returns one `RESOURCE_INVALIDATE` for that Mushaf, not row
-  mutations, so fetch its `snapshot_url` and replace the Mushaf. Clients that do
+  change, sync returns one `RESOURCE_INVALIDATE` for that Mushaf, never row
+  mutations, so fetch its `snapshot_url` and replace the Mushaf. If the Mushaf
+  is no longer published, you get a `RESOURCE_DELETE` instead. Clients that do
   not use line types can ignore `mushaf_line` records.
 - Sajdah verses (`sajdah_type`, `sajdah_number` on `verse` rows) and
   `rub_el_hizb` boundaries come from `quran_core:1`, not from Mushaf records.

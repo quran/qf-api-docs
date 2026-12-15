@@ -75,7 +75,7 @@ test('publishes the Mushaf line record contract', () => {
     ]);
     assert.equal(record.mushaf_id, mushafSnapshot.resource_id);
     assert.ok(
-      ['surah_name', 'bismillah', 'center', 'justified'].includes(
+      ['surah_name', 'bismillah', 'center'].includes(
         record.line_type,
       ),
     );
@@ -96,7 +96,8 @@ test('publishes the Mushaf line record contract', () => {
   assert.match(recordType.description, /`mushaf_line`/);
   assert.match(
     recordType.description,
-    /`surah_name`, `bismillah`, `center`, or `justified`/,
+    /`surah_name`, `bismillah`, or `center`/,
   );
   assert.match(recordType.description, /one `RESOURCE_INVALIDATE`/);
+  assert.match(recordType.description, /`line_type` is never `justified`/);
 });
