@@ -102,6 +102,7 @@ interface ContentSyncState {
 interface LocalContentRow {
   resourceGroup:
     | "articles"
+    | "chapter_infos"
     | "mushafs"
     | "quran_core"
     | "recitations"
@@ -117,7 +118,12 @@ interface LocalContentRow {
 }
 ```
 
-The sync contract accepts the singleton `quran_core:1` alongside `articles`, `chapter_recitations`, `mushafs`, `recitations`, `tafsirs`, `translations`, `word_by_word_translations`, and `word_by_word_transliterations`.
+The sync contract accepts the singleton `quran_core:1` alongside `articles`, `chapter_infos`, `chapter_recitations`, `mushafs`, `recitations`, `tafsirs`, `translations`, `word_by_word_translations`, and `word_by_word_transliterations`.
+
+When importing a `chapter_infos` snapshot, set `recordType` to `"chapter_info"`
+and `recordKey` to `String(row.id)` in your local store. The snapshot rows have
+no `record_type`. This key matches later row mutations, including `ROW_DELETE`
+when `data` is null. Use `chapter_id` to look up introductions, not as the row key.
 
 `word_by_word_transliterations:60` uses `word_transliteration` rows. Each row
 contains `id`, `resource_content_id`, `resource_id`, `word_id`,

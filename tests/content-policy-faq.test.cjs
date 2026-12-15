@@ -382,7 +382,7 @@ test('does not describe Mushaf snapshots as font or image packages', () => {
 
   assert.match(
     contentSync,
-    /Mushaf metadata, page mappings, and positioned words\. Font files and images are not included\./,
+    /Mushaf metadata, page mappings, positioned words, and line types\. Font files and images are not included\./,
   );
 });
 
@@ -441,6 +441,7 @@ test('synchronizes the exact Content Sync groups', () => {
     'word_by_word_translations',
     'word_by_word_transliterations',
     'tafsirs',
+    'chapter_infos',
     'recitations',
     'chapter_recitations',
     'articles',
@@ -464,7 +465,7 @@ test('synchronizes the exact Content Sync groups', () => {
   assert.deepEqual(
     [...sourceGroups].sort(),
     [...expectedGroups].sort(),
-    'the source support matrix must include exactly nine released groups',
+    'the source support matrix must include exactly the supported groups',
   );
   assert.deepEqual(
     [...faqGroups].sort(),
