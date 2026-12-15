@@ -125,3 +125,20 @@ test("select option normalization coerces primitive values to strings", () => {
   );
   assert.match(utilsModule, /const normalizedOption = String\(option\)/);
 });
+
+test("server panel defaults by page environment and honours picks on this page", () => {
+  assert.match(serverComponent, /const preferPrelive = PRELIVE_PATTERN\.test\(pathname\);/);
+  assert.match(
+    serverComponent,
+    /isPreliveServer\(option\) === preferPrelive\s*\) \|\| serverOptions\[0\];/
+  );
+  assert.match(
+    serverComponent,
+    /const pickedServer = pickedOnThisPage\.current\s*\?\s*serverOptions\.find\(\(option: any\) => option\.url === value\?\.url\)\s*:\s*undefined;/
+  );
+  assert.match(serverComponent, /const fallbackServer = pickedServer \|\| defaultServer;/);
+  assert.match(
+    serverComponent,
+    /pickedOnThisPage\.current = true;\s*dispatch\(setServer\(JSON\.stringify\(nextServer\)\)\);/
+  );
+});

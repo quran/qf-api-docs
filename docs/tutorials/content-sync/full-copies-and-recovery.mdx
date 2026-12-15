@@ -155,7 +155,7 @@ translation-only `word_by_word_translations` group. Its records use
 `record_type: "word_transliteration"` for incremental row mutations and are
 ordered by `word_id`, then `id` in snapshots.
 
-For production resource `60`, a record has exactly these fields:
+For production resource `60`, a record has these fields:
 
 ```json
 {
@@ -166,12 +166,20 @@ For production resource `60`, a record has exactly these fields:
   "language_id": 38,
   "language_name": "english",
   "text": "bis'mi",
-  "updated_at": "2026-08-19T02:43:00Z"
+  "updated_at": "2026-08-19T02:43:00Z",
+  "verse_key": "1:1",
+  "position": 1,
+  "char_type_name": "word"
 }
 ```
 
 `resource_id == resource_content_id == ResourceContent.id` identifies the owning
-resource, while `word_id` identifies the Word owner. Replace the complete local resource when
+resource, while `word_id` identifies the Word owner. `verse_key`, `position`
+(1-based within the ayah), and `char_type_name` (`"word"`, or `"end"` for the
+ayah-number marker) place the row in reading order; `word_id` alone is not in
+reading order. All three are `null` when `word_id` matches no Quran word.
+`word_translation` records in `word_by_word_translations` carry the same three
+fields. Replace the complete local resource when
 bootstrap or a `RESOURCE_INVALIDATE` mutation supplies a `snapshot_url`; apply
 `ROW_CREATE`, `ROW_UPDATE`, and `ROW_DELETE` by the mutation's
 `resource_group`, `resource_id`, `record_type`, and `record_key`.
@@ -219,8 +227,12 @@ Why the rule checks the range: tafsirs store ranges differently.
 | Verses with no entry | Most tafsirs cover every verse. A few, such as tafsir `14`, have no entry for some verses. |
 
 Do not use `group_tafsir_id` to find the range, because its value is not
-consistent across tafsirs. Tafsir row changes from sync use the same row
-fields.
+consistent across tafsirs. In tafsirs that keep a row with empty `text` for the
+other verses in a range, such as tafsir `169`, each empty-text row's
+`group_tafsir_id` is the `id` of the row that holds the text; the text row itself
+may carry its own `id` or `null`. In other tafsirs the value can be `null`, the
+row's own `id`, or the `id` of a row in a different tafsir, so never look up a
+row by it. Tafsir row changes from sync use the same row fields.
 
 ### Chapter Recitation Records
 

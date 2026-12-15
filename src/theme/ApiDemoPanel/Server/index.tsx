@@ -1,4 +1,6 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
+
+import { useLocation } from "@docusaurus/router";
 
 import FormItem from "@theme/ApiDemoPanel/FormItem";
 import FormSelect from "@theme/ApiDemoPanel/FormSelect";
@@ -14,14 +16,31 @@ import {
 } from "../utils";
 import { setServer, setServerVariable } from "@theme/ApiDemoPanel/Server/slice";
 
+const PRELIVE_PATTERN = /pre-?live/i;
+
+const isPreliveServer = (option: any) =>
+  PRELIVE_PATTERN.test(String(option?.url ?? ""));
+
 function Server() {
+  const { pathname } = useLocation();
+  const pickedOnThisPage = useRef(false);
   const value = useTypedSelector((state: any) => state.server.value);
   const options = useTypedSelector((state: any) => state.server.options);
   const dispatch = useTypedDispatch();
   const serverOptions = Array.isArray(options) ? options : [];
-  const fallbackServer =
-    serverOptions.find((option: any) => option.url === value?.url) ||
-    serverOptions[0];
+  // Specs list pre-live first, but pre-live Quran content is limited to
+  // surahs 1-2. Pre-live doc pages default to pre-live; all others to
+  // production. The theme keeps the last server for the whole session, so a
+  // stored server only wins once the reader picks it on this page.
+  const preferPrelive = PRELIVE_PATTERN.test(pathname);
+  const defaultServer =
+    serverOptions.find(
+      (option: any) => isPreliveServer(option) === preferPrelive
+    ) || serverOptions[0];
+  const pickedServer = pickedOnThisPage.current
+    ? serverOptions.find((option: any) => option.url === value?.url)
+    : undefined;
+  const fallbackServer = pickedServer || defaultServer;
 
   const currentServer =
     value && fallbackServer && value.url === fallbackServer.url
@@ -80,6 +99,7 @@ function Server() {
               );
 
               if (nextServer) {
+                pickedOnThisPage.current = true;
                 dispatch(setServer(JSON.stringify(nextServer)));
               }
             }}

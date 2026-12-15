@@ -38,9 +38,9 @@ The examples below request `content.quran.read`, the scope `/chapters` needs. If
 :::info Quick Summary
 **Audience:** Backend teams, server-rendered apps, and web apps that proxy Content API calls through a server.
 
-**Prerequisites:** A **Backend/server app** from [Developer Console](https://dev-console.quran.foundation/projects), its `client_id`, and its one-time `client_secret`. **Frontend or mobile app** clients cannot use this Client Credentials flow because they do not have a client secret. Developer Console provisions both pre-live and production credentials immediately: use pre-live for safe testing (Surahs 1–2 only), and use your production credentials right away for default Content read permissions (the full 114-surah dataset, with no manual approval wait). Manual Quran Foundation approval is only required for additional Production permissions such as Search, Analytics events, App State, or User APIs that access user data.
+**Prerequisites:** A **Backend/server app** from [Developer Console](https://dev-console.quran.foundation/projects) (or, starting with `@quranjs/create-app` 0.4.0, provisioned with `npx @quranjs/create-app@latest login` and `npx @quranjs/create-app@latest apps create --capability api-access`), its `client_id`, and its one-time `client_secret`. **Frontend or mobile app** clients cannot use this Client Credentials flow because they do not have a client secret. Developer Console provisions both pre-live and production credentials immediately: use pre-live for safe testing (Surahs 1–2 only), and use your production credentials right away for default Content read permissions (the full 114-surah dataset, with no manual approval wait). Manual Quran Foundation approval is only required for additional Production permissions such as Search, Analytics events, App State, or User APIs that access user data.
 
-**Recommended path:** Use the official JS/TS SDK for JavaScript or TypeScript backends. Use raw HTTP for non-JS stacks or when you want to inspect the OAuth2 Client Credentials flow directly.
+**Recommended path:** Use the official JS/TS SDK for JavaScript or TypeScript backends, or scaffold a thin backend proxy with `npx @quranjs/create-app@latest my-quran-proxy --template proxy` (requires `@quranjs/create-app` 0.4.0 or later). Use raw HTTP for non-JS stacks or when you want to inspect the OAuth2 Client Credentials flow directly.
 
 **Outcome:** A working `/chapters` request with the correct auth flow, headers, and environment URLs.
 :::
@@ -99,7 +99,7 @@ This example is for backend/server code because it uses `client_secret`, and it 
 | [`@quranjs/api/public`](/docs/sdk/javascript/public-quickstart) | Browser/mobile User APIs with a **Frontend or mobile app** | `clientType: "public"`: `client_id` and Authorization Code + PKCE; the public client can exchange the code. **Not** for Content APIs. |
 | [`@quranjs/api/public`](/docs/sdk/javascript/full-stack) | Frontend User APIs with a **Backend/server app** | `clientType: "confidential-proxy"`: start login with PKCE in the frontend; exchange the code on the backend with `client_secret`. See the [full-stack quickstart](/docs/sdk/javascript/full-stack). |
 
-For runtime configuration and endpoint-specific examples, continue with the [JavaScript SDK guide](/docs/sdk/javascript).
+For runtime configuration and endpoint-specific examples, continue with the [JavaScript SDK guide](/docs/sdk/javascript). If you want to create credentials from the terminal (`login`, `apps create`, `QF_CLI_TOKEN`) or scaffold a thin Content/audio HTTP proxy (`--template proxy`), see [Starter With NPX](/docs/tutorials/oidc/starter-with-npx).
 
 ## First Raw HTTP Request
 

@@ -70,6 +70,31 @@ const wordAudioUrl = firstWord?.audioUrl
 
 Use `word.audioUrl` for single-word pronunciation playback. For chapter or ayah recitations, and for timing metadata, use the [Audio API](/docs/sdk/javascript/audio) instead.
 
+## Pagination and Default Language
+
+`byChapter`, `byRange`, `byPage`, `byJuz`, `byHizb`, and `byRub` return the `verses` array directly. When you need pagination metadata (`pagination.totalPages`, `pagination.nextPage`, `pagination.totalRecords`), use the matching `*Response` helper (`byChapterResponse`, `byRangeResponse`, `byPageResponse`, `byJuzResponse`, `byHizbResponse`, `byRubResponse`) in `@quranjs/api` 4.2.0 or later:
+
+```ts
+import { Language } from "@quranjs/api";
+
+const { verses, pagination } = await client.content.v4.verses.byChapterResponse(
+  "1",
+  {
+    language: Language.ENGLISH,
+    page: 1,
+    perPage: 10,
+  },
+);
+```
+
+When `language` is omitted on `@quranjs/api` calls, the Content API client defaults `language` to `"ar"` (`Language.ARABIC`). Import `Language` from `@quranjs/api` and pass `language: Language.ENGLISH` (or another `Language` enum value) when you want translated chapter or word metadata. Note that raw HTTP `/content/api/v4` endpoints use `"en"` as their server default when `language` is omitted.
+
+:::note Package version
+
+The `*Response` verse pagination helpers and automatic `contentScopeMode` narrowing when `contentScopeMode` is omitted require `@quranjs/api` 4.2.0 or later. Note that `Pagination.nextPage` is typed as `number | null` under `strictNullChecks`.
+
+:::
+
 ## Common Mistake
 
 Do not use the public SDK entrypoint for verse reads unless the platform auth model changes in the future.
