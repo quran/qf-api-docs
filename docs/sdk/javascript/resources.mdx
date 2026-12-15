@@ -173,8 +173,9 @@ if (!result.notModified) {
 
 ### Canonical Quran Core
 
-`quran_core:1` provides canonical Uthmani verse text, word-level IndoPak,
-Uthmani Tajweed, and Imla'i text, Surah metadata, and Juz/Hizb/Rub-el-Hizb boundaries. The
+`quran_core:1` provides QPC Hafs verse and word text, canonical Uthmani verse
+text, word-level IndoPak, Uthmani Tajweed, and Imla'i text, Surah metadata,
+and Juz/Hizb/Rub-el-Hizb boundaries. The
 resource is separate from Mushaf-specific pages and glyphs. The SDK exports the
 `QuranCoreWordSnapshotRecord` variant for these word rows.
 
@@ -189,9 +190,17 @@ const core = await client.resources.findSnapshot<QuranCoreSnapshotRecord>(
   "quran_core", 1,
 );
 for (const record of core.records) {
-  if (record.recordType === "verse") console.log(record.verseKey, record.textUthmani);
+  if (record.recordType === "verse") {
+    console.log(record.verseKey, record.textUthmani, record.textQpcHafs);
+  }
   if (record.recordType === "word") {
-    console.log(record.location, record.textIndopakNastaleeq, record.textUthmaniTajweed, record.textImlaei);
+    console.log(
+      record.location,
+      record.textIndopakNastaleeq,
+      record.textUthmaniTajweed,
+      record.textImlaei,
+      record.textQpcHafs,
+    );
   }
 }
 ```
@@ -205,9 +214,11 @@ value after the resource is re-snapshotted or backfilled. Continue using
 the same `resources` filter when polling, and replace all local core rows when
 `RESOURCE_INVALIDATE` supplies a snapshot URL.
 
-`textImlaei` (`text_imlaei`) is the word text in the Imla'i (simple) script. It
-also requires an SDK version that types it, and existing local copies receive it
-after the resource is re-snapshotted or invalidated.
+`textQpcHafs` (`text_qpc_hafs`) is the QPC Hafs text on both verse and word
+records. It can be `null`. For a complete verse, use the verse record directly.
+`textImlaei` (`text_imlaei`) is the word text in the Imla'i (simple) script.
+Use an SDK version that types these fields. Older copies may lack them until
+the resource is re-snapshotted or invalidated.
 
 ### Word-by-Word Transliterations
 

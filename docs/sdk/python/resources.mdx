@@ -113,8 +113,9 @@ if not result.not_modified:
 
 ### Canonical Quran Core
 
-`quran_core:1` provides canonical Uthmani verse text, word-level IndoPak,
-Uthmani Tajweed, and Imla'i text, Surah metadata, and Juz/Hizb/Rub-el-Hizb boundaries. The
+`quran_core:1` provides QPC Hafs verse and word text, canonical Uthmani verse
+text, word-level IndoPak, Uthmani Tajweed, and Imla'i text, Surah metadata,
+and Juz/Hizb/Rub-el-Hizb boundaries. The
 SDK exports `QuranCoreSnapshotRecord` and typed chapter, verse, word, and
 boundary variants, including `QuranCoreWordSnapshotRecord`. Its
 `resource_content_id` is `None`; local rows use `(record_type, id)` as their
@@ -128,13 +129,14 @@ changes = client.sync_resources(params={
 core = client.get_quran_core_snapshot()
 for record in core["records"]:
     if record["record_type"] == "verse":
-        print(record["verse_key"], record["text_uthmani"])
+        print(record["verse_key"], record["text_uthmani"], record.get("text_qpc_hafs"))
     if record["record_type"] == "word":
         print(
             record["location"],
             record.get("text_indopak_nastaleeq"),
             record["text_uthmani_tajweed"],
             record.get("text_imlaei"),
+            record.get("text_qpc_hafs"),
         )
 ```
 
@@ -142,9 +144,12 @@ Use `text_indopak_nastaleeq` for IndoPak text and render it with the compatible
 [IndoPak Nastaleeq font](/docs/tutorials/fonts/font-rendering#indopak-nastaleeq-font);
 `text_indopak` is deprecated and retained for compatibility. Existing local
 copies receive the new field after the resource is re-snapshotted or
-backfilled, so read it with `.get()` until then. `text_imlaei` is the word text
-in the Imla'i (simple) script; existing local copies receive it after the
-resource is re-snapshotted or invalidated, so read it with `.get()` as well.
+backfilled, so read it with `.get()` until then.
+
+`text_qpc_hafs` is the QPC Hafs text on both verse and word records. It can be
+`None`. For a complete verse, use the verse record directly. `text_imlaei` is
+the word text in the Imla'i (simple) script. Use `.get()` for both fields:
+older copies may lack them until the resource is re-snapshotted or invalidated.
 
 Use the same combined filter for incremental sync, and replace the complete
 resource on `RESOURCE_INVALIDATE`.

@@ -71,7 +71,7 @@ test('Quran core word docs prefer text_indopak_nastaleeq and keep text_indopak a
     ['tutorials', 'faq.mdx'],
   ]) {
     const doc = readDoc(...file);
-    assert.match(doc, /`text_indopak_nastaleeq`, `text_indopak`,\s+`text_uthmani_tajweed`, and\s+`text_imlaei`/);
+    assert.match(doc, /`text_indopak_nastaleeq`, `text_indopak`,\s+`text_uthmani_tajweed`, `text_imlaei`, and `text_qpc_hafs`/);
     assert.match(doc, /`text_indopak` is deprecated and\s+retained for compatibility/);
     assert.ok(doc.includes(fontLink), `${file.join('/')} links the compatible font`);
     assert.match(doc, /indopak-nastaleeq-waqf-lazim-v4\.2\.1/);
@@ -98,7 +98,7 @@ test('field reference lists text_indopak_nastaleeq at verse and word level and d
 
 test('OpenAPI contract lists text_indopak_nastaleeq on Quran core and word records and deprecates text_indopak', () => {
   const recordType = api.components.schemas.ContentSyncRecordType.description;
-  assert.match(recordType, /`char_type_name`, `text_indopak_nastaleeq`, `text_indopak`, `text_uthmani_tajweed`, `text_imlaei`, and `updated_at`/);
+  assert.match(recordType, /`char_type_name`, `text_indopak_nastaleeq`, `text_indopak`, `text_uthmani_tajweed`, `text_imlaei`, `text_qpc_hafs`, and `updated_at`/);
   assert.match(recordType, /`text_indopak` is deprecated and retained for compatibility/);
   assert.ok(recordType.includes('/docs/tutorials/fonts/font-rendering#indopak-nastaleeq-font'));
 
@@ -143,4 +143,43 @@ test('Quran core word docs list text_imlaei and the re-snapshot/invalidation not
   const snapshot = api.paths['/resources/snapshots/{resource_group}/{id}'].get;
   const coreExample = snapshot.responses['200'].content['application/json'].examples.quran_core_snapshot.value;
   assert.equal(coreExample.records.find((record) => record.record_type === 'word').text_imlaei, 'بِسْمِ');
+});
+
+test('Quran core documents nullable QPC Hafs text on both verse and word records', () => {
+  const recordType = api.components.schemas.ContentSyncRecordType.description;
+  assert.match(recordType, /`verse` records include `text_uthmani` and `text_qpc_hafs`/);
+  assert.match(recordType, /`text_qpc_hafs` \(string or null\) is the QPC Hafs text for the verse or word/);
+  assert.match(recordType, /`text_qpc_hafs` to older copies, fetch a fresh `quran_core:1` snapshot .*`RESOURCE_INVALIDATE`/);
+
+  for (const file of [
+    ['tutorials', 'content-sync', 'getting-started.mdx'],
+    ['tutorials', 'content-sync', 'full-copies-and-recovery.mdx'],
+    ['tutorials', 'faq.mdx'],
+  ]) {
+    const doc = readDoc(...file);
+    assert.match(doc, /`verse` and `word` rows include `text_qpc_hafs` \(string or null\)/);
+    assert.match(doc, /`text_qpc_hafs`[\s\S]*?re-snapshotted or\s+invalidated/);
+  }
+
+  const recovery = readDoc('tutorials', 'content-sync', 'full-copies-and-recovery.mdx');
+  const example = JSON.parse(recovery.match(/```json\n(\{\s*"resource_group": "quran_core"[\s\S]*?)\n```/)[1]);
+  const snapshot = api.paths['/resources/snapshots/{resource_group}/{id}'].get;
+  const coreExample = snapshot.responses['200'].content['application/json'].examples.quran_core_snapshot.value;
+  for (const { records } of [example, coreExample]) {
+    assert.equal(records.find((row) => row.record_type === 'verse').text_qpc_hafs, 'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ ١');
+    assert.equal(records.find((row) => row.record_type === 'word').text_qpc_hafs, 'بِسۡمِ');
+  }
+});
+
+test('both versions of the endpoint pages match the QPC Hafs contract and examples', () => {
+  const snapshot = api.paths['/resources/snapshots/{resource_group}/{id}'].get;
+  const example = snapshot.responses['200'].content['application/json'].examples.quran_core_snapshot.value;
+  for (const prefix of [[], ['4.0.0']]) {
+    const page = readDoc('content_apis_versioned', ...prefix, 'resources-snapshot.api.mdx');
+    const embedded = JSON.parse(page.match(/^api: (.+)$/m)[1]);
+    assert.deepEqual(embedded.responses['200'].content['application/json'].examples.quran_core_snapshot.value, example);
+    assert.ok(page.includes('Both `verse` and `word` records include `text_qpc_hafs`'));
+    const sync = readDoc('content_apis_versioned', ...prefix, 'resources-sync.api.mdx');
+    assert.ok(sync.includes(api.components.schemas.ContentSyncRecordType.description));
+  }
 });
