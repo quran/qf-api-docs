@@ -146,6 +146,8 @@ Use `text_indopak_nastaleeq` for IndoPak text and render it with the compatible
 copies receive the new field after the resource is re-snapshotted or
 backfilled, so read it with `.get()` until then.
 
+The typed `text_qpc_hafs` field in `quran_foundation` requires
+`quran-foundation-api` 0.22.0 or later.
 `text_qpc_hafs` is the QPC Hafs text on both verse and word records. It can be
 `None`. For a complete verse, use the verse record directly. `text_imlaei` is
 the word text in the Imla'i (simple) script. Use `.get()` for both fields:

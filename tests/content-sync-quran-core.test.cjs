@@ -145,6 +145,11 @@ test('Quran core word docs list text_imlaei and the re-snapshot/invalidation not
   assert.equal(coreExample.records.find((record) => record.record_type === 'word').text_imlaei, 'بِسْمِ');
 });
 
+test('SDK guides name the first releases with typed Hafs fields', () => {
+  assert.match(readDoc('sdk', 'javascript', 'resources.mdx'), /`textQpcHafs` field requires `@quranjs\/api` 4\.6\.0 or later/);
+  assert.match(readDoc('sdk', 'python', 'resources.mdx'), /`text_qpc_hafs` field in `quran_foundation` requires\s+`quran-foundation-api` 0\.22\.0 or later/);
+});
+
 test('Quran core documents nullable QPC Hafs text on both verse and word records', () => {
   const recordType = api.components.schemas.ContentSyncRecordType.description;
   assert.match(recordType, /`verse` records include `text_uthmani` and `text_qpc_hafs`/);

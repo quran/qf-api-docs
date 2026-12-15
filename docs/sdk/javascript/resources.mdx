@@ -217,8 +217,8 @@ the same `resources` filter when polling, and replace all local core rows when
 `textQpcHafs` (`text_qpc_hafs`) is the QPC Hafs text on both verse and word
 records. It can be `null`. For a complete verse, use the verse record directly.
 `textImlaei` (`text_imlaei`) is the word text in the Imla'i (simple) script.
-Use an SDK version that types these fields. Older copies may lack them until
-the resource is re-snapshotted or invalidated.
+The typed `textQpcHafs` field requires `@quranjs/api` 4.6.0 or later.
+Older copies may lack these fields until the resource is re-snapshotted or invalidated.
 
 ### Word-by-Word Transliterations
 
