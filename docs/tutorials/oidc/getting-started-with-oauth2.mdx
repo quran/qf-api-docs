@@ -129,7 +129,7 @@ Follow these requirements:
 - On the callback, read and clear the stored state and code_verifier first, then reject the callback if the stored or returned state is missing or they differ. If the callback has error=access_denied (almost always the user pressed Cancel; rarely the account no longer exists), log error_description and return them to the page they started from, still signed out, with the sign-in button available and no error message. For any other error, show a short generic message and log error and error_description. Only when there is a code and no error, exchange code + redirect_uri + code_verifier at POST {authBaseUrl}/oauth2/token.
 - For confidential clients, exchange and refresh tokens on the backend with client authentication.
 - Store refresh tokens securely and refresh access tokens once when they expire.
-- Quran ID shows an account chooser when the browser is already signed in, so the user can continue or use another account; no extra parameter is needed. On sign-out, clear the app session (and revoke its tokens at POST {authBaseUrl}/oauth2/revoke if they should stop working). Signing out of the app does not sign the user out of Quran ID.
+- Quran ID shows an account chooser when the browser is already signed in, so the user can continue or use another account; no extra parameter is needed. On sign-out, revoke the refresh token at POST {authBaseUrl}/oauth2/revoke (public clients send only client_id; confidential clients authenticate as they do at the token endpoint), then clear the app session. Signing out of the app does not sign the user out of Quran ID.
 - Call User APIs through the backend or proxy with x-auth-token and x-client-id.
 - Never log authorization codes, code_verifier, access_token, refresh_token, id_token, or client_secret.
 
@@ -326,8 +326,12 @@ already signed in, Quran ID shows an account chooser, so the user can continue
 with that account or use another account. Your app needs no extra parameter for
 this.
 
-On sign-out, clear your app's session. To make the user's tokens stop working
-as well, revoke them with `POST {authBaseUrl}/oauth2/revoke`.
+On sign-out, revoke the user's refresh token with
+`POST {authBaseUrl}/oauth2/revoke`, then clear your app's session. Revoking the
+refresh token also stops the access tokens issued from it. Public clients send
+only `client_id`; confidential clients authenticate as they do at the token
+endpoint. The endpoint returns `200` even when the token is already invalid, so
+a retry is safe.
 Signing out of your app does not sign the user out of Quran ID, so the next
 sign-in in that browser shows the account chooser.
 

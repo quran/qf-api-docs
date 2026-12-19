@@ -102,7 +102,7 @@ Once authenticated, explore the [User APIs](/docs/category/user-related-apis):
 | `/`         | Home page (shows login or user profile)            |
 | `/auth`     | Redirects to Quran Foundation login                |
 | `/callback` | Handles OAuth2 callback, exchanges code for tokens |
-| `/logout`   | Clears the app session                             |
+| `/logout`   | Revokes the refresh token, clears the app session  |
 
 ### Code Walkthrough
 
@@ -136,6 +136,7 @@ const client = new AuthorizationCode({
     tokenHost,
     tokenPath: "/oauth2/token",
     authorizePath: "/oauth2/auth",
+    revokePath: "/oauth2/revoke",
   },
 });
 ```
@@ -231,12 +232,22 @@ app.get("/callback", async (req, res) => {
 
 #### 4. Logout
 
-Signing out clears your app's session. It does not sign the user out of Quran ID,
-so the next sign-in in that browser shows the Quran ID account chooser, where the
-user can continue or use another account.
+Signing out revokes the user's refresh token, which also stops the access tokens
+issued from it, and then clears your app's session. It does not sign the user out
+of Quran ID, so the next sign-in in that browser shows the Quran ID account
+chooser, where the user can continue or use another account.
 
 ```javascript
-app.get("/logout", (req, res) => {
+app.get("/logout", async (req, res) => {
+  const token = req.session.token;
+  if (token?.refresh_token) {
+    try {
+      await client.createToken(token).revoke("refresh_token");
+    } catch (error) {
+      // Still end the session; the token expires on its own.
+      console.error("Token revocation failed:", error.message);
+    }
+  }
   req.session.regenerate(() => {
     res.redirect("/");
   });
