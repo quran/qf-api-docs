@@ -196,7 +196,6 @@
           },
           "error_hint": {
             "description": "Error Hint\n\nHelps the user identify the error cause.",
-            "example": "The redirect URL is not allowed.",
             "type": "string"
           },
           "status_code": {
@@ -478,7 +477,7 @@
     "/oauth2/revoke": {
       "post": {
         "summary": "Revoke OAuth 2.0 Access or Refresh Token",
-        "description": "Revokes an OAuth 2.0 access or refresh token so it can no longer be used. Revoking a refresh token also invalidates the access token that was created with it. A token may only be revoked by the client it was generated for.\n\nAuthenticate confidential clients with HTTP Basic authentication. Clients configured for form-body authentication may instead include both `client_id` and `client_secret` in the request body.",
+        "description": "Revokes an OAuth 2.0 access or refresh token so it can no longer be used. Revoking a refresh token also invalidates the access token that was created with it. A token may only be revoked by the client it was generated for. On sign-out, revoke the refresh token.\n\nAuthenticate confidential clients with HTTP Basic authentication. Clients configured for form-body authentication may instead include both `client_id` and `client_secret` in the request body. Public clients (frontend or mobile apps without a client secret) send only `client_id` in the request body.\n\nThe endpoint also returns `200` when the token is unknown, expired or already revoked, so a retry after a lost response is safe.",
         "operationId": "revokeOAuth2Token",
         "requestBody": {
           "required": true,
@@ -487,7 +486,7 @@
               "schema": {
                 "properties": {
                   "client_id": {
-                    "description": "The client identifier. Include this when client credentials are not sent using HTTP Basic authentication.",
+                    "description": "The client identifier. Include this when client credentials are not sent using HTTP Basic authentication, and always for public clients.",
                     "type": "string",
                     "example": "quran-demo"
                   },
@@ -520,6 +519,14 @@
                     "client_secret": "qf_client_secret_example",
                     "token": "qf_access_or_refresh_token_example"
                   }
+                },
+                "publicClient": {
+                  "summary": "Revoke a token from a public client",
+                  "description": "Frontend and mobile apps without a client secret send only their client ID.",
+                  "value": {
+                    "client_id": "quran-demo",
+                    "token": "qf_refresh_token_example"
+                  }
                 }
               }
             }
@@ -527,7 +534,7 @@
         },
         "responses": {
           "200": {
-            "description": "Token revoked successfully. The response body is empty."
+            "description": "The token is revoked, or was already unknown, expired or revoked. The response body is empty."
           },
           "400": {
             "description": "Bad request",
@@ -566,7 +573,7 @@
             }
           }
         },
-        "security": [{ "basicAuth": [] }],
+        "security": [{ "basicAuth": [] }, {}],
         "tags": ["OAuth2"]
       }
     },

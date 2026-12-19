@@ -76,7 +76,7 @@ No. These demo credentials are for testing only and should not be used in produc
 
 ### How do I sign a user out of my app?
 
-Clear your app's session and delete any tokens it stores. To make the tokens stop working too, revoke the refresh token with `POST {authBaseUrl}/oauth2/revoke`. Signing out of your app does not sign the user out of Quran ID, so the next sign-in in that browser shows the Quran ID account chooser, where the user can continue or use another account. See [Logout](/docs/tutorials/oidc/example-integration#4-logout) for an example of clearing the session.
+Revoke the refresh token with `POST {authBaseUrl}/oauth2/revoke`, then clear your app's session and delete any tokens it stores. Revoking the refresh token also stops the access tokens issued from it. Public clients send only `client_id`; confidential clients authenticate as they do at the token endpoint. Signing out of your app does not sign the user out of Quran ID, so the next sign-in in that browser shows the Quran ID account chooser, where the user can continue or use another account. See [Logout](/docs/tutorials/oidc/example-integration#4-logout) for an example.
 
 ### How do I let users sign in with a different account?
 
