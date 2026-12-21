@@ -159,8 +159,10 @@ const validateNode = (value, schema, root, pointer, errors) => {
       errors.push(`${pointer}: ${value.length} items > maxItems ${schema.maxItems}`);
     }
     if (schema.uniqueItems === true) {
-      const seen = new Set(value.map((item) => JSON.stringify(item)));
-      if (seen.size !== value.length) errors.push(`${pointer}: items are not unique`);
+      const hasDuplicate = value.some((item, idx) =>
+        value.slice(0, idx).some((prev) => deepEqual(prev, item)),
+      );
+      if (hasDuplicate) errors.push(`${pointer}: items are not unique`);
     }
     if (schema.items !== undefined) {
       value.forEach((item, index) =>
