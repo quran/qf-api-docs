@@ -29,7 +29,7 @@ Re-translating an already vetted Quranic translation can introduce serious seman
 
  ## How to get access 
 
- We are using OAuth2 flows to authenticate and authorize requests. To get started, you need to [get an access token](/docs/tutorials/oidc/getting-started-with-oauth2#obtaining-oauth-20-client-credentials) to make requests to our APIs. Since the APIs are not user-related, you will need to use the `client_credentials` grant type and [`content` scope](/docs/user_related_apis_versioned/scopes#content) when sending a request to [The OAuth 2.0 Token Endpoint](/docs/oauth2_apis_versioned/oauth-2-token-exchange) to get the access token. 
+ We are using OAuth2 flows to authenticate and authorize requests. To get started, you need to [get an access token](/docs/tutorials/oidc/getting-started-with-oauth2#obtaining-oauth-20-client-credentials) to make requests to our APIs. Since the APIs are not user-related, you will need to use the `client_credentials` grant type and your app's [granular Content scopes](/docs/user_related_apis_versioned/scopes#granular-content-scopes), for example `content.quran.read content.translations.read content.audio.read`, when sending a request to [The OAuth 2.0 Token Endpoint](/docs/oauth2_apis_versioned/oauth-2-token-exchange) to get the access token. In `scope`, list every Content scope your app uses, separated by spaces, and only scopes your app holds: one it does not hold makes the token request fail with `invalid_scope`. If your credentials hold `content`, send `scope=content` instead. 
 
 ```mermaid
 sequenceDiagram

@@ -23,6 +23,11 @@ interested in getting access to. If the APIs are user-related, the user signs in
 | ------- | -------------------------------------------------------------------------------- |
 | content | Read Quran Foundation's non-user-related content e.g. Tafsirs, Translations, etc |
 
+`content` keeps working for every client that already holds it. It is no longer issued to new
+clients: a new backend client receives the
+[granular content scopes](/docs/user_related_apis_versioned/scopes#granular-content-scopes)
+in its place, and a new browser or mobile client receives no Content scope.
+
 ## Search
 
 | Scope  | Description                               |
