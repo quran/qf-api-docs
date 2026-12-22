@@ -227,7 +227,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.audio-reciter-timestamp",
           "service": "content",
@@ -503,7 +503,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.audio-reciter-lookup",
           "service": "content",
@@ -712,7 +712,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.audio.qaris",
           "service": "content",
@@ -921,7 +921,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.audio.qaris.id",
           "service": "content",
@@ -1213,7 +1213,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.audio.qaris.id.audio_files.ext",
           "service": "content",
@@ -1396,7 +1396,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.audio.qaris.related.id",
           "service": "content",
@@ -1571,7 +1571,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.audio.sections",
           "service": "content",
@@ -1819,7 +1819,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.audio.surahs",
           "service": "content",
@@ -2073,7 +2073,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.audio.surahs.id",
           "service": "content",
@@ -2347,7 +2347,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-chapters",
           "service": "content",
@@ -2584,7 +2584,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.GET-chapter",
           "service": "content",
@@ -2856,7 +2856,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.get-chapter-info",
           "service": "content",
@@ -3086,7 +3086,7 @@
         },
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.hadith-references-by-ayah",
           "service": "content",
@@ -3418,7 +3418,7 @@
         },
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.hadiths-by-ayah",
           "service": "content",
@@ -3579,7 +3579,7 @@
         },
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.hadith-count-within-range",
           "service": "content",
@@ -3889,7 +3889,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.hadith_references.by_urn.urn",
           "service": "content",
@@ -4086,7 +4086,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-pages",
           "service": "content",
@@ -4370,7 +4370,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.get-pages-lookup",
           "service": "content",
@@ -4545,7 +4545,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.get-pages-page-number",
           "service": "content",
@@ -4957,7 +4957,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.verses-by_chapter_number",
           "service": "content",
@@ -5376,7 +5376,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.verses-by_page_number",
           "service": "content",
@@ -5787,7 +5787,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.verses-by_juz_number",
           "service": "content",
@@ -6199,7 +6199,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.verses-by_hizb_number",
           "service": "content",
@@ -6591,7 +6591,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.verses-by_rub_el_hizb_number",
           "service": "content",
@@ -7005,7 +7005,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.verses-by_manzil_number",
           "service": "content",
@@ -7833,7 +7833,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.verses-by_ruku_number",
           "service": "content",
@@ -8252,7 +8252,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.verses-by_range",
           "service": "content",
@@ -8612,7 +8612,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.verses-by_verse_key",
           "service": "content",
@@ -9032,7 +9032,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.random_verse",
           "service": "content",
@@ -9333,7 +9333,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.verses.filter",
           "service": "content",
@@ -9587,7 +9587,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.related_verses.by_key.verse_key",
           "service": "content",
@@ -9864,7 +9864,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.related_verses.by_key.verse_key.grouped",
           "service": "content",
@@ -10057,7 +10057,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.related_verses.relations",
           "service": "content",
@@ -10387,7 +10387,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.related_verses.relations.id",
           "service": "content",
@@ -10697,7 +10697,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.related_verses.relations.id.sub_relation_id",
           "service": "content",
@@ -10878,7 +10878,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-juzs",
           "service": "content",
@@ -11199,7 +11199,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.quran-verses-by-script",
           "service": "content",
@@ -11487,7 +11487,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.QURAN-verses-indopak",
           "service": "content",
@@ -11775,7 +11775,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.QURAN-verses-indopak-nastaleeq",
           "service": "content",
@@ -12063,7 +12063,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.QURAN-verses-uthmani-tajweed",
           "service": "content",
@@ -12351,7 +12351,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.QURAN-verses-uthmani",
           "service": "content",
@@ -12639,7 +12639,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.QURAN-verses-uthmani_simple",
           "service": "content",
@@ -12927,7 +12927,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.QURAN-verses-Imlaei",
           "service": "content",
@@ -13132,7 +13132,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.recitations",
           "service": "content",
@@ -13451,7 +13451,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.recitation-audio-files",
           "service": "content",
@@ -13818,7 +13818,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.translation",
           "service": "content",
@@ -14007,7 +14007,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.chapter-reciters",
           "service": "content",
@@ -14427,7 +14427,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.tafsir",
           "service": "content",
@@ -14699,7 +14699,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.QURAN-verses-code_v1",
           "service": "content",
@@ -14971,7 +14971,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.QURAN-verses-code_v2",
           "service": "content",
@@ -15217,7 +15217,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-surah-recitation",
           "service": "content",
@@ -15449,7 +15449,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-juz-recitation",
           "service": "content",
@@ -15681,7 +15681,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-page-recitation",
           "service": "content",
@@ -15913,7 +15913,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-rub-el-hizb-recitation",
           "service": "content",
@@ -16145,7 +16145,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-hizb-recitation",
           "service": "content",
@@ -16376,7 +16376,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-ayah-recitation",
           "service": "content",
@@ -16556,7 +16556,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.recitation-info",
           "service": "content",
@@ -16735,7 +16735,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.translation-info",
           "service": "content",
@@ -16949,7 +16949,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.translations",
           "service": "content",
@@ -17204,7 +17204,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.resources.word_by_word_translations",
           "service": "content",
@@ -17419,7 +17419,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.tafsirs",
           "service": "content",
@@ -17601,7 +17601,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.tafsir-info",
           "service": "content",
@@ -17777,7 +17777,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.recitation-styles",
           "service": "content",
@@ -17993,7 +17993,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.supplemental.mushafs",
           "service": "content",
@@ -18196,7 +18196,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.languages",
           "service": "content",
@@ -18452,7 +18452,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.chapter-info",
           "service": "content",
@@ -18681,7 +18681,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.verse-media",
           "service": "content",
@@ -18905,7 +18905,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-manzil-recitation",
           "service": "content",
@@ -19129,7 +19129,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-ruku-recitation",
           "service": "content",
@@ -19385,7 +19385,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-surah-translations",
           "service": "content",
@@ -19646,7 +19646,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-page-translations",
           "service": "content",
@@ -19907,7 +19907,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-juz-translations",
           "service": "content",
@@ -20168,7 +20168,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-rub-el-hizb-translations",
           "service": "content",
@@ -20429,7 +20429,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-hizb-translations",
           "service": "content",
@@ -20690,7 +20690,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-manzil-translations",
           "service": "content",
@@ -20951,7 +20951,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-ruku-translations",
           "service": "content",
@@ -21196,7 +21196,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-ayah-translations",
           "service": "content",
@@ -21450,7 +21450,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-surah-tafsirs",
           "service": "content",
@@ -21707,7 +21707,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-page-tafsirs",
           "service": "content",
@@ -21964,7 +21964,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-juz-tafsirs",
           "service": "content",
@@ -22221,7 +22221,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-rub-el-hizb-tafsirs",
           "service": "content",
@@ -22478,7 +22478,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-hizb-tafsirs",
           "service": "content",
@@ -22735,7 +22735,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-manzil-tafsirs",
           "service": "content",
@@ -22992,7 +22992,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-ruku-tafsirs",
           "service": "content",
@@ -23272,7 +23272,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-ayah-tafsirs",
           "service": "content",
@@ -23456,7 +23456,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.get-juz",
           "service": "content",
@@ -23629,7 +23629,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-hizbs",
           "service": "content",
@@ -23807,7 +23807,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.get-hizb",
           "service": "content",
@@ -23978,7 +23978,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-rub-el-hizbs",
           "service": "content",
@@ -24154,7 +24154,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.get-rub-el-hizb",
           "service": "content",
@@ -24325,7 +24325,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-rukus",
           "service": "content",
@@ -24501,7 +24501,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.get-ruku",
           "service": "content",
@@ -24672,7 +24672,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-manzils",
           "service": "content",
@@ -24848,7 +24848,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.get-manzil",
           "service": "content",
@@ -24863,6 +24863,590 @@
           ],
           "granularAnyOf": [
             "content.quran.read"
+          ],
+          "deprecatedForNewClients": [
+            "content.read",
+            "content"
+          ],
+          "quotaBuckets": [
+            "content.read",
+            "content"
+          ],
+          "rateLimitPolicyId": "preserve-existing-content-read-policy",
+          "responseBoundary": "endpoint-family-not-data-isolation",
+          "transport": {
+            "note": "Both headers are required together. These are not OAuth2 bearer credentials.",
+            "headers": [
+              "x-auth-token",
+              "x-client-id"
+            ]
+          }
+        }
+      }
+    },
+    "/layered_translations/by_verse/{verse_key}": {
+      "get": {
+        "tags": [
+          "Layered Translations"
+        ],
+        "servers": [
+          {
+            "url": "https://apis.quran.foundation/content/api/v4",
+            "description": "Production Server"
+          }
+        ],
+        "summary": "Get the layered translation of a verse",
+        "description": "Get the layered translation of a verse: a collapsed and an expanded form of the translation, with groups of alternative wordings that the reader can switch between. Each form is returned as an HTML template with a `{{g:group_key}}` placeholder for each group, and as the same template split into tokens. To render a form, replace each placeholder with one option of that group, starting with the option named by `default_option_key`. The [layered translations guide](/docs/tutorials/layered-translations) explains this with code. Not every verse has a layered translation: use [/layered_translations/count_within_range](/docs/content_apis_versioned/count-layered-translations-within-range) to find the verses that do. A footnote is a `<sup foot_note=\"ID\">` marker in the HTML; get its text from [/foot_notes/{id}](/docs/content_apis_versioned/get-foot-note). Requires the `content.translations.read` scope; tokens with the legacy `content.read` or `content` scope also work. Layered translation endpoints are available in production only; they are not available in the prelive environment.",
+        "operationId": "get-layered-translation-by-verse",
+        "parameters": [
+          {
+            "name": "verse_key",
+            "in": "path",
+            "required": true,
+            "description": "Verse key in `chapter:verse` form, for example `67:1`.",
+            "schema": {
+              "type": "string",
+              "example": "67:1"
+            }
+          },
+          {
+            "name": "resource_id",
+            "in": "query",
+            "description": "ID of a layered translation resource, as returned in `resource.id`. When it is sent, `language` does not choose the resource. An ID that matches no available layered translation returns `404`.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "description": "ISO code of the preferred language, used to choose the resource when `resource_id` is not sent. Defaults to `en`, and an unrecognized code is treated as `en`. A language with no layered translation falls back to English, except Arabic: see `fallback_to_english`.",
+            "schema": {
+              "type": "string",
+              "default": "en",
+              "example": "en"
+            }
+          },
+          {
+            "name": "fallback_to_english",
+            "in": "query",
+            "description": "Only affects `language=ar`. Send `true` to get the English layered translation when there is no Arabic one. Otherwise the request returns `404`.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LayeredTranslationByVerseResponse"
+                },
+                "examples": {
+                  "default_success": {
+                    "summary": "Successful response (placeholder text)",
+                    "value": {
+                      "verse": {
+                        "verse_key": "67:1",
+                        "chapter_number": 67,
+                        "verse_number": 1
+                      },
+                      "resource": {
+                        "id": 1,
+                        "name": "Example layered translation",
+                        "description": "Placeholder description",
+                        "language": "en"
+                      },
+                      "collapsed_template": "Placeholder text with {{g:g1}}.",
+                      "expanded_template": "Longer placeholder text with {{g:g1}} and a footnote.<sup foot_note=\"5\">1</sup>",
+                      "collapsed_tokens": [
+                        {
+                          "type": "text",
+                          "html": "Placeholder text with "
+                        },
+                        {
+                          "type": "alt_group",
+                          "group_key": "g1"
+                        },
+                        {
+                          "type": "text",
+                          "html": "."
+                        }
+                      ],
+                      "expanded_tokens": [
+                        {
+                          "type": "text",
+                          "html": "Longer placeholder text with "
+                        },
+                        {
+                          "type": "alt_group",
+                          "group_key": "g1"
+                        },
+                        {
+                          "type": "text",
+                          "html": " and a footnote.<sup foot_note=\"5\">1</sup>"
+                        }
+                      ],
+                      "groups": [
+                        {
+                          "group_key": "g1",
+                          "position": 1,
+                          "default_option_key": "opt_1",
+                          "explanation_html": "Placeholder explanation of the two wordings.",
+                          "options": [
+                            {
+                              "option_key": "opt_1",
+                              "position": 1,
+                              "collapsed_html": "wording one",
+                              "expanded_html": "the expanded form of wording one"
+                            },
+                            {
+                              "option_key": "opt_2",
+                              "position": 2,
+                              "collapsed_html": "wording two",
+                              "expanded_html": "the expanded form of wording two"
+                            }
+                          ]
+                        }
+                      ],
+                      "meta": {
+                        "requested_language": "en",
+                        "resolved_language": "en",
+                        "fallback_used": false,
+                        "generated_at": "2026-01-01T00:00:00Z"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameter. Returned when `verse_key` is not in `chapter:verse` form.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LayeredTranslationErrorResponse"
+                },
+                "examples": {
+                  "invalid_verse_key": {
+                    "summary": "Invalid verse key format",
+                    "value": {
+                      "details": {
+                        "status": 400,
+                        "error": "Invalid verse_key format. Expected format: chapter:verse (e.g., 67:1)"
+                      },
+                      "message": "The request is missing required headers or is invalid",
+                      "type": "invalid_request",
+                      "success": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "description": "Not Found. Returned when the verse does not exist, when it has no layered translation, or when no layered translation matches `resource_id` or `language`. `details.error` says which.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LayeredTranslationErrorResponse"
+                },
+                "examples": {
+                  "no_layered_translation": {
+                    "summary": "Verse without a layered translation",
+                    "value": {
+                      "details": {
+                        "status": 404,
+                        "error": "No layered translation found for verse 1:1 in resource 1"
+                      },
+                      "message": "The requested resource could not be found",
+                      "type": "not_found",
+                      "success": false
+                    }
+                  },
+                  "verse_not_found": {
+                    "summary": "Verse does not exist",
+                    "value": {
+                      "details": {
+                        "status": 404,
+                        "error": "Verse 999:999 not found"
+                      },
+                      "message": "The requested resource could not be found",
+                      "type": "not_found",
+                      "success": false
+                    }
+                  },
+                  "resource_not_found": {
+                    "summary": "No matching layered translation",
+                    "value": {
+                      "details": {
+                        "status": 404,
+                        "error": "No layered translation resource found"
+                      },
+                      "message": "The requested resource could not be found",
+                      "type": "not_found",
+                      "success": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/rateLimitExceeded"
+          },
+          "500": {
+            "$ref": "#/components/responses/internalServerError"
+          },
+          "502": {
+            "$ref": "#/components/responses/badGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/serviceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/gatewayTimeout"
+          }
+        },
+        "x-code-samples": [
+          {
+            "lang": "javascript",
+            "label": "Node.js",
+            "source": "// Get the layered translation of a verse\nconst axios = require('axios');\n\nconst API_BASE_URL = 'https://apis.quran.foundation/content/api/v4';\nconst ACCESS_TOKEN = '<YOUR_ACCESS_TOKEN>';\nconst CLIENT_ID = '<YOUR_CLIENT_ID>';\n\nasync function callApi(verse_key, options = {}) {\n  const response = await axios.get(\n    `${API_BASE_URL}/layered_translations/by_verse/${verse_key}`,\n    {\n      headers: {\n        'x-auth-token': ACCESS_TOKEN,\n        'x-client-id': CLIENT_ID\n      },\n      params: options\n    }\n  );\n  return response.data;\n}\n\n// Example usage\ncallApi(\"67:1\", {\"language\":\"en\"})\n  .then(data => console.log(data))\n  .catch(err => console.error(err.response?.status, err.message));"
+          },
+          {
+            "lang": "python",
+            "label": "Python",
+            "source": "# Get the layered translation of a verse\nimport requests\n\nAPI_BASE_URL = 'https://apis.quran.foundation/content/api/v4'\nACCESS_TOKEN = '<YOUR_ACCESS_TOKEN>'\nCLIENT_ID = '<YOUR_CLIENT_ID>'\n\ndef call_api(verse_key, resource_id=None, language=None, fallback_to_english=None):\n    params = {k: v for k, v in {'resource_id': resource_id, 'language': language, 'fallback_to_english': fallback_to_english}.items() if v is not None}\n    \n    response = requests.get(\n        f'{API_BASE_URL}/layered_translations/by_verse/{verse_key}',\n        headers={\n            'x-auth-token': ACCESS_TOKEN,\n            'x-client-id': CLIENT_ID\n        },\n        params=params\n    )\n    response.raise_for_status()\n    return response.json()\n\n# Example usage\ntry:\n    data = call_api(\"67:1\", language=\"en\")\n    print(data)\nexcept requests.HTTPError as e:\n    print(f'Error {e.response.status_code}: {e}')"
+          },
+          {
+            "lang": "go",
+            "label": "Go",
+            "source": "// Get the layered translation of a verse\npackage main\n\nimport (\n  \"fmt\"\n  \"io\"\n  \"net/http\"\n  \"net/url\"\n)\n\nconst API_BASE_URL = \"https://apis.quran.foundation/content/api/v4\"\nconst ACCESS_TOKEN = \"<YOUR_ACCESS_TOKEN>\"\nconst CLIENT_ID = \"<YOUR_CLIENT_ID>\"\n\nfunc callApi(verse_key string, params map[string]string) (string, error) {\n  path := fmt.Sprintf(\"/layered_translations/by_verse/%s\", verse_key)\n  endpoint := API_BASE_URL + path\n  if params != nil && len(params) > 0 {\n    values := url.Values{}\n    for k, v := range params {\n      values.Set(k, v)\n    }\n    endpoint = endpoint + \"?\" + values.Encode()\n  }\n\n  req, err := http.NewRequest(\"GET\", endpoint, nil)\n  if err != nil {\n    return \"\", err\n  }\n  req.Header.Set(\"x-auth-token\", ACCESS_TOKEN)\n  req.Header.Set(\"x-client-id\", CLIENT_ID)\n\n  resp, err := http.DefaultClient.Do(req)\n  if err != nil {\n    return \"\", err\n  }\n  defer resp.Body.Close()\n\n  body, err := io.ReadAll(resp.Body)\n  if err != nil {\n    return \"\", err\n  }\n  return string(body), nil\n}\n\n// Example usage\nfunc main() {\n  params := map[string]string{\"language\": \"en\"}\n  data, err := callApi(\"67:1\", params)\n  if err != nil {\n    fmt.Println(\"Error:\", err)\n    return\n  }\n  fmt.Println(data)\n}"
+          },
+          {
+            "lang": "ruby",
+            "label": "Ruby",
+            "source": "# Get the layered translation of a verse\nrequire \"net/http\"\nrequire \"uri\"\n\nAPI_BASE_URL = \"https://apis.quran.foundation/content/api/v4\"\nACCESS_TOKEN = \"<YOUR_ACCESS_TOKEN>\"\nCLIENT_ID = \"<YOUR_CLIENT_ID>\"\n\ndef call_api(verse_key, params = {})\n  path = \"/layered_translations/by_verse/#{verse_key}\"\n  uri = URI(API_BASE_URL + path)\n  uri.query = URI.encode_www_form(params) if params && !params.empty?\n  request_class = Net::HTTP.const_get(\"Get\")\n  request = request_class.new(uri)\n  request[\"x-auth-token\"] = ACCESS_TOKEN\n  request[\"x-client-id\"] = CLIENT_ID\n\n  response = Net::HTTP.start(uri.hostname, uri.port, use_ssl: true) do |http|\n    http.request(request)\n  end\n\n  response.body\nend\n\n# Example usage\nparams = { \"language\" => \"en\" }\ndata = call_api(\"67:1\", params)\nputs data"
+          },
+          {
+            "lang": "csharp",
+            "label": "C#",
+            "source": "// Get the layered translation of a verse\nusing System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.Net.Http;\nusing System.Threading.Tasks;\n\nconst string API_BASE_URL = \"https://apis.quran.foundation/content/api/v4\";\nconst string ACCESS_TOKEN = \"<YOUR_ACCESS_TOKEN>\";\nconst string CLIENT_ID = \"<YOUR_CLIENT_ID>\";\n\nstatic async Task<string> CallApiAsync(string verse_key, Dictionary<string, string> query = null)\n{\n    var path = $@\"/layered_translations/by_verse/{verse_key}\";\n    var url = API_BASE_URL + path;\n    if (query != null && query.Count > 0)\n    {\n        var queryString = string.Join(\"&\", query.Select(kvp =>\n            $\"{Uri.EscapeDataString(kvp.Key)}={Uri.EscapeDataString(kvp.Value)}\"));\n        url = $\"{url}?{queryString}\";\n    }\n    using var client = new HttpClient();\n    using var request = new HttpRequestMessage(new HttpMethod(\"GET\"), url);\n    request.Headers.Add(\"x-auth-token\", ACCESS_TOKEN);\n    request.Headers.Add(\"x-client-id\", CLIENT_ID);\n\n    using var response = await client.SendAsync(request);\n    response.EnsureSuccessStatusCode();\n    return await response.Content.ReadAsStringAsync();\n}\n\n// Example usage\nvar query = new Dictionary<string, string> { {\"language\", \"en\"} };\nvar data = await CallApiAsync(\"67:1\", query);\nConsole.WriteLine(data);"
+          },
+          {
+            "lang": "php",
+            "label": "PHP",
+            "source": "<?php\n// Get the layered translation of a verse\n\nconst API_BASE_URL = 'https://apis.quran.foundation/content/api/v4';\nconst ACCESS_TOKEN = '<YOUR_ACCESS_TOKEN>';\nconst CLIENT_ID = '<YOUR_CLIENT_ID>';\n\nfunction callApi($verse_key, $params = []) {\n  $path = sprintf(\"/layered_translations/by_verse/%s\", $verse_key);\n  $url = API_BASE_URL . $path;\n  if (!empty($params)) {\n    $url .= '?' . http_build_query($params);\n  }\n  $ch = curl_init($url);\n  curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);\n  curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'GET');\n  curl_setopt($ch, CURLOPT_HTTPHEADER, [\n    'x-auth-token: ' . ACCESS_TOKEN,\n    'x-client-id: ' . CLIENT_ID\n  ]);\n\n  $response = curl_exec($ch);\n  if ($response === false) {\n    throw new Exception(curl_error($ch));\n  }\n  curl_close($ch);\n  return $response;\n}\n\n// Example usage\n$params = ['language' => 'en'];\n$data = callApi(\"67:1\", $params);\necho $data;\n?>"
+          },
+          {
+            "lang": "java",
+            "label": "Java",
+            "source": "// Get the layered translation of a verse\nimport java.io.IOException;\nimport java.util.HashMap;\nimport java.util.Map;\nimport okhttp3.HttpUrl;\nimport okhttp3.OkHttpClient;\nimport okhttp3.Request;\nimport okhttp3.RequestBody;\nimport okhttp3.Response;\n\npublic class Main {\n  private static final String API_BASE_URL = \"https://apis.quran.foundation/content/api/v4\";\n  private static final String ACCESS_TOKEN = \"<YOUR_ACCESS_TOKEN>\";\n  private static final String CLIENT_ID = \"<YOUR_CLIENT_ID>\";\n\n  public static String callApi(String verse_key, Map<String, String> params) throws IOException {\n    String path = String.format(\"/layered_translations/by_verse/%s\", verse_key);\n    HttpUrl.Builder urlBuilder = HttpUrl.parse(API_BASE_URL + path).newBuilder();\n    if (params != null) {\n      for (Map.Entry<String, String> entry : params.entrySet()) {\n        urlBuilder.addQueryParameter(entry.getKey(), entry.getValue());\n      }\n    }\n    String method = \"GET\";\n    RequestBody requestBody = method.equals(\"GET\") ? null : RequestBody.create(new byte[0]);\n    Request request = new Request.Builder()\n      .url(urlBuilder.build())\n      .addHeader(\"x-auth-token\", ACCESS_TOKEN)\n      .addHeader(\"x-client-id\", CLIENT_ID)\n      .method(method, requestBody)\n      .build();\n\n    OkHttpClient client = new OkHttpClient();\n    Response response = client.newCall(request).execute();\n    return response.body().string();\n  }\n\n  public static void main(String[] args) throws Exception {\n    Map<String, String> params = new HashMap<>();\n    params.put(\"language\", \"en\");\n    String data = callApi(\"67:1\", params);\n    System.out.println(data);\n  }\n}"
+          },
+          {
+            "lang": "powershell",
+            "label": "PowerShell",
+            "source": "# Get the layered translation of a verse\n$API_BASE_URL = \"https://apis.quran.foundation/content/api/v4\"\n$ACCESS_TOKEN = \"<YOUR_ACCESS_TOKEN>\"\n$CLIENT_ID = \"<YOUR_CLIENT_ID>\"\n\nfunction Call-Api([string]$verse_key, [hashtable]$params = @{}) {\n  $path = \"/layered_translations/by_verse/$verse_key\"\n  $url = \"$API_BASE_URL$path\"\n  if ($params.Count -gt 0) {\n    $query = ($params.GetEnumerator() | ForEach-Object {\n      \"$($_.Key)=$([System.Uri]::EscapeDataString([string]$_.Value))\"\n    }) -join \"&\"\n    $url = \"${url}?$query\"\n  }\n  $headers = @{\n    \"x-auth-token\" = $ACCESS_TOKEN\n    \"x-client-id\" = $CLIENT_ID\n  }\n\n  Invoke-RestMethod -Method GET -Uri $url -Headers $headers\n}\n\n# Example usage\n$params = @{ language = \"en\" }\n$data = Call-Api \"67:1\" $params\nWrite-Output $data"
+          },
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "# Get the layered translation of a verse\ncurl -X GET \\\n  'https://apis.quran.foundation/content/api/v4/layered_translations/by_verse/67:1?language=en' \\\n  -H 'x-auth-token: <YOUR_ACCESS_TOKEN>' \\\n  -H 'x-client-id: <YOUR_CLIENT_ID>'"
+          },
+          {
+            "lang": "text",
+            "label": "🤖 AI Prompt",
+            "source": "Implement a function to get the layered translation of a verse using the Quran Foundation API.\n\nEndpoint: GET /layered_translations/by_verse/{verse_key}\nBase URL: https://apis.quran.foundation/content/api/v4\n\nRequired Headers (copy exactly):\n  x-auth-token: <YOUR_ACCESS_TOKEN>\n  x-client-id: <YOUR_CLIENT_ID>\nPath Parameters:\n  verse_key: Verse key in chapter:verse form (e.g., \"67:1\")\nOptional Query Parameters:\n  resource_id: ID of a layered translation resource, as returned in `resource.id`. When it is sent, `language` does not choose the resource. An ID that matches no available layered translation returns `404`.\n  language: ISO code of the preferred language, used to choose the resource when `resource_id` is not sent. Defaults to `en`, and an unrecognized code is treated as `en`. A language with no layered translation falls back to English, except Arabic: see `fallback_to_english`.\n  fallback_to_english: Only affects `language=ar`. Send `true` to get the English layered translation when there is no Arabic one. Otherwise the request returns `404`.\n\nImplementation Requirements:\n1. Build the request URL: {baseUrl}/layered_translations/by_verse/{verse_key}?{queryParams}\n2. Inject both required headers on every request\n3. Handle errors safely:\n   - 401: Token expired → re-request token and retry once\n   - 403: Access denied → check client credentials\n   - 429: Rate limited → implement exponential backoff\n\nAcceptance Checklist:\n- [ ] Function accepts verse_key and optional parameters\n- [ ] Headers x-auth-token and x-client-id are sent\n- [ ] 401/403/429 errors are handled gracefully"
+          }
+        ],
+        "x-qf-scopes": {
+          "contractVersion": "content-scopes/v1",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
+          "contractStatus": "approved",
+          "routeId": "content.v4.supplemental.layered_translations.by_verse.verse_key",
+          "service": "content",
+          "anyOf": [
+            "content.read",
+            "content",
+            "content.translations.read"
+          ],
+          "legacyAnyOf": [
+            "content.read",
+            "content"
+          ],
+          "granularAnyOf": [
+            "content.translations.read"
+          ],
+          "deprecatedForNewClients": [
+            "content.read",
+            "content"
+          ],
+          "quotaBuckets": [
+            "content.read",
+            "content"
+          ],
+          "rateLimitPolicyId": "preserve-existing-content-read-policy",
+          "responseBoundary": "endpoint-family-not-data-isolation",
+          "transport": {
+            "note": "Both headers are required together. These are not OAuth2 bearer credentials.",
+            "headers": [
+              "x-auth-token",
+              "x-client-id"
+            ]
+          }
+        }
+      }
+    },
+    "/layered_translations/count_within_range": {
+      "get": {
+        "tags": [
+          "Layered Translations"
+        ],
+        "servers": [
+          {
+            "url": "https://apis.quran.foundation/content/api/v4",
+            "description": "Production Server"
+          }
+        ],
+        "summary": "Find verses with a layered translation in a range",
+        "description": "Find which verses in an inclusive range have a layered translation. The response maps each of those verse keys to `1` and leaves out the others, so an empty object means that no verse in the range has one. There is no maximum range. Use it to decide which verses to request from [/layered_translations/by_verse/{verse_key}](/docs/content_apis_versioned/get-layered-translation-by-verse). Requires the `content.translations.read` scope; tokens with the legacy `content.read` or `content` scope also work. Layered translation endpoints are available in production only; they are not available in the prelive environment.",
+        "operationId": "count-layered-translations-within-range",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "description": "First verse key of the range in `chapter:verse` form, for example `67:1`.",
+            "schema": {
+              "type": "string",
+              "example": "67:1"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "description": "Last verse key of the range in `chapter:verse` form, for example `67:30`. Must not come before `from`. The range can cover more than one chapter.",
+            "schema": {
+              "type": "string",
+              "example": "67:30"
+            }
+          },
+          {
+            "name": "resource_id",
+            "in": "query",
+            "description": "ID of a layered translation resource, as returned in `resource.id`. When it is sent, `language` does not choose the resource. An ID that matches no available layered translation returns an empty object.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "description": "ISO code of the preferred language, used to choose the resource when `resource_id` is not sent. Defaults to `en`, and an unrecognized code is treated as `en`. A language with no layered translation falls back to English, except Arabic: see `fallback_to_english`.",
+            "schema": {
+              "type": "string",
+              "default": "en",
+              "example": "en"
+            }
+          },
+          {
+            "name": "fallback_to_english",
+            "in": "query",
+            "description": "Only affects `language=ar`. Send `true` to get the English layered translation when there is no Arabic one. Otherwise the request returns an empty object.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LayeredTranslationCountWithinRangeResponse"
+                },
+                "examples": {
+                  "default_success": {
+                    "summary": "Verses with a layered translation",
+                    "value": {
+                      "67:1": 1,
+                      "67:2": 1,
+                      "67:3": 1
+                    }
+                  },
+                  "no_layered_translations": {
+                    "summary": "No verse in the range has one",
+                    "value": {}
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameter. Returned when `from` or `to` is missing, malformed or not a valid verse, or when `from` comes after `to`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LayeredTranslationErrorResponse"
+                },
+                "examples": {
+                  "missing_parameters": {
+                    "summary": "Missing parameters",
+                    "value": {
+                      "details": {
+                        "status": 400,
+                        "error": "Missing required parameters: from and to"
+                      },
+                      "message": "The request is missing required headers or is invalid",
+                      "type": "invalid_request",
+                      "success": false
+                    }
+                  },
+                  "invalid_format": {
+                    "summary": "Invalid verse key format",
+                    "value": {
+                      "details": {
+                        "status": 400,
+                        "error": "Invalid verse_key format. Expected format: chapter:verse (e.g., 1:1)"
+                      },
+                      "message": "The request is missing required headers or is invalid",
+                      "type": "invalid_request",
+                      "success": false
+                    }
+                  },
+                  "invalid_verse": {
+                    "summary": "Verse does not exist",
+                    "value": {
+                      "details": {
+                        "status": 400,
+                        "error": "Invalid verse keys. Verse keys must reference valid Quranic verses."
+                      },
+                      "message": "The request is missing required headers or is invalid",
+                      "type": "invalid_request",
+                      "success": false
+                    }
+                  },
+                  "invalid_range": {
+                    "summary": "from comes after to",
+                    "value": {
+                      "details": {
+                        "status": 400,
+                        "error": "Invalid range: from verse must come before to verse"
+                      },
+                      "message": "The request is missing required headers or is invalid",
+                      "type": "invalid_request",
+                      "success": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/rateLimitExceeded"
+          },
+          "500": {
+            "$ref": "#/components/responses/internalServerError"
+          },
+          "502": {
+            "$ref": "#/components/responses/badGateway"
+          },
+          "503": {
+            "$ref": "#/components/responses/serviceUnavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/gatewayTimeout"
+          }
+        },
+        "x-code-samples": [
+          {
+            "lang": "javascript",
+            "label": "Node.js",
+            "source": "// Find the verses in a range that have a layered translation\nconst axios = require('axios');\n\nconst API_BASE_URL = 'https://apis.quran.foundation/content/api/v4';\nconst ACCESS_TOKEN = '<YOUR_ACCESS_TOKEN>';\nconst CLIENT_ID = '<YOUR_CLIENT_ID>';\n\nasync function callApi(options = {}) {\n  const response = await axios.get(\n    `${API_BASE_URL}/layered_translations/count_within_range`,\n    {\n      headers: {\n        'x-auth-token': ACCESS_TOKEN,\n        'x-client-id': CLIENT_ID\n      },\n      params: options\n    }\n  );\n  return response.data;\n}\n\n// Example usage\ncallApi({\"from\":\"67:1\",\"to\":\"67:30\"})\n  .then(data => console.log(data))\n  .catch(err => console.error(err.response?.status, err.message));"
+          },
+          {
+            "lang": "python",
+            "label": "Python",
+            "source": "# Find the verses in a range that have a layered translation\nimport requests\n\nAPI_BASE_URL = 'https://apis.quran.foundation/content/api/v4'\nACCESS_TOKEN = '<YOUR_ACCESS_TOKEN>'\nCLIENT_ID = '<YOUR_CLIENT_ID>'\n\ndef call_api(from_key, to_key, resource_id=None, language=None, fallback_to_english=None):\n    params = {k: v for k, v in {'from': from_key, 'to': to_key, 'resource_id': resource_id, 'language': language, 'fallback_to_english': fallback_to_english}.items() if v is not None}\n    \n    response = requests.get(\n        f'{API_BASE_URL}/layered_translations/count_within_range',\n        headers={\n            'x-auth-token': ACCESS_TOKEN,\n            'x-client-id': CLIENT_ID\n        },\n        params=params\n    )\n    response.raise_for_status()\n    return response.json()\n\n# Example usage\ntry:\n    data = call_api(\"67:1\", \"67:30\")\n    print(data)\nexcept requests.HTTPError as e:\n    print(f'Error {e.response.status_code}: {e}')"
+          },
+          {
+            "lang": "go",
+            "label": "Go",
+            "source": "// Find the verses in a range that have a layered translation\npackage main\n\nimport (\n  \"fmt\"\n  \"io\"\n  \"net/http\"\n  \"net/url\"\n)\n\nconst API_BASE_URL = \"https://apis.quran.foundation/content/api/v4\"\nconst ACCESS_TOKEN = \"<YOUR_ACCESS_TOKEN>\"\nconst CLIENT_ID = \"<YOUR_CLIENT_ID>\"\n\nfunc callApi(params map[string]string) (string, error) {\n  path := \"/layered_translations/count_within_range\"\n  endpoint := API_BASE_URL + path\n  if params != nil && len(params) > 0 {\n    values := url.Values{}\n    for k, v := range params {\n      values.Set(k, v)\n    }\n    endpoint = endpoint + \"?\" + values.Encode()\n  }\n\n  req, err := http.NewRequest(\"GET\", endpoint, nil)\n  if err != nil {\n    return \"\", err\n  }\n  req.Header.Set(\"x-auth-token\", ACCESS_TOKEN)\n  req.Header.Set(\"x-client-id\", CLIENT_ID)\n\n  resp, err := http.DefaultClient.Do(req)\n  if err != nil {\n    return \"\", err\n  }\n  defer resp.Body.Close()\n\n  body, err := io.ReadAll(resp.Body)\n  if err != nil {\n    return \"\", err\n  }\n  return string(body), nil\n}\n\n// Example usage\nfunc main() {\n  params := map[string]string{\"from\": \"67:1\", \"to\": \"67:30\"}\n  data, err := callApi(params)\n  if err != nil {\n    fmt.Println(\"Error:\", err)\n    return\n  }\n  fmt.Println(data)\n}"
+          },
+          {
+            "lang": "ruby",
+            "label": "Ruby",
+            "source": "# Find the verses in a range that have a layered translation\nrequire \"net/http\"\nrequire \"uri\"\n\nAPI_BASE_URL = \"https://apis.quran.foundation/content/api/v4\"\nACCESS_TOKEN = \"<YOUR_ACCESS_TOKEN>\"\nCLIENT_ID = \"<YOUR_CLIENT_ID>\"\n\ndef call_api(params = {})\n  path = \"/layered_translations/count_within_range\"\n  uri = URI(API_BASE_URL + path)\n  uri.query = URI.encode_www_form(params) if params && !params.empty?\n  request_class = Net::HTTP.const_get(\"Get\")\n  request = request_class.new(uri)\n  request[\"x-auth-token\"] = ACCESS_TOKEN\n  request[\"x-client-id\"] = CLIENT_ID\n\n  response = Net::HTTP.start(uri.hostname, uri.port, use_ssl: true) do |http|\n    http.request(request)\n  end\n\n  response.body\nend\n\n# Example usage\nparams = { \"from\" => \"67:1\", \"to\" => \"67:30\" }\ndata = call_api(params)\nputs data"
+          },
+          {
+            "lang": "csharp",
+            "label": "C#",
+            "source": "// Find the verses in a range that have a layered translation\nusing System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.Net.Http;\nusing System.Threading.Tasks;\n\nconst string API_BASE_URL = \"https://apis.quran.foundation/content/api/v4\";\nconst string ACCESS_TOKEN = \"<YOUR_ACCESS_TOKEN>\";\nconst string CLIENT_ID = \"<YOUR_CLIENT_ID>\";\n\nstatic async Task<string> CallApiAsync(Dictionary<string, string> query = null)\n{\n    var path = $@\"/layered_translations/count_within_range\";\n    var url = API_BASE_URL + path;\n    if (query != null && query.Count > 0)\n    {\n        var queryString = string.Join(\"&\", query.Select(kvp =>\n            $\"{Uri.EscapeDataString(kvp.Key)}={Uri.EscapeDataString(kvp.Value)}\"));\n        url = $\"{url}?{queryString}\";\n    }\n    using var client = new HttpClient();\n    using var request = new HttpRequestMessage(new HttpMethod(\"GET\"), url);\n    request.Headers.Add(\"x-auth-token\", ACCESS_TOKEN);\n    request.Headers.Add(\"x-client-id\", CLIENT_ID);\n\n    using var response = await client.SendAsync(request);\n    response.EnsureSuccessStatusCode();\n    return await response.Content.ReadAsStringAsync();\n}\n\n// Example usage\nvar query = new Dictionary<string, string> { {\"from\", \"67:1\"}, {\"to\", \"67:30\"} };\nvar data = await CallApiAsync(query);\nConsole.WriteLine(data);"
+          },
+          {
+            "lang": "php",
+            "label": "PHP",
+            "source": "<?php\n// Find the verses in a range that have a layered translation\n\nconst API_BASE_URL = 'https://apis.quran.foundation/content/api/v4';\nconst ACCESS_TOKEN = '<YOUR_ACCESS_TOKEN>';\nconst CLIENT_ID = '<YOUR_CLIENT_ID>';\n\nfunction callApi($params = []) {\n  $path = \"/layered_translations/count_within_range\";\n  $url = API_BASE_URL . $path;\n  if (!empty($params)) {\n    $url .= '?' . http_build_query($params);\n  }\n  $ch = curl_init($url);\n  curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);\n  curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'GET');\n  curl_setopt($ch, CURLOPT_HTTPHEADER, [\n    'x-auth-token: ' . ACCESS_TOKEN,\n    'x-client-id: ' . CLIENT_ID\n  ]);\n\n  $response = curl_exec($ch);\n  if ($response === false) {\n    throw new Exception(curl_error($ch));\n  }\n  curl_close($ch);\n  return $response;\n}\n\n// Example usage\n$params = ['from' => '67:1', 'to' => '67:30'];\n$data = callApi($params);\necho $data;\n?>"
+          },
+          {
+            "lang": "java",
+            "label": "Java",
+            "source": "// Find the verses in a range that have a layered translation\nimport java.io.IOException;\nimport java.util.HashMap;\nimport java.util.Map;\nimport okhttp3.HttpUrl;\nimport okhttp3.OkHttpClient;\nimport okhttp3.Request;\nimport okhttp3.RequestBody;\nimport okhttp3.Response;\n\npublic class Main {\n  private static final String API_BASE_URL = \"https://apis.quran.foundation/content/api/v4\";\n  private static final String ACCESS_TOKEN = \"<YOUR_ACCESS_TOKEN>\";\n  private static final String CLIENT_ID = \"<YOUR_CLIENT_ID>\";\n\n  public static String callApi(Map<String, String> params) throws IOException {\n    String path = \"/layered_translations/count_within_range\";\n    HttpUrl.Builder urlBuilder = HttpUrl.parse(API_BASE_URL + path).newBuilder();\n    if (params != null) {\n      for (Map.Entry<String, String> entry : params.entrySet()) {\n        urlBuilder.addQueryParameter(entry.getKey(), entry.getValue());\n      }\n    }\n    String method = \"GET\";\n    RequestBody requestBody = method.equals(\"GET\") ? null : RequestBody.create(new byte[0]);\n    Request request = new Request.Builder()\n      .url(urlBuilder.build())\n      .addHeader(\"x-auth-token\", ACCESS_TOKEN)\n      .addHeader(\"x-client-id\", CLIENT_ID)\n      .method(method, requestBody)\n      .build();\n\n    OkHttpClient client = new OkHttpClient();\n    Response response = client.newCall(request).execute();\n    return response.body().string();\n  }\n\n  public static void main(String[] args) throws Exception {\n    Map<String, String> params = new HashMap<>();\n    params.put(\"from\", \"67:1\");\n    params.put(\"to\", \"67:30\");\n    String data = callApi(params);\n    System.out.println(data);\n  }\n}"
+          },
+          {
+            "lang": "powershell",
+            "label": "PowerShell",
+            "source": "# Find the verses in a range that have a layered translation\n$API_BASE_URL = \"https://apis.quran.foundation/content/api/v4\"\n$ACCESS_TOKEN = \"<YOUR_ACCESS_TOKEN>\"\n$CLIENT_ID = \"<YOUR_CLIENT_ID>\"\n\nfunction Call-Api([hashtable]$params = @{}) {\n  $path = \"/layered_translations/count_within_range\"\n  $url = \"$API_BASE_URL$path\"\n  if ($params.Count -gt 0) {\n    $query = ($params.GetEnumerator() | ForEach-Object {\n      \"$($_.Key)=$([System.Uri]::EscapeDataString([string]$_.Value))\"\n    }) -join \"&\"\n    $url = \"${url}?$query\"\n  }\n  $headers = @{\n    \"x-auth-token\" = $ACCESS_TOKEN\n    \"x-client-id\" = $CLIENT_ID\n  }\n\n  Invoke-RestMethod -Method GET -Uri $url -Headers $headers\n}\n\n# Example usage\n$params = @{ from = \"67:1\"; to = \"67:30\" }\n$data = Call-Api $params\nWrite-Output $data"
+          },
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "# Find the verses in a range that have a layered translation\ncurl -X GET \\\n  'https://apis.quran.foundation/content/api/v4/layered_translations/count_within_range?from=67:1&to=67:30' \\\n  -H 'x-auth-token: <YOUR_ACCESS_TOKEN>' \\\n  -H 'x-client-id: <YOUR_CLIENT_ID>'"
+          },
+          {
+            "lang": "text",
+            "label": "🤖 AI Prompt",
+            "source": "Implement a function to find the verses in a range that have a layered translation using the Quran Foundation API.\n\nEndpoint: GET /layered_translations/count_within_range\nBase URL: https://apis.quran.foundation/content/api/v4\n\nRequired Headers (copy exactly):\n  x-auth-token: <YOUR_ACCESS_TOKEN>\n  x-client-id: <YOUR_CLIENT_ID>\nRequired Query Parameters:\n  from: First verse key of the range in `chapter:verse` form, for example `67:1`.\n  to: Last verse key of the range in `chapter:verse` form, for example `67:30`. Must not come before `from`. The range can cover more than one chapter.\nOptional Query Parameters:\n  resource_id: ID of a layered translation resource, as returned in `resource.id`. When it is sent, `language` does not choose the resource. An ID that matches no available layered translation returns an empty object.\n  language: ISO code of the preferred language, used to choose the resource when `resource_id` is not sent. Defaults to `en`, and an unrecognized code is treated as `en`. A language with no layered translation falls back to English, except Arabic: see `fallback_to_english`.\n  fallback_to_english: Only affects `language=ar`. Send `true` to get the English layered translation when there is no Arabic one. Otherwise the request returns an empty object.\n\nImplementation Requirements:\n1. Build the request URL: {baseUrl}/layered_translations/count_within_range?{queryParams}\n2. Inject both required headers on every request\n3. Handle errors safely:\n   - 401: Token expired → re-request token and retry once\n   - 403: Access denied → check client credentials\n   - 429: Rate limited → implement exponential backoff\n\nAcceptance Checklist:\n- [ ] Function accepts from, to and optional parameters\n- [ ] Headers x-auth-token and x-client-id are sent\n- [ ] 401/403/429 errors are handled gracefully"
+          }
+        ],
+        "x-qf-scopes": {
+          "contractVersion": "content-scopes/v1",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
+          "contractStatus": "approved",
+          "routeId": "content.v4.supplemental.layered_translations.count_within_range",
+          "service": "content",
+          "anyOf": [
+            "content.read",
+            "content",
+            "content.translations.read"
+          ],
+          "legacyAnyOf": [
+            "content.read",
+            "content"
+          ],
+          "granularAnyOf": [
+            "content.translations.read"
           ],
           "deprecatedForNewClients": [
             "content.read",
@@ -25016,7 +25600,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.get-foot-note",
           "service": "content",
@@ -25366,7 +25950,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "quran-reflect.v1.public.PostsController_feed",
           "service": "quran-reflect",
@@ -25471,7 +26055,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "quran-reflect.v1.public.PostsController_findOne",
           "service": "quran-reflect",
@@ -25629,7 +26213,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "quran-reflect.v1.public.PostsController_getUserPost",
           "service": "quran-reflect",
@@ -25791,7 +26375,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "quran-reflect.v1.public.PostsController_getComments",
           "service": "quran-reflect",
@@ -25924,7 +26508,7 @@
         ],
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "quran-reflect.v1.public.PostsController_getAllComment",
           "service": "quran-reflect",
@@ -26078,7 +26662,7 @@
         },
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.chapter-reciter-audio-files",
           "service": "content",
@@ -26429,7 +27013,7 @@
         },
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.chapter-reciter-audio-file",
           "service": "content",
@@ -26769,7 +27353,7 @@
         },
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.verses-by_rub_el_hizb_number-rub-el-hizb",
           "service": "content",
@@ -26978,7 +27562,7 @@
         },
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-rub-el-hizb-translations-rub",
           "service": "content",
@@ -27183,7 +27767,7 @@
         },
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-rub-el-hizb-tafsirs-rub",
           "service": "content",
@@ -27363,7 +27947,7 @@
         },
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-rub-el-hizb-recitation-rub-el-hizb",
           "service": "content",
@@ -27564,7 +28148,7 @@
         },
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.list-ayah-answers",
           "service": "content",
@@ -27691,7 +28275,7 @@
         },
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.get-answer-by-id",
           "service": "content",
@@ -27856,7 +28440,7 @@
         },
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.count-answers-within-range",
           "service": "content",
@@ -28234,7 +28818,7 @@
         },
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.resources-sync",
           "service": "content",
@@ -28784,7 +29368,7 @@
         },
         "x-qf-scopes": {
           "contractVersion": "content-scopes/v1",
-          "contractSha256": "eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e",
+          "contractSha256": "ecf2795d01ef647111cd1b4331edfad3bcb7993c0ebc8af7bb88603351f3e5ed",
           "contractStatus": "approved",
           "routeId": "content.v4.resources-snapshot",
           "service": "content",
@@ -35341,6 +35925,277 @@
           },
           "sub_relation": {
             "$ref": "#/components/schemas/RelatedVerseSubRelation"
+          }
+        }
+      },
+      "LayeredTranslationToken": {
+        "title": "LayeredTranslationToken",
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "description": "One part of a template. A `text` token has `html`; an `alt_group` token has `group_key`.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "text",
+              "alt_group"
+            ]
+          },
+          "html": {
+            "type": "string",
+            "description": "HTML of the text part. Only on `text` tokens. It is a fragment: a tag can open in one token and close in another."
+          },
+          "group_key": {
+            "type": "string",
+            "description": "Key of the group that goes here. Only on `alt_group` tokens."
+          }
+        }
+      },
+      "LayeredTranslationOption": {
+        "title": "LayeredTranslationOption",
+        "type": "object",
+        "required": [
+          "option_key",
+          "position",
+          "collapsed_html",
+          "expanded_html"
+        ],
+        "description": "One wording of a group, for each of the two forms.",
+        "properties": {
+          "option_key": {
+            "type": "string",
+            "description": "Key of the option, unique within its group."
+          },
+          "position": {
+            "type": "integer",
+            "description": "Order of the option in its group."
+          },
+          "collapsed_html": {
+            "type": "string",
+            "description": "HTML to use in the collapsed form."
+          },
+          "expanded_html": {
+            "type": "string",
+            "description": "HTML to use in the expanded form."
+          }
+        }
+      },
+      "LayeredTranslationGroup": {
+        "title": "LayeredTranslationGroup",
+        "type": "object",
+        "required": [
+          "group_key",
+          "position",
+          "default_option_key",
+          "explanation_html",
+          "options"
+        ],
+        "description": "A group of alternative wordings for one place in the translation.",
+        "properties": {
+          "group_key": {
+            "type": "string",
+            "description": "Key of the group, unique within its verse. The templates and tokens refer to it."
+          },
+          "position": {
+            "type": "integer",
+            "description": "Order of the group in the verse."
+          },
+          "default_option_key": {
+            "type": "string",
+            "description": "`option_key` of the option to show until the reader chooses another one."
+          },
+          "explanation_html": {
+            "type": "string",
+            "nullable": true,
+            "description": "HTML explanation of the group. Can be `null` or empty."
+          },
+          "options": {
+            "type": "array",
+            "description": "Options ordered by `position`. A group can have a single option.",
+            "items": {
+              "$ref": "#/components/schemas/LayeredTranslationOption"
+            }
+          }
+        }
+      },
+      "LayeredTranslationByVerseResponse": {
+        "title": "LayeredTranslationByVerseResponse",
+        "type": "object",
+        "required": [
+          "verse",
+          "resource",
+          "collapsed_template",
+          "expanded_template",
+          "collapsed_tokens",
+          "expanded_tokens",
+          "groups",
+          "meta"
+        ],
+        "properties": {
+          "verse": {
+            "type": "object",
+            "required": [
+              "verse_key",
+              "chapter_number",
+              "verse_number"
+            ],
+            "properties": {
+              "verse_key": {
+                "type": "string"
+              },
+              "chapter_number": {
+                "type": "integer"
+              },
+              "verse_number": {
+                "type": "integer"
+              }
+            }
+          },
+          "resource": {
+            "type": "object",
+            "description": "The layered translation resource the text comes from.",
+            "required": [
+              "id",
+              "name",
+              "description",
+              "language"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer",
+                "description": "Resource ID. Send it as `resource_id` to keep using this resource."
+              },
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string",
+                "nullable": true
+              },
+              "language": {
+                "type": "string",
+                "nullable": true,
+                "description": "ISO code of the resource language."
+              }
+            }
+          },
+          "collapsed_template": {
+            "type": "string",
+            "description": "HTML of the collapsed form, with a `{{g:group_key}}` placeholder where a group goes."
+          },
+          "expanded_template": {
+            "type": "string",
+            "description": "HTML of the expanded form, with a `{{g:group_key}}` placeholder where a group goes."
+          },
+          "collapsed_tokens": {
+            "type": "array",
+            "description": "`collapsed_template` split into text and group tokens, in order. Text that is only whitespace has no token.",
+            "items": {
+              "$ref": "#/components/schemas/LayeredTranslationToken"
+            }
+          },
+          "expanded_tokens": {
+            "type": "array",
+            "description": "`expanded_template` split into text and group tokens, in order. Text that is only whitespace has no token.",
+            "items": {
+              "$ref": "#/components/schemas/LayeredTranslationToken"
+            }
+          },
+          "groups": {
+            "type": "array",
+            "description": "Groups ordered by `position`. Empty when the verse has no alternative wordings.",
+            "items": {
+              "$ref": "#/components/schemas/LayeredTranslationGroup"
+            }
+          },
+          "meta": {
+            "type": "object",
+            "required": [
+              "requested_language",
+              "resolved_language",
+              "fallback_used",
+              "generated_at"
+            ],
+            "properties": {
+              "requested_language": {
+                "type": "string",
+                "nullable": true,
+                "description": "ISO code of the requested language, or `en` when `language` was missing or unrecognized."
+              },
+              "resolved_language": {
+                "type": "string",
+                "nullable": true,
+                "description": "ISO code of the language of the returned resource."
+              },
+              "fallback_used": {
+                "type": "boolean",
+                "description": "`true` when English was returned because the requested language has no layered translation."
+              },
+              "generated_at": {
+                "type": "string",
+                "format": "date-time",
+                "description": "When the API generated the response. A cached response keeps its original time."
+              }
+            }
+          }
+        }
+      },
+      "LayeredTranslationCountWithinRangeResponse": {
+        "title": "LayeredTranslationCountWithinRangeResponse",
+        "type": "object",
+        "description": "Map of verse key to `1` for each verse that has a layered translation. Other verses are left out.",
+        "additionalProperties": {
+          "type": "integer"
+        },
+        "example": {
+          "67:1": 1,
+          "67:2": 1
+        }
+      },
+      "LayeredTranslationErrorResponse": {
+        "title": "LayeredTranslationErrorResponse",
+        "type": "object",
+        "required": [
+          "details",
+          "message",
+          "type",
+          "success"
+        ],
+        "description": "Error body as returned through the Quran Foundation gateway. The specific reason is in `details.error`.",
+        "properties": {
+          "details": {
+            "type": "object",
+            "required": [
+              "status",
+              "error"
+            ],
+            "properties": {
+              "status": {
+                "type": "integer",
+                "example": 404
+              },
+              "error": {
+                "type": "string",
+                "description": "What was wrong with the request, or what was not found."
+              }
+            }
+          },
+          "message": {
+            "type": "string",
+            "description": "General message for the status code."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "invalid_request",
+              "not_found"
+            ]
+          },
+          "success": {
+            "type": "boolean",
+            "example": false
           }
         }
       }

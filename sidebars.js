@@ -703,6 +703,11 @@ const buildTutorialsSidebarItems = () => [
   },
   {
     type: "doc",
+    id: "tutorials/layered-translations",
+    label: "Layered Translations",
+  },
+  {
+    type: "doc",
     id: "tutorials/webhooks",
     label: "Webhooks",
   },
