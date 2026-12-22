@@ -22,7 +22,7 @@ The unauthenticated legacy endpoints at `https://api.quran.com/api/v4/...` and `
 Use this page if you previously called the **deprecated** unauthenticated API at `https://api.quran.com/api/v4/...` or `https://api.qurancdn.com/api/v4/...`.
 
 :::tip What changes in this migration
-The main changes are the base URL and authentication model. The endpoints, query parameters, and response shapes remain the same for the covered Content API routes.
+The main changes are the base URL and authentication model. The endpoints, query parameters, and response shapes remain the same for the covered Content API routes. Some resource IDs are different, so check any IDs your app stores. See [Resource IDs](#resource-ids).
 :::
 
 ## What Changes
@@ -33,6 +33,7 @@ The main changes are the base URL and authentication model. The endpoints, query
 | Authentication | None | OAuth2 Client Credentials |
 | Token endpoint | Not used | `{authBaseUrl}/oauth2/token` |
 | Required headers | None | `x-auth-token`, `x-client-id` |
+| Resource IDs | Legacy IDs | Mostly the same, with [some differences](#resource-ids) |
 
 ## Environment URLs
 
