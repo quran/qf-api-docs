@@ -656,6 +656,8 @@ test('the owner assignment rules produced the expected scopes', () => {
       ['/api/v4/audio/surahs', 'content.audio.read'],
       ['/api/v4/audio/surahs/:id', 'content.audio.read'],
       ['/api/v4/hadith_references/by_urn/:urn', 'content.hadith.read'],
+      ['/api/v4/layered_translations/by_verse/:verse_key', 'content.translations.read'],
+      ['/api/v4/layered_translations/count_within_range', 'content.translations.read'],
       ['/api/v4/mushafs', 'content.quran.read'],
       ['/api/v4/related_verses/by_key/:verse_key', 'content.quran.read'],
       ['/api/v4/related_verses/by_key/:verse_key/grouped', 'content.quran.read'],

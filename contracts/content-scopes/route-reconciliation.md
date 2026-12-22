@@ -1,11 +1,12 @@
 # Route reconciliation — Content API v4 vs contract v1
 
 Disposition for every difference between the live Rails v4 route surface and the original
-90 spreadsheet-derived content operations. The current `v1.json` contains **111 operations**:
-**106 content-service operations** (90 spreadsheet-derived plus 16 owner-assigned) and five
+90 spreadsheet-derived content operations. The current `v1.json` contains **113 operations**:
+**108 content-service operations** (90 spreadsheet-derived plus 18 owner-assigned) and five
 public QuranReflect operations. The historical comparison below explains the assignments and
-leaves **16 Rails routes outside the current contract**, not 27. Five routes added to Rails after
-that comparison, the related verses aliases, are recorded in section 3e. Required by [Appendix A3](https://app.notion.com/p/3d6ffb02507a81b2b0abf6a252383ce5)
+leaves **16 Rails routes outside the current contract**, not 27. Seven routes added to
+Rails after that comparison are recorded in sections 3e (related verses) and 3f (layered
+translations). Required by [Appendix A3](https://app.notion.com/p/3d6ffb02507a81b2b0abf6a252383ce5)
 and work packages T00, T01 and T04.
 
 **Sources**
@@ -200,6 +201,31 @@ block-level date is that of the 10 September instruction), and the `openApiPath`
 `operationId` of its operation in `openAPI/content/v4.json`. They behave like every other
 owner-assigned operation: the legacy alternatives stay accepted and the quota buckets stay frozen
 to the pre-migration set.
+
+### 3f. Layered translations, added after the comparison (2 routes)
+
+| Route | Served by |
+| --- | --- |
+| `/api/v4/layered_translations/by_verse/:verse_key` | `Api::V4::LayeredTranslationsController#by_verse` |
+| `/api/v4/layered_translations/count_within_range` | `#count_within_range` |
+
+These are new v4 routes in `quran/quran.com-api`. Like the section 3c routes, they are
+content-service GETs that existing clients reach through the `GET /content/*` wildcard, and no
+spreadsheet row covers them.
+
+**Disposition: both reconciled into the contract as `content.translations.read`.**
+
+The section 3c rule "the word `translations` present" covers them: the word appears inside the path
+segment `layered_translations`, matched in the same way as `resources/word_by_word_translations`.
+The responses carry translation text and verse keys, and their footnotes are read from
+`/api/v4/foot_notes/:id`, which has the same scope. The entries need no new reading, so they carry
+the block-level date of the 10 September 2026 instruction that set the rule, although the routes
+are newer than that instruction. A later instruction for these routes would be recorded on each
+entry, as in section 3e, and would change the contract hash.
+
+The routes are available in production only, which is also the only environment the contract lists
+for them. They behave like every other owner-assigned operation: the legacy alternatives stay
+accepted and the quota buckets stay frozen to the pre-migration set.
 
 ## 4. Response boundaries (D4)
 

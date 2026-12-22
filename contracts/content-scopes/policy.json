@@ -60,7 +60,7 @@
       "which existing clients can call today through the gateway's `GET /content/*` wildcard.",
       "Without an entry here they would keep working for legacy clients and be refused for a",
       "granular-only client issued under D5, which would narrow access by omission rather than by",
-      "review. See route-reconciliation.md sections 3b, 3c and 3e.",
+      "review. See route-reconciliation.md sections 3b, 3c, 3e and 3f.",
       "",
       "These are NOT sheet-derived, so they carry no sourceRows. Their scope assignments are an",
       "owner instruction recorded on 10 September 2026, applying these rules to the route path:",
@@ -88,6 +88,11 @@
       "2026, assigned them Quran Scope: the word verses appears in the path segment",
       "`related_verses`, read the same way as the two cases above. Each of those entries carries",
       "its own assignmentDate and assignmentSource, which override the block-level values.",
+      "",
+      "The two /layered_translations routes were added to the Content API v4 after both",
+      "instructions. The `translations present` rule above already covers them, matched on the word",
+      "as for /resources/word_by_word_translations, so they need no new reading and no later",
+      "instruction is recorded: they carry the block-level date, which is the date of the rule.",
       "",
       "Every entry is additive in exactly the same way as a sheet-derived operation: the legacy",
       "alternatives stay accepted and the quota buckets stay frozen to the pre-migration set."
@@ -216,6 +221,20 @@
         "assignmentSource": "owner instruction",
         "openApiPath": "/related_verses/relations/{id}/{sub_relation_id}",
         "operationId": "get-related-verse-sub-relation"
+      },
+      {
+        "gatewayPath": "/api/v4/layered_translations/by_verse/:verse_key",
+        "label": "Translation Scope",
+        "rule": "the word translations present in the path segment layered_translations",
+        "openApiPath": "/layered_translations/by_verse/{verse_key}",
+        "operationId": "get-layered-translation-by-verse"
+      },
+      {
+        "gatewayPath": "/api/v4/layered_translations/count_within_range",
+        "label": "Translation Scope",
+        "rule": "the word translations present in the path segment layered_translations",
+        "openApiPath": "/layered_translations/count_within_range",
+        "operationId": "count-layered-translations-within-range"
       }
     ],
     "deliberatelyUnassigned": [

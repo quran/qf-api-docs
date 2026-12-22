@@ -471,6 +471,7 @@ This limitation applies to Quran content in the Content API, not to User-related
 - [Getting Started with Data Sync](https://api-docs.quran.foundation/docs/tutorials/sync/getting-started/)
 - [Handling Sync Conflicts](https://api-docs.quran.foundation/docs/tutorials/sync/handling-conflicts/)
 - [iOS](https://api-docs.quran.foundation/docs/tutorials/oidc/mobile-apps/iOS/)
+- [Layered Translations](https://api-docs.quran.foundation/docs/tutorials/layered-translations/)
 - [Mobile App Sign-in](https://api-docs.quran.foundation/docs/tutorials/oidc/mobile-apps/)
 - [Offline Content Cache Patterns](https://api-docs.quran.foundation/docs/tutorials/content-sync/offline-cache-patterns/)
 - [Offline-First Architecture Patterns](https://api-docs.quran.foundation/docs/tutorials/sync/offline-first-patterns/)

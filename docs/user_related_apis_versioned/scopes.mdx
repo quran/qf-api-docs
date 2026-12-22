@@ -59,7 +59,7 @@ client holds depends on when and how it was set up: see
 | Scope                       | Reads                                                                   |
 | --------------------------- | ----------------------------------------------------------------------- |
 | `content.quran.read`        | Chapters, structure, pages, verses and scripts                          |
-| `content.translations.read` | Translation catalogs, information, verse translations and footnotes     |
+| `content.translations.read` | Translation catalogs, information, verse translations, layered translations and footnotes |
 | `content.tafsirs.read`      | Tafsir catalogs, information and text                                   |
 | `content.audio.read`        | Reciters, recitations, audio files, timing and lookup, recitation styles |
 | `content.hadith.read`       | Hadith references, text and range counts                                |
@@ -98,6 +98,14 @@ accepts is granular, the API returns `403`. A backend that signs users in and re
 granular scopes therefore requests a separate application token with `client_credentials` for the
 Content calls, and uses the user's token for User APIs. A user token that carries `content` keeps
 working as it does today.
+
+The [layered translation endpoints](/docs/tutorials/layered-translations) use
+`content.translations.read`, like the other translation endpoints.
+
+:::note Production only
+The layered translation endpoints are available in production only. They are not available in the prelive
+environment.
+:::
 
 The Qira'at endpoints are not part of this split. They keep their own `qiraat.read` scope (see
 [Qira'at](#qiraat)), and none of the nine scopes authorizes them.
