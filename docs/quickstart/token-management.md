@@ -48,7 +48,7 @@ return the new token
 
 This keeps your integration fast and avoids unnecessary token requests.
 
-The examples request `content.quran.read`, the [granular Content scope](/docs/user_related_apis_versioned/scopes#granular-content-scopes) a new Backend/server app requests for `/chapters`. Put the scopes your client's approved permissions list, space-separated, in the `scope` field; credentials that hold `content` request `content`. A cached token only carries the scopes it was requested with.
+The examples request three [granular Content scopes](/docs/user_related_apis_versioned/scopes#granular-content-scopes). In `scope`, list every Content scope your app uses, separated by spaces, and only scopes your app holds: one it does not hold makes the token request fail with `invalid_scope`. If your credentials hold `content`, request `content` instead. A cached token only carries the scopes it was requested with.
 
 <details>
 <summary><b>Expand for Python and Node.js cache examples</b></summary>
@@ -110,7 +110,7 @@ class QfTokenCache:
                 headers={"Content-Type": "application/x-www-form-urlencoded"},
                 data={
                     "grant_type": "client_credentials",
-                    "scope": "content.quran.read",
+                    "scope": "content.quran.read content.translations.read content.audio.read",
                 },
                 timeout=30,
             )
@@ -161,7 +161,7 @@ async function fetchToken() {
     },
     body: new URLSearchParams({
       grant_type: "client_credentials",
-      scope: "content.quran.read",
+      scope: "content.quran.read content.translations.read content.audio.read",
     }),
   });
 

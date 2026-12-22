@@ -154,7 +154,7 @@ Migrate an existing deprecated api.quran.com or api.qurancdn.com Content API int
 
 Requirements
 - Replace the deprecated api.quran.com or api.qurancdn.com base URL with https://apis-prelive.quran.foundation (testing) or https://apis.quran.foundation (production).
-- Add backend-only OAuth2 Client Credentials token retrieval with the Content scopes the client's approved permissions list, space-separated. A new Backend/server app holds granular Content scopes (for example content.quran.read); credentials that hold content request scope=content.
+- Add backend-only OAuth2 Client Credentials token retrieval with the Content scopes the client's approved permissions list, space-separated. A new Backend/server app holds granular Content scopes (for example content.quran.read content.translations.read content.audio.read); credentials that hold content request scope=content.
 - Add x-auth-token and x-client-id to every Content API request.
 - Preserve existing endpoint paths, query parameters, and response handling where the API contract is unchanged.
 - Verify the migration with GET /content/api/v4/chapters.
