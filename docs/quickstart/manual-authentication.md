@@ -53,7 +53,7 @@ Request the Content scopes listed in your app's approved permissions in [Develop
 - A new **Backend/server app** without the Client Credentials grant gets no Content scope, like a frontend app. Add the grant, or call Content through a backend app that has it.
 - A new **Frontend or mobile app** gets no Content scope. It calls your own backend, which holds a Backend/server app's credentials, for Content.
 
-The examples below request `content.quran.read`, the scope `/chapters` needs. If your credentials hold `content`, send `scope=content` instead. See [granular content scopes](/docs/user_related_apis_versioned/scopes#granular-content-scopes).
+The token request examples below request three of these scopes. If your credentials hold `content`, send `scope=content` instead. See [granular content scopes](/docs/user_related_apis_versioned/scopes#granular-content-scopes).
 :::
 
 Request details:
@@ -62,15 +62,18 @@ Request details:
 - URL: `{authBaseUrl}/oauth2/token`
 - Auth: HTTP Basic with `client_id:client_secret`
 - Content-Type: `application/x-www-form-urlencoded`
-- Body: `grant_type=client_credentials&scope=content.quran.read` (or `scope=content` for credentials that hold `content`)
+- Body: `grant_type=client_credentials&scope=content.quran.read%20content.translations.read%20content.audio.read` (or `scope=content` for credentials that hold `content`)
 
 ```bash
 curl --request POST \
   --url https://prelive-oauth2.quran.foundation/oauth2/token \
   --user 'YOUR_CLIENT_ID:YOUR_CLIENT_SECRET' \
   --header 'Content-Type: application/x-www-form-urlencoded' \
-  --data 'grant_type=client_credentials&scope=content.quran.read'
+  --data 'grant_type=client_credentials' \
+  --data-urlencode 'scope=content.quran.read content.translations.read content.audio.read'
 ```
+
+In `scope`, list every Content scope your app uses, separated by spaces, and only scopes your app holds: one it does not hold makes the token request fail with `invalid_scope`. If your credentials hold `content`, send `scope=content` instead.
 
 <details>
 <summary><b>Expand for Python and Node.js token request examples</b></summary>
@@ -105,7 +108,7 @@ response = requests.post(
     headers={"Content-Type": "application/x-www-form-urlencoded"},
     data={
         "grant_type": "client_credentials",
-        "scope": "content.quran.read",
+        "scope": "content.quran.read content.translations.read content.audio.read",
     },
     timeout=30,
 )
@@ -145,7 +148,7 @@ async function getToken() {
     },
     body: new URLSearchParams({
       grant_type: "client_credentials",
-      scope: "content.quran.read",
+      scope: "content.quran.read content.translations.read content.audio.read",
     }),
   });
 
@@ -184,7 +187,10 @@ credentials = base64.b64encode(
 request = urllib.request.Request(
     "https://prelive-oauth2.quran.foundation/oauth2/token",
     data=urllib.parse.urlencode(
-        {"grant_type": "client_credentials", "scope": "content.quran.read"}
+        {
+            "grant_type": "client_credentials",
+            "scope": "content.quran.read content.translations.read content.audio.read",
+        }
     ).encode(),
     headers={
         "Authorization": f"Basic {credentials}",
@@ -204,7 +210,7 @@ with urllib.request.urlopen(request, timeout=30) as response:
   "access_token": "YOUR_ACCESS_TOKEN",
   "token_type": "bearer",
   "expires_in": 3600,
-  "scope": "content.quran.read"
+  "scope": "content.quran.read content.translations.read content.audio.read"
 }
 ```
 
@@ -236,7 +242,7 @@ Implement Quran Foundation Content API token retrieval on the backend.
 Requirements
 - Read QF_CLIENT_ID, QF_CLIENT_SECRET, and QF_ENV from environment variables.
 - Use prelive -> https://prelive-oauth2.quran.foundation and production -> https://oauth2.quran.foundation.
-- Request POST /oauth2/token with HTTP Basic auth, grant_type=client_credentials, and the Content scopes the client's approved permissions list, space-separated. A new Backend/server app holds granular Content scopes (for example content.quran.read for /chapters); credentials that hold content request scope=content.
+- Request POST /oauth2/token with HTTP Basic auth, grant_type=client_credentials, and the Content scopes the client's approved permissions list, space-separated. A new Backend/server app holds granular Content scopes (for example content.quran.read content.translations.read content.audio.read); credentials that hold content request scope=content.
 - Return access_token and expires_in from the token response.
 - Do not expose client_secret to browser or mobile code.
 

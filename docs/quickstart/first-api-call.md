@@ -135,7 +135,7 @@ Check the HTTP status before trusting the response body. Content API error respo
 | --- | --- | --- |
 | `400` or `422` | Missing headers, invalid query parameters, or validation failure | Fix the request before retrying. |
 | `401` | The access token is missing, expired, or invalid | Clear the cached token, request a new Client Credentials token, and retry once. |
-| `403` | Wrong client, wrong environment, or missing scope/permission | Confirm `x-client-id`, token environment, and that the token was requested with the [granular Content scope](/docs/user_related_apis_versioned/scopes#granular-content-scopes) this endpoint needs (a new Backend/server app, for example `content.quran.read` for `/chapters`) or with `scope=content` (credentials that hold `content`). Do not retry in a loop. |
+| `403` | Wrong client, wrong environment, or missing scope/permission | Confirm `x-client-id`, token environment, and that the token was requested with the [granular Content scope](/docs/user_related_apis_versioned/scopes#granular-content-scopes) this endpoint needs (a new Backend/server app, for example `content.quran.read` for `/chapters`) or with `scope=content` (credentials that hold `content`). `insufficient_scope` while your app holds the permission usually means the token was requested without that scope: add it to `scope` and request a new token. Do not retry in a loop. |
 | `429` | Rate limit exceeded | Back off and retry later. Prefer exponential backoff with jitter. |
 | `500`, `502`, `503`, `504` | Temporary server or upstream failure | Retry with bounded backoff, then surface a temporary failure. |
 

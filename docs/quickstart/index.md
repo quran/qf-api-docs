@@ -32,7 +32,7 @@ Request the Content scopes listed in your app's approved permissions in [Develop
 - A new **Backend/server app** without the Client Credentials grant gets no Content scope, like a frontend app. Add the grant, or call Content through a backend app that has it.
 - A new **Frontend or mobile app** gets no Content scope. It calls your own backend, which holds a Backend/server app's credentials, for Content.
 
-The examples below request `content.quran.read`, the scope `/chapters` needs. If your credentials hold `content`, send `scope=content` instead. See [granular content scopes](/docs/user_related_apis_versioned/scopes#granular-content-scopes).
+The token request examples below request three of these scopes. If your credentials hold `content`, send `scope=content` instead. See [granular content scopes](/docs/user_related_apis_versioned/scopes#granular-content-scopes).
 :::
 
 :::info Quick Summary
@@ -110,10 +110,13 @@ curl --request POST \
   --url https://prelive-oauth2.quran.foundation/oauth2/token \
   --user 'YOUR_CLIENT_ID:YOUR_CLIENT_SECRET' \
   --header 'Content-Type: application/x-www-form-urlencoded' \
-  --data 'grant_type=client_credentials&scope=content.quran.read'
+  --data 'grant_type=client_credentials' \
+  --data-urlencode 'scope=content.quran.read content.translations.read content.audio.read'
 ```
 
-If your credentials hold `content`, send `scope=content` instead. Take the returned `access_token` and call the API with both required headers:
+In `scope`, list every Content scope your app uses, separated by spaces, and only scopes your app holds: one it does not hold makes the token request fail with `invalid_scope`. If your credentials hold `content`, send `scope=content` instead.
+
+Take the returned `access_token` and call the API with both required headers:
 
 ```bash
 curl --request GET \
