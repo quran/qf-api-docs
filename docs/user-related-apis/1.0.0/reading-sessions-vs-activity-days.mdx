@@ -12,6 +12,8 @@ Reading Sessions answer: **where should this user resume reading?**
 
 Use them for "Continue reading" and "Recently read" UX. They store the latest Surah/Ayah location and recent reading history, not daily progress totals. The backend updates the most recent session when it was touched within the last 20 minutes; otherwise, it creates a new session.
 
+In the `POST /v1/reading-sessions` body, send only the fields listed in the endpoint docs: any unknown field makes the request fail with `422`.
+
 ## Activity Days
 
 Activity Days answer: **what reading progress should count for this day?**
