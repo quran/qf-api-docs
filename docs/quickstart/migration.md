@@ -48,7 +48,8 @@ The main changes are the base URL and authentication model. The endpoints, query
 3. Add OAuth2 Client Credentials token retrieval with the Content scopes your app holds. A new Backend/server app holds [granular Content scopes](/docs/user_related_apis_versioned/scopes#granular-content-scopes) and requests the ones it calls (for example `content.quran.read`); existing credentials keep `content` and request `scope=content`.
 4. Cache the token and re-request it before expiry.
 5. Add `x-auth-token` and `x-client-id` to every Content API request.
-6. Verify the migration with `GET /content/api/v4/chapters`.
+6. Check any reciter, translation, or other resource IDs your app stores. See [Resource IDs](#resource-ids).
+7. Verify the migration with `GET /content/api/v4/chapters`.
 
 ## Before and After Example
 
@@ -134,6 +135,22 @@ async function fetchChapters() {
 
 </details>
 
+## Resource IDs
+
+Most resource IDs are the same on both APIs, but some legacy IDs are not available in the Content APIs. If your app stores or hardcodes IDs, compare them with the matching Content API list before you switch:
+
+- **Chapter audio** (`/chapter_recitations/...`): [chapter reciters](/docs/content_apis_versioned/chapter-reciters)
+- **Ayah-by-ayah audio** (`/recitations/...`, `/quran/recitations/...`, and the `audio` query parameter): [recitations](/docs/content_apis_versioned/recitations)
+- **Text**: [translations](/docs/content_apis_versioned/translations) and [tafsirs](/docs/content_apis_versioned/tafsirs)
+
+Chapter reciter IDs and ayah-by-ayah recitation IDs are separate lists and are not interchangeable.
+
+Do not rely on the status code to find unavailable IDs. Some endpoints return `404`, but others return `200` with empty or missing content, such as `/quran/translations/{id}` and the `translations`, `tafsirs`, and `audio` query parameters on verse endpoints.
+
+For example, Yasser ad-Dussary's chapter recitation is ID `97` on the legacy API and ID `174` in the Production Content API. Replace `/chapter_recitations/97/1` with `/chapter_recitations/174/1`. The two IDs use different audio files, so fetch timestamps, segments, and downloaded audio again for `174` instead of reusing what you saved for `97`.
+
+Compare against Production. Pre-live lists fewer resources, so an ID that is missing there may still be available in Production.
+
 ## Compatibility Notes
 
 - Tokens are environment-specific. Do not use prelive tokens against production or the reverse.
@@ -157,6 +174,8 @@ Requirements
 - Add backend-only OAuth2 Client Credentials token retrieval with the Content scopes the client's approved permissions list, space-separated. A new Backend/server app holds granular Content scopes (for example content.quran.read content.translations.read content.audio.read); credentials that hold content request scope=content.
 - Add x-auth-token and x-client-id to every Content API request.
 - Preserve existing endpoint paths, query parameters, and response handling where the API contract is unchanged.
+- Check stored or hardcoded resource IDs against the matching Production Content API list: /resources/chapter_reciters for chapter audio, /resources/recitations for ayah-by-ayah audio, /resources/translations, and /resources/tafsirs. Do not mix the two audio ID types. Unavailable IDs can return 404 or 200 with empty content.
+- Replace chapter reciter 97 (Yasser ad-Dussary) with 174 in Production, and fetch its timestamps, segments, and audio again because the files differ.
 - Verify the migration with GET /content/api/v4/chapters.
 
 Documentation to follow
