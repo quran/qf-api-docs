@@ -213,15 +213,15 @@ These are new v4 routes in `quran/quran.com-api`. Like the section 3c routes, th
 content-service GETs that existing clients reach through the `GET /content/*` wildcard, and no
 spreadsheet row covers them.
 
-**Disposition: both reconciled into the contract as `content.translations.read`.**
+**Disposition: RESOLVED. Both reconciled into the contract as `content.translations.read`.**
 
-The section 3c rule "the word `translations` present" covers them: the word appears inside the path
-segment `layered_translations`, matched in the same way as `resources/word_by_word_translations`.
+Owner instruction, 22 December 2026: both routes use the existing `content.translations.read` scope,
+with no new scope. This agrees with the section 3c rule "the word `translations` present": the word
+appears inside the path segment `layered_translations`, matched in the same way as
+`resources/word_by_word_translations`.
 The responses carry translation text and verse keys, and their footnotes are read from
-`/api/v4/foot_notes/:id`, which has the same scope. The entries need no new reading, so they carry
-the block-level date of the 10 September 2026 instruction that set the rule, although the routes
-are newer than that instruction. A later instruction for these routes would be recorded on each
-entry, as in section 3e, and would change the contract hash.
+`/api/v4/foot_notes/:id`, which has the same scope. As in section 3e, each entry in `policy.json`
+records the rule and its own `assignmentDate` and `assignmentSource`.
 
 The routes are available in production only, which is also the only environment the contract lists
 for them. They behave like every other owner-assigned operation: the legacy alternatives stay

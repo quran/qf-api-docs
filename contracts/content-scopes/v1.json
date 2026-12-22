@@ -11,7 +11,7 @@
     },
     "policy": {
       "path": "contracts/content-scopes/policy.json",
-      "sha256": "e7d5221faa01f94e8bcb2fe2d506c953b237784d8605984685a1f864349b27ff"
+      "sha256": "f2b321474c2f4700dd5467ccde2affd80ef57a6ceb2dacbeec80f81b8d4c230a"
     }
   },
   "responseBoundary": {
@@ -922,14 +922,18 @@
         "granularAnyOf": [
           "content.translations.read"
         ],
-        "rule": "the word translations present in the path segment layered_translations"
+        "rule": "the word translations present in the path segment layered_translations",
+        "assignmentDate": "2026-12-22",
+        "assignmentSource": "owner instruction"
       },
       {
         "gatewayPath": "/api/v4/layered_translations/count_within_range",
         "granularAnyOf": [
           "content.translations.read"
         ],
-        "rule": "the word translations present in the path segment layered_translations"
+        "rule": "the word translations present in the path segment layered_translations",
+        "assignmentDate": "2026-12-22",
+        "assignmentSource": "owner instruction"
       },
       {
         "gatewayPath": "/api/v4/mushafs",
@@ -5862,7 +5866,7 @@
       ],
       "sourceRows": [],
       "assignmentRule": "the word translations present in the path segment layered_translations",
-      "assignmentDate": "2026-09-10",
+      "assignmentDate": "2026-12-22",
       "assignmentSource": "owner instruction",
       "sheetLabel": "Translation Scope",
       "sheetLabelOriginal": null,
@@ -5908,7 +5912,7 @@
       "pathParams": [],
       "sourceRows": [],
       "assignmentRule": "the word translations present in the path segment layered_translations",
-      "assignmentDate": "2026-09-10",
+      "assignmentDate": "2026-12-22",
       "assignmentSource": "owner instruction",
       "sheetLabel": "Translation Scope",
       "sheetLabelOriginal": null,
