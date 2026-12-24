@@ -18,7 +18,9 @@ Yes. Our APIs are free to use. We do not charge per-request, subscription, or us
 
 ### Are there rate limits?
 
-We do not currently enforce fixed rate limits. If the API responds with HTTP `429 Too Many Requests`, back off: honor the `Retry-After` header when it is present, otherwise retry with exponential backoff and jitter, and avoid tight retry loops. Caching responses within the storage limits and using [Content Sync](/docs/tutorials/content-sync/getting-started) for offline copies also reduces request volume. Limits may be introduced in the future, and the [Developer Terms](/legal/developer-terms) prohibit exceeding published limits or circumventing technical restrictions.
+Yes. Stay below 300 requests per minute from each IP address, across all our APIs together, and spread them evenly. A backend shares this limit across all its users, and refused requests count too.
+
+If you get HTTP `429 Too Many Requests`, pause all requests, wait for the time in the `Retry-After` header, or 2 minutes if there is no such header, and then continue more slowly. [Rate Limits](/docs/quickstart/rate-limits) explains what is counted and how to stay under the limit. The [Developer Terms](/legal/developer-terms) prohibit exceeding published limits or circumventing technical restrictions.
 
 ### What is the difference between Content APIs and User-related APIs?
 

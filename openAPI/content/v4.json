@@ -35496,7 +35496,7 @@
         }
       },
       "rateLimitExceeded": {
-        "description": "Rate-limit exceeded",
+        "description": "Too many requests from your IP address. See [Rate Limits](/docs/quickstart/rate-limits).",
         "content": {
           "application/json": {
             "schema": {

@@ -136,7 +136,7 @@ Check the HTTP status before trusting the response body. Content API error respo
 | `400` or `422` | Missing headers, invalid query parameters, or validation failure | Fix the request before retrying. |
 | `401` | The access token is missing, expired, or invalid | Clear the cached token, request a new Client Credentials token, and retry once. |
 | `403` | Wrong client, wrong environment, or missing scope/permission | Confirm `x-client-id`, token environment, and that the token was requested with the [granular Content scope](/docs/user_related_apis_versioned/scopes#granular-content-scopes) this endpoint needs (a new Backend/server app, for example `content.quran.read` for `/chapters`) or with `scope=content` (credentials that hold `content`). `insufficient_scope` while your app holds the permission usually means the token was requested without that scope: add it to `scope` and request a new token. Do not retry in a loop. |
-| `429` | Rate limit exceeded | Back off and retry later. Prefer exponential backoff with jitter. |
+| `429` | Too many requests from your IP address | Pause all requests and wait for the time in `Retry-After`, or 2 minutes if that header is missing. Refused requests count too. See [Rate Limits](/docs/quickstart/rate-limits). |
 | `500`, `502`, `503`, `504` | Temporary server or upstream failure | Retry with bounded backoff, then surface a temporary failure. |
 
 :::note HTTP 403 with `error code: 1010`
@@ -184,7 +184,8 @@ Requirements
 - Handle non-2xx responses safely:
   - 401: clear cached token, re-request a Client Credentials token, and retry once.
   - 403: check client credentials, environment, and that the token carries the granular Content scope the endpoint needs (new Backend/server apps) or content (credentials that hold content).
-  - 429 and 5xx: retry only with bounded backoff.
+  - 429: pause all requests for the Retry-After time, or 2 minutes if that header is missing, then stay below 300 requests per minute from each IP address, evenly spread.
+  - 5xx: retry only with bounded backoff.
   - 400/422: surface a request validation error instead of retrying blindly.
 - Expose a backend route or service method that returns the chapters response without leaking credentials to the frontend.
 - Verify success by checking that the response contains a chapters array.
@@ -192,6 +193,7 @@ Requirements
 Documentation to follow
 - First API call: https://api-docs.quran.foundation/docs/quickstart/first-api-call
 - Token management: https://api-docs.quran.foundation/docs/quickstart/token-management
+- Rate limits: https://api-docs.quran.foundation/docs/quickstart/rate-limits
 - Content API reference: https://api-docs.quran.foundation/docs/category/content-apis
 ```
 
