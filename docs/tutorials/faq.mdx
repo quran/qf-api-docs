@@ -215,6 +215,8 @@ These conditions cover device copies only. Do not keep recording files on your o
 
 Chapter recitation `segments` (`[word_index, start_ms, end_ms]`), from [`/chapter_recitations/{reciter_id}/{chapter_number}?segments=true`](/docs/content_apis_versioned/chapter-reciter-audio-file) or Content Sync, follow the audio in playback order. When a reciter repeats a phrase, the repeated words appear again with later times, so a word index can appear more than once or be lower than the one before it. Do not assume word indexes only increase. To highlight the word being recited, use the last segment whose `start_ms` is at or before the current playback time, so short gaps between words keep the previous word highlighted.
 
+Ayah-by-ayah recitations use a different `segments` format. See [Ayah word timings](/docs/api/field-reference#ayah-word-timings).
+
 ### Which audio sites are operated by Quran Foundation?
 
 Among the audio and data sites developers commonly ask about, [QuranicAudio](https://quranicaudio.com/) and [EveryAyah](https://everyayah.com/) are operated by Quran Foundation. AlAdhan, Al Quran Cloud, and QUL are independent services, and their own terms apply.
