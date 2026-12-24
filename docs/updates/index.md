@@ -7,6 +7,10 @@ displayed_sidebar: APIsSidebar
 
 # 📢 Recent API Updates
 
+## Upcoming QuranReflect reactions
+
+reactions lists only positive counts. Missing types mean zero. likesCount equals reactionsCount. myReaction is null for app credentials and isLiked is user-bound only. GET /quran-reflect/v1/posts/reaction-types returns all six types. Use a user token with `post.like` to toggle a reaction. Check the current state before retrying. Listing reactors now requires a user token and returns at most 20 per page.
+
 ## 2026-12-21: Rate Limit on Production APIs
 
 Our production APIs now refuse requests above a rate limit with HTTP `429 Too Many Requests`. Stay below 300 requests per minute from each IP address, across all our APIs together, and spread them evenly. A backend shares this limit across all its users. See [Rate Limits](/docs/quickstart/rate-limits) for what is counted, how to retry, and how to stay under the limit.
