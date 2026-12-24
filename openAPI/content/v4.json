@@ -35502,8 +35502,8 @@
               "$ref": "#/components/schemas/forbiddenResponse"
             },
             "example": {
-              "message": "The server understood the request, but refuses to authorize it",
-              "type": "forbidden",
+              "message": "The access token does not have the required scopes",
+              "type": "insufficient_scope",
               "success": false
             }
           }
