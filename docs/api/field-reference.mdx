@@ -17,7 +17,7 @@ These fields can be used in the `fields` query parameter:
 | `text_imlaei` | Word text in simple/Imlaei script |
 | `text_uthmani` | Word text in Uthmanic script |
 | `text_uthmani_simple` | — |
-| `text_uthmani_tajweed` | — |
+| `text_uthmani_tajweed` | Verse text in Uthmani script with Tajweed rules marked by `<tajweed class=...>` tags and the verse number in `<span class=end>`. See [Tajweed markup classes](/docs/tutorials/fonts/font-rendering#tajweed-markup-classes) |
 | `text_qpc_hafs` | — |
 | `qpc_uthmani_hafs` | # deprecated alias of text_qpc_hafs |
 | `text_qpc_nastaleeq_hafs` | — |
@@ -49,7 +49,7 @@ These fields can be used in the `word_fields` query parameter:
 | `text_imlaei_simple` | — |
 | `text_imlaei` | Word text in simple/Imlaei script |
 | `text_uthmani_simple` | — |
-| `text_uthmani_tajweed` | — |
+| `text_uthmani_tajweed` | Word text in Uthmani script with Tajweed rules marked by `<rule class=...>` tags. See [Tajweed markup classes](/docs/tutorials/fonts/font-rendering#tajweed-markup-classes) |
 | `text_qpc_hafs` | — |
 | `verse_key` | Verse key (e.g., 2:255) |
 | `location` | Position of word in the verse |
@@ -104,3 +104,27 @@ These fields can be used in the `tafsir_fields` query parameter:
 | `language_id` | Language ID |
 | `id` | ID of the tafsir |
 
+## 📒 Ayah Recitation Audio Fields (`fields`) {#ayah-recitation-audio-fields}
+
+Request these fields with the `fields` query parameter on `/recitations/{recitation_id}/...` and `/quran/recitations/{recitation_id}`. The `audio_file` records in Content Sync `recitations:<id>` also include them. Verse endpoints return the same `segments` when you use the `audio` parameter.
+
+| Field | Description |
+|-------|-------------|
+| `duration` | Length of the ayah's audio file, in whole seconds |
+| `segments` | Word timings, as a list of `[from, to, start_ms, end_ms]` entries. See [Ayah word timings](#ayah-word-timings) |
+
+### Ayah word timings {#ayah-word-timings}
+
+For example, `[[0, 1, 60, 610], [1, 2, 620, 1310]]` gives the timings of the first two words.
+
+- `from` is the first word of the entry, counted from 0.
+- `to` is exclusive: it is the index after the last word of the entry. For a single word, `to` equals the word's `position`, which counts from 1.
+- One entry can cover several words. `[1, 4, 740, 3082]` covers the second, third, and fourth words.
+- `start_ms` and `end_ms` are milliseconds from the start of that ayah's own audio file.
+- Some recitations return the numbers as strings, such as `["0", "1", "380", "730"]`. Convert them to numbers before you use them.
+
+[Chapter recitation](/docs/content_apis_versioned/chapter-reciter-audio-file) segments use a different format: `[word, start_ms, end_ms]`, with the word counted from 1 and times from the start of the surah's audio file. Do not mix the two formats.
+
+These timings are machine-generated. Check the timings of each ayah in your app, and play the ayah without highlighting when they do not fit its words or its audio.
+
+**Credit:** the ayah word timings of recitations 1 to 12 come from [quran-align](https://github.com/cpfair/quran-align), © 2016 Collin Fair, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes were made: Quran Foundation corrected some timings.
