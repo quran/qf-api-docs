@@ -297,6 +297,30 @@ string, not the chapter or edition ID). `ROW_CREATE` and `ROW_UPDATE` carry
 the complete row in `data`. On `ROW_DELETE`, remove it by key and recompute
 coverage from the remaining rows.
 
+### Ayah Recitation Records
+
+In a `recitations:<id>` snapshot, each `audio_file` record is one ayah. Its
+`duration` is in whole seconds, and its `segments` entries are
+`[from, to, start_ms, end_ms]`, with times from the start of that ayah's own
+audio file. For example, this is ayah 1:1 of recitation `7`, with some fields
+left out:
+
+```json
+{
+  "record_type": "audio_file",
+  "id": 37417,
+  "recitation_id": 7,
+  "verse_key": "1:1",
+  "url": "Alafasy/mp3/001001.mp3",
+  "duration": 6,
+  "segments": [[0, 1, 60, 610], [1, 2, 620, 1310], [2, 3, 1320, 2450], [3, 4, 2460, 5970]]
+}
+```
+
+This is not the format of the `audio_segment` records below. See
+[Ayah word timings](/docs/api/field-reference#ayah-word-timings) for how to read
+the entries, how to use them safely, and the credit for this data.
+
 ### Chapter Recitation Records
 
 Chapter-recitation snapshots use the same envelope as other snapshots. Their
