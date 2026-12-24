@@ -419,6 +419,8 @@ stateDiagram-v2
 
 ## Error Recovery
 
+Read the error code from `details.error.code` in the response body.
+
 | Error code                 | Meaning                                                   | Client recovery                                                   |
 | -------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------- |
 | `resync_required`          | No token was sent, or the token or cursor cannot be used. | Discard any local token, then call with `bootstrap=true`.         |

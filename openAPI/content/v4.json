@@ -28158,19 +28158,29 @@
                   "missing_token": {
                     "summary": "First sync without bootstrap=true",
                     "value": {
-                      "error": {
-                        "code": "resync_required",
-                        "message": "No sync_token was sent. For the first sync, send bootstrap=true with your resources filter. Then send the returned next_sync_token as sync_token on later calls."
-                      }
+                      "details": {
+                        "error": {
+                          "code": "resync_required",
+                          "message": "No sync_token was sent. For the first sync, send bootstrap=true with your resources filter. Then send the returned next_sync_token as sync_token on later calls."
+                        }
+                      },
+                      "message": "No sync_token was sent. For the first sync, send bootstrap=true with your resources filter. Then send the returned next_sync_token as sync_token on later calls.",
+                      "type": "service_error",
+                      "success": false
                     }
                   },
                   "resync_required": {
                     "summary": "Token or cursor cannot be used",
                     "value": {
-                      "error": {
-                        "code": "resync_required",
-                        "message": "The sync_token or cursor is invalid or can no longer be used. Remove it and start again with bootstrap=true."
-                      }
+                      "details": {
+                        "error": {
+                          "code": "resync_required",
+                          "message": "The sync_token or cursor is invalid or can no longer be used. Remove it and start again with bootstrap=true."
+                        }
+                      },
+                      "message": "The sync_token or cursor is invalid or can no longer be used. Remove it and start again with bootstrap=true.",
+                      "type": "service_error",
+                      "success": false
                     }
                   }
                 }
@@ -28188,37 +28198,57 @@
                   "token_filter_mismatch": {
                     "summary": "Token used with the wrong resources filter",
                     "value": {
-                      "error": {
-                        "code": "token_filter_mismatch",
-                        "message": "sync_token does not match the requested resources"
-                      }
+                      "details": {
+                        "error": {
+                          "code": "token_filter_mismatch",
+                          "message": "sync_token does not match the requested resources"
+                        }
+                      },
+                      "message": "sync_token does not match the requested resources",
+                      "type": "unprocessable_entity",
+                      "success": false
                     }
                   },
                   "cursor_filter_mismatch": {
                     "summary": "Cursor used with the wrong resources filter",
                     "value": {
-                      "error": {
-                        "code": "cursor_filter_mismatch",
-                        "message": "cursor does not match the requested resources"
-                      }
+                      "details": {
+                        "error": {
+                          "code": "cursor_filter_mismatch",
+                          "message": "cursor does not match the requested resources"
+                        }
+                      },
+                      "message": "cursor does not match the requested resources",
+                      "type": "unprocessable_entity",
+                      "success": false
                     }
                   },
                   "cursor_per_page_mismatch": {
                     "summary": "Cursor used with the wrong page size",
                     "value": {
-                      "error": {
-                        "code": "cursor_per_page_mismatch",
-                        "message": "cursor does not match the requested per_page"
-                      }
+                      "details": {
+                        "error": {
+                          "code": "cursor_per_page_mismatch",
+                          "message": "cursor does not match the requested per_page"
+                        }
+                      },
+                      "message": "cursor does not match the requested per_page",
+                      "type": "unprocessable_entity",
+                      "success": false
                     }
                   },
                   "invalid_per_page": {
                     "summary": "Invalid page size",
                     "value": {
-                      "error": {
-                        "code": "invalid_per_page",
-                        "message": "per_page cannot exceed 100"
-                      }
+                      "details": {
+                        "error": {
+                          "code": "invalid_per_page",
+                          "message": "per_page cannot exceed 100"
+                        }
+                      },
+                      "message": "per_page cannot exceed 100",
+                      "type": "unprocessable_entity",
+                      "success": false
                     }
                   }
                 }
@@ -28770,10 +28800,15 @@
                   "snapshot_not_found": {
                     "summary": "Snapshot is not available",
                     "value": {
-                      "error": {
-                        "code": "snapshot_not_found",
-                        "message": "Resource snapshot not found"
-                      }
+                      "details": {
+                        "error": {
+                          "code": "snapshot_not_found",
+                          "message": "Resource snapshot not found"
+                        }
+                      },
+                      "message": "Resource snapshot not found",
+                      "type": "not_found",
+                      "success": false
                     }
                   }
                 }
@@ -28791,10 +28826,15 @@
                   "unknown_resource_group": {
                     "summary": "Unsupported resource group",
                     "value": {
-                      "error": {
-                        "code": "unknown_resource_group",
-                        "message": "Unknown resource group: unknown"
-                      }
+                      "details": {
+                        "error": {
+                          "code": "unknown_resource_group",
+                          "message": "Unknown resource group: unknown"
+                        }
+                      },
+                      "message": "Unknown resource group: unknown",
+                      "type": "unprocessable_entity",
+                      "success": false
                     }
                   }
                 }
@@ -33700,28 +33740,58 @@
       },
       "ContentSyncErrorResponse": {
         "type": "object",
+        "description": "Error body as returned through the Quran Foundation gateway: the Content Sync error is nested under `details`.",
         "required": [
-          "error"
+          "details",
+          "message",
+          "type",
+          "success"
         ],
         "properties": {
-          "error": {
+          "details": {
             "type": "object",
             "required": [
-              "code",
-              "message"
+              "error"
             ],
             "properties": {
-              "code": {
-                "type": "string",
-                "description": "Machine-readable Content Sync error code.",
-                "example": "invalid_resources"
-              },
-              "message": {
-                "type": "string",
-                "description": "Human-readable error message.",
-                "example": "Invalid resources filter"
+              "error": {
+                "type": "object",
+                "required": [
+                  "code",
+                  "message"
+                ],
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "description": "Machine-readable Content Sync error code.",
+                    "example": "invalid_resources"
+                  },
+                  "message": {
+                    "type": "string",
+                    "description": "Human-readable error message.",
+                    "example": "Invalid resources filter"
+                  }
+                }
               }
             }
+          },
+          "message": {
+            "type": "string",
+            "description": "The same text as `details.error.message`.",
+            "example": "Invalid resources filter"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "service_error",
+              "unprocessable_entity",
+              "not_found"
+            ],
+            "example": "unprocessable_entity"
+          },
+          "success": {
+            "type": "boolean",
+            "example": false
           }
         }
       },
