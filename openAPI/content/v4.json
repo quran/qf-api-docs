@@ -25056,7 +25056,7 @@
       "get": {
         "operationId": "PostsController_feed",
         "summary": "Quran Reflect Lessons and Reflections Feed",
-        "description": "Retrieve the Quran Reflect lessons and reflections feed, a paginated stream of searchable lesson posts and reflection posts. Use this endpoint to browse lesson and reflection content across the main feed, trending, following, latest, newest, public, popular, and QDC views, with filters for authors, tags, Quran references, groups, pages, verified content, and post types, plus language selection. Response items include engagement metadata such as `likesCount`, `commentsCount`, and `recentComment` when available. Use the dedicated comment endpoints to retrieve comment objects and totals. For ayah-by-ayah reads, use `filter[references][0][chapterId]`, `filter[references][0][from]`, and `filter[references][0][to]`, and use `filter[postTypeIds]=1` for reflections or `filter[postTypeIds]=2` for lessons. For English-only promoted and moderator-reviewed reflections, use `tab=qdc&languages=2&filter[postTypeIds]=1`. `/quran-reflect/v1/posts/by-verse/{verseKey}` is user-bound and is not part of the public `client_credentials` read subset. Full gateway path is `/quran-reflect/v1/posts/feed`; this is not a `/content/api/v4` endpoint. This Quran Reflect endpoint is compatible with the `client_credentials` grant and requires `x-auth-token` and `x-client-id` with the `post.read` scope. When called with a user-bound token, language preferences may personalize the response; client_credentials callers receive non-user-personalized results.",
+        "description": "Retrieve the Quran Reflect lessons and reflections feed, a paginated stream of searchable lesson posts and reflection posts. Use this endpoint to browse lesson and reflection content across the main feed, trending, following, latest, newest, public, popular, and QDC views, with filters for authors, tags, Quran references, groups, pages, verified content, and post types, plus language selection. Response items include engagement metadata such as `likesCount`, `commentsCount`, and `recentComment` when available. Use the dedicated comment endpoints to retrieve comment objects and totals. For ayah-by-ayah reads, use `filter[references][0][chapterId]`, `filter[references][0][from]`, and `filter[references][0][to]`, and use `filter[postTypeIds]=1` for reflections or `filter[postTypeIds]=2` for lessons. For English-only promoted and moderator-reviewed reflections, use `tab=qdc&languages=2&filter[postTypeIds]=1`. `/quran-reflect/v1/posts/by-verse/{verseKey}` is user-bound and is not part of the public `client_credentials` read subset. Full gateway path is `/quran-reflect/v1/posts/feed`; this is not a `/content/api/v4` endpoint. This Quran Reflect endpoint is compatible with the `client_credentials` grant and requires `x-auth-token` and `x-client-id` with the `post.read` scope. When called with a user-bound token, language preferences may personalize the response; client_credentials callers receive non-user-personalized results. reactions lists only positive counts. Missing types mean zero. likesCount equals reactionsCount. myReaction is null for app credentials and isLiked is user-bound only. GET /quran-reflect/v1/posts/reaction-types returns the catalog. The picker order is reaction1 Moved (default), reaction2 Grateful, reaction3 Amazed, reaction4 Thinking, reaction5 Responding and reaction6 Praying.",
         "parameters": [
           {
             "name": "tab",
@@ -25299,7 +25299,15 @@
                           "languageName": "english",
                           "roomId": 1,
                           "postTypeId": 1,
-                          "postTypeName": "reflection"
+                          "postTypeName": "reflection",
+                          "reactionsCount": 5,
+                          "reactions": [
+                            {
+                              "reactionType": "reaction1",
+                              "count": 5
+                            }
+                          ],
+                          "myReaction": null
                         }
                       ]
                     }
@@ -25325,7 +25333,15 @@
                           "languageName": "english",
                           "roomId": 1,
                           "postTypeId": 1,
-                          "postTypeName": "reflection"
+                          "postTypeName": "reflection",
+                          "reactionsCount": 5,
+                          "reactions": [
+                            {
+                              "reactionType": "reaction1",
+                              "count": 5
+                            }
+                          ],
+                          "myReaction": null
                         }
                       ]
                     }
@@ -25403,7 +25419,7 @@
       "get": {
         "operationId": "PostsController_findOne",
         "summary": "Get Quran Reflect Lesson or Reflection by ID",
-        "description": "Retrieve a specific Quran Reflect lesson or reflection post by its unique numeric ID. Returns the full lesson or reflection with author details, tags, references, room information, and engagement metadata such as `likesCount`, `commentsCount`, and `recentComment` when available. Use the dedicated comment endpoints to retrieve comment objects and totals. Admins can view additional moderation details. Full gateway path is `/quran-reflect/v1/posts/{id}`; this is not a `/content/api/v4` endpoint. This Quran Reflect endpoint is compatible with the `client_credentials` grant and requires `x-auth-token` and `x-client-id` with the `post.read` scope.",
+        "description": "Retrieve a specific Quran Reflect lesson or reflection post by its unique numeric ID. Returns the full lesson or reflection with author details, tags, references, room information, and engagement metadata such as `likesCount`, `commentsCount`, and `recentComment` when available. Use the dedicated comment endpoints to retrieve comment objects and totals. Admins can view additional moderation details. Full gateway path is `/quran-reflect/v1/posts/{id}`; this is not a `/content/api/v4` endpoint. This Quran Reflect endpoint is compatible with the `client_credentials` grant and requires `x-auth-token` and `x-client-id` with the `post.read` scope. reactions lists only positive counts. Missing types mean zero. likesCount equals reactionsCount. myReaction is null for app credentials and isLiked is user-bound only. GET /quran-reflect/v1/posts/reaction-types returns the catalog. The picker order is reaction1 Moved (default), reaction2 Grateful, reaction3 Amazed, reaction4 Thinking, reaction5 Responding and reaction6 Praying.",
         "parameters": [
           {
             "name": "id",
@@ -25439,7 +25455,15 @@
                       "languageName": "english",
                       "roomId": 1,
                       "postTypeId": 1,
-                      "postTypeName": "reflection"
+                      "postTypeName": "reflection",
+                      "reactionsCount": 5,
+                      "reactions": [
+                        {
+                          "reactionType": "reaction1",
+                          "count": 5
+                        }
+                      ],
+                      "myReaction": null
                     }
                   }
                 }
@@ -25508,7 +25532,7 @@
       "get": {
         "operationId": "PostsController_getUserPost",
         "summary": "Get Quran Reflect Lessons and Reflections by User",
-        "description": "Retrieve a paginated list of Quran Reflect lessons and reflections created by a specific user. Use this endpoint to browse a user's public lesson posts and reflection posts, optionally filtered by post type and ordered by latest or popular. Response items include engagement metadata such as `likesCount`, `commentsCount`, and `recentComment` when available. Use the dedicated comment endpoints to retrieve comment objects and totals. If called with a user-bound token for the same user, the response can include that user's drafts. Full gateway path is `/quran-reflect/v1/posts/user-posts/{id}`; this is not a `/content/api/v4` endpoint. This Quran Reflect endpoint is compatible with the `client_credentials` grant and requires `x-auth-token` and `x-client-id` with the `post.read` scope. Client_credentials callers receive the public view.",
+        "description": "Retrieve a paginated list of Quran Reflect lessons and reflections created by a specific user. Use this endpoint to browse a user's public lesson posts and reflection posts, optionally filtered by post type and ordered by latest or popular. Response items include engagement metadata such as `likesCount`, `commentsCount`, and `recentComment` when available. Use the dedicated comment endpoints to retrieve comment objects and totals. If called with a user-bound token for the same user, the response can include that user's drafts. Full gateway path is `/quran-reflect/v1/posts/user-posts/{id}`; this is not a `/content/api/v4` endpoint. This Quran Reflect endpoint is compatible with the `client_credentials` grant and requires `x-auth-token` and `x-client-id` with the `post.read` scope. Client_credentials callers receive the public view. reactions lists only positive counts. Missing types mean zero. likesCount equals reactionsCount. myReaction is null for app credentials and isLiked is user-bound only. GET /quran-reflect/v1/posts/reaction-types returns the catalog. The picker order is reaction1 Moved (default), reaction2 Grateful, reaction3 Amazed, reaction4 Thinking, reaction5 Responding and reaction6 Praying.",
         "parameters": [
           {
             "name": "id",
@@ -25598,7 +25622,15 @@
                           "languageName": "english",
                           "roomId": 1,
                           "postTypeId": 1,
-                          "postTypeName": "reflection"
+                          "postTypeName": "reflection",
+                          "reactionsCount": 5,
+                          "reactions": [
+                            {
+                              "reactionType": "reaction1",
+                              "count": 5
+                            }
+                          ],
+                          "myReaction": null
                         }
                       ]
                     }
@@ -32615,6 +32647,24 @@
           "followersCount"
         ]
       },
+      "PostReactionCountDto": {
+        "type": "object",
+        "properties": {
+          "reactionType": {
+            "type": "string",
+            "example": "reaction1"
+          },
+          "count": {
+            "type": "number",
+            "description": "Number of non-banned reactors using this type.",
+            "example": 12
+          }
+        },
+        "required": [
+          "reactionType",
+          "count"
+        ]
+      },
       "PostSerialized": {
         "type": "object",
         "properties": {
@@ -32652,7 +32702,8 @@
             }
           },
           "isLiked": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Whether the viewer has any reaction. User-bound only."
           },
           "isByFollowedUser": {
             "type": "boolean"
@@ -32732,7 +32783,7 @@
             "default": 0
           },
           "likesCount": {
-            "description": "Total number of likes on the post.",
+            "description": "Legacy alias for reactionsCount.",
             "type": "number",
             "default": 0
           },
@@ -32781,6 +32832,23 @@
           "postTypeName": {
             "description": "Human-readable Quran Reflect post type name, such as `reflection` or `lesson`.",
             "type": "string"
+          },
+          "reactionsCount": {
+            "type": "number",
+            "description": "Total eligible reactions, equal to likesCount.",
+            "example": 3
+          },
+          "reactions": {
+            "description": "Nonzero counts only. Missing types have count zero.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostReactionCountDto"
+            }
+          },
+          "myReaction": {
+            "type": "string",
+            "nullable": true,
+            "description": "Viewer reaction or null, always null for client credentials."
           }
         },
         "required": [
