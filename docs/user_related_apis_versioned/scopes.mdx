@@ -124,8 +124,8 @@ Nothing to do, and nothing to change.
   is no sunset date for `content`.
 - Refresh tokens behave as before: a refresh returns the scopes originally granted and never a
   wider set. To use a new scope, make a new authorization or token request.
-- Rate limits are unchanged. Your aggregate content allowance is not split per scope, and a request
-  is not charged twice because a token carries both a legacy and a granular scope.
+- Rate limits are unchanged and do not depend on the scopes in your token. See
+  [Rate Limits](/docs/quickstart/rate-limits).
 
 ### New credentials
 

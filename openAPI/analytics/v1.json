@@ -197,7 +197,7 @@
             }
           },
           "429": {
-            "description": "The OAuth client exceeded the API Gateway rate limit. Retry after the delay indicated by the Gateway response headers.",
+            "description": "Too many requests from your IP address. Wait for the time in `Retry-After`, or 2 minutes if that header is missing, then retry. See [Rate Limits](/docs/quickstart/rate-limits).",
             "content": {
               "application/json": {
                 "schema": {

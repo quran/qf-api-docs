@@ -163,7 +163,7 @@ Check the response status and the error body's `type` and `message`; do not blin
 | `400` / `422` | Correct missing headers or invalid parameters; do not retry the same request unchanged. |
 | `401` | Clear the cached token, obtain a new one, and retry **once**. |
 | `403` | Check the client ID, matching environment, approved permissions, and that the token carries `content` or the granular Content scope the endpoint needs; do not loop. |
-| `429` | Respect rate limits; retry later with bounded exponential backoff and jitter. |
+| `429` | Pause all requests and wait for the time in `Retry-After`, or 2 minutes if that header is missing. Refused requests count too. See [Rate Limits](/docs/quickstart/rate-limits). |
 | `5xx` | Retry transient failures with bounded backoff, then surface the error. |
 
 If token retrieval itself fails, check the Client Credentials request, credentials, and auth environment in [manual authentication](/docs/quickstart/manual-authentication#token-request).

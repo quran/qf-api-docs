@@ -7,6 +7,10 @@ displayed_sidebar: APIsSidebar
 
 # 📢 Recent API Updates
 
+## 2026-12-21: Rate Limit on Production APIs
+
+Our production APIs now refuse requests above a rate limit with HTTP `429 Too Many Requests`. Stay below 300 requests per minute from each IP address, across all our APIs together, and spread them evenly. A backend shares this limit across all its users. See [Rate Limits](/docs/quickstart/rate-limits) for what is counted, how to retry, and how to stay under the limit.
+
 ## 2026-12-01 — Deprecation of Legacy Unauthenticated APIs
 
 The legacy unauthenticated endpoints at `https://api.quran.com/api/v4/...` and `https://api.qurancdn.com/api/v4/...` are **deprecated** as of **2026-12-01** (`Deprecation: @1796083200`) and emit RFC 9745 `Deprecation` and RFC 8288 `Link` headers. They remain online during migration, with no sunset date announced yet.

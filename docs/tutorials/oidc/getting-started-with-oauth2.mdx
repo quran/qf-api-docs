@@ -698,7 +698,7 @@ def get_collections(access_token: str):
 </details>
 
 
-Handle User API failures at this layer as well: refresh once and retry once on `401`, treat `403` as a scope/permission or origin problem, and use bounded backoff for `429` and temporary `5xx` errors. The [Common Issues & Troubleshooting](#common-issues-troubleshooting) table below is the detailed reference.
+Handle User API failures at this layer as well: refresh once and retry once on `401`, treat `403` as a scope/permission or origin problem, pause and wait on `429` as described in [Rate Limits](/docs/quickstart/rate-limits), and use bounded backoff for temporary `5xx` errors. The [Common Issues & Troubleshooting](#common-issues-troubleshooting) table below is the detailed reference.
 
 ---
 
