@@ -141,6 +141,7 @@ async function fetchChapters() {
 - A `403` usually points to missing permissions or the wrong scope. Request the granular Content scopes your client was approved for, or `scope=content` if your credentials hold `content`.
 - Content API credentials belong to a Backend/server app. Do not move them into browser or mobile code during the migration: those apps call your backend for Content.
 - A `401` usually means the token expired or was invalid. Re-request once and retry once.
+- Use reciter ID `174` instead of `97` for Yasser ad-Dussary. Apps that saved the `97` audio must download it again, because the `174` timings do not match those files.
 
 ## AI Handoff Prompt
 
