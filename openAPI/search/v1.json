@@ -215,7 +215,7 @@
           "total_pages": {
             "type": "number",
             "example": 5,
-            "description": "Total number of pages"
+            "description": "Number of pages that can be requested. In advanced mode this covers the first 200 results, even when total_records is higher"
           },
           "total_records": {
             "type": "number",
