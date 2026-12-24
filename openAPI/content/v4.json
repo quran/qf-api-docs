@@ -27914,7 +27914,7 @@
           {
             "name": "bootstrap",
             "in": "query",
-            "description": "Set to `true` for first sync. The response pages current public resources as `RESOURCE_CREATE` changes with `snapshot_url` values.",
+            "description": "Set to `true` for first sync. The response pages current public resources as `RESOURCE_CREATE` changes with `snapshot_url` values. A call without `bootstrap=true`, `sync_token` or `cursor` returns `410 resync_required`.",
             "required": false,
             "schema": {
               "type": "boolean"
@@ -28148,19 +28148,28 @@
             "$ref": "#/components/responses/notFound"
           },
           "410": {
-            "description": "The token or cursor is invalid, incompatible, or requires a fresh bootstrap.",
+            "description": "No token was sent, or the token or cursor is invalid or can no longer be used. Start with `bootstrap=true`.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ContentSyncErrorResponse"
                 },
                 "examples": {
+                  "missing_token": {
+                    "summary": "First sync without bootstrap=true",
+                    "value": {
+                      "error": {
+                        "code": "resync_required",
+                        "message": "No sync_token was sent. For the first sync, send bootstrap=true with your resources filter. Then send the returned next_sync_token as sync_token on later calls."
+                      }
+                    }
+                  },
                   "resync_required": {
                     "summary": "Token or cursor cannot be used",
                     "value": {
                       "error": {
                         "code": "resync_required",
-                        "message": "The sync token is invalid or incompatible. Bootstrap again."
+                        "message": "The sync_token or cursor is invalid or can no longer be used. Remove it and start again with bootstrap=true."
                       }
                     }
                   }

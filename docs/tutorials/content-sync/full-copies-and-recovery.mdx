@@ -421,7 +421,7 @@ stateDiagram-v2
 
 | Error code                 | Meaning                                                   | Client recovery                                                   |
 | -------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------- |
-| `resync_required`          | Token or cursor cannot be used.                           | Discard local token and bootstrap this resource filter again.     |
+| `resync_required`          | No token was sent, or the token or cursor cannot be used. | Discard any local token, then call with `bootstrap=true`.         |
 | `token_filter_mismatch`    | The token belongs to a different resource filter.         | Use the matching filter or bootstrap the new filter.              |
 | `cursor_filter_mismatch`   | The cursor belongs to a different resource filter.        | Continue with the original `next_page_url`, or restart the sync.  |
 | `cursor_per_page_mismatch` | The cursor was used with a different `per_page`.          | Use the returned `next_page_url` path without changing `per_page`. |
