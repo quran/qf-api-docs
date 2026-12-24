@@ -69,7 +69,7 @@
           {
             "name": "word",
             "in": "query",
-            "description": "Word to look up, counted from 0: `0` is the first word. This differs from `position` in word records, which starts at 1. Only applies when a verse is selected.",
+            "description": "Word to look up: its place in the verse's `segments`, counted from 0. `0` is the first word, unlike `position` in word records, which starts at 1. After a repeated phrase, the number is higher than `position` minus 1. Only applies when a verse is selected.",
             "schema": {
               "type": "integer",
               "minimum": 0
@@ -78,7 +78,7 @@
           {
             "name": "word_from",
             "in": "query",
-            "description": "First word of the range, counted from 0. Use with `word_to`.",
+            "description": "First word of the range, counted from 0 like `word`. Use with `word_to`.",
             "schema": {
               "type": "integer",
               "minimum": 0
@@ -87,7 +87,7 @@
           {
             "name": "word_to",
             "in": "query",
-            "description": "Last word of the range, counted from 0. The range includes this word. Use with `word_from`.",
+            "description": "Last word of the range, counted from 0 like `word`. The range includes this word. Use with `word_from`.",
             "schema": {
               "type": "integer",
               "minimum": 0
@@ -222,7 +222,7 @@
           {
             "lang": "text",
             "label": "🤖 AI Prompt",
-            "source": "Implement a function to get timestamp range using the Quran Foundation API.\n\nEndpoint: GET /audio/reciters/{reciter_id}/timestamp\nBase URL: https://apis.quran.foundation/content/api/v4\n\nRequired Headers (copy exactly):\n  x-auth-token: <YOUR_ACCESS_TOKEN>\n  x-client-id: <YOUR_CLIENT_ID>\nPath Parameters:\n  reciter_id: Chapter-reciter ID from [/resources/chapter_reciters](/docs/content_apis_versioned/chapter-reciters). Do not use ayah-by-ayah recitation IDs from [/resources/recitations](/docs/content_apis_versioned/recitations) here. (e.g., \"7\")\nOptional Query Parameters:\n  chapter_number: Chapter number (1 - 114). Required unless you provide `verse_key` or `verse_id`.\n  verse_key: Verse key (e.g., 2:255). If provided, returns the verse timing range.\n  verse_id: Verse id. If provided, returns the verse timing range.\n  word: Word to look up, counted from 0: `0` is the first word. This differs from `position` in word records, which starts at 1. Only applies when a verse is selected.\n  word_from: First word of the range, counted from 0. Use with `word_to`.\n  word_to: Last word of the range, counted from 0. The range includes this word. Use with `word_from`.\n\nImplementation Requirements:\n1. Build the request URL: {baseUrl}/audio/reciters/{reciter_id}/timestamp?{queryParams}\n2. Inject both required headers on every request\n3. Handle errors safely:\n   - 401: Token expired → re-request token and retry once\n   - 403: Access denied → check client credentials\n   - 429: Rate limited → implement exponential backoff\n\nAcceptance Checklist:\n- [ ] Function accepts reciter_id and optional parameters\n- [ ] Headers x-auth-token and x-client-id are sent\n- [ ] 401/403/429 errors are handled gracefully"
+            "source": "Implement a function to get timestamp range using the Quran Foundation API.\n\nEndpoint: GET /audio/reciters/{reciter_id}/timestamp\nBase URL: https://apis.quran.foundation/content/api/v4\n\nRequired Headers (copy exactly):\n  x-auth-token: <YOUR_ACCESS_TOKEN>\n  x-client-id: <YOUR_CLIENT_ID>\nPath Parameters:\n  reciter_id: Chapter-reciter ID from [/resources/chapter_reciters](/docs/content_apis_versioned/chapter-reciters). Do not use ayah-by-ayah recitation IDs from [/resources/recitations](/docs/content_apis_versioned/recitations) here. (e.g., \"7\")\nOptional Query Parameters:\n  chapter_number: Chapter number (1 - 114). Required unless you provide `verse_key` or `verse_id`.\n  verse_key: Verse key (e.g., 2:255). If provided, returns the verse timing range.\n  verse_id: Verse id. If provided, returns the verse timing range.\n  word: Word to look up: its place in the verse's `segments`, counted from 0. `0` is the first word, unlike `position` in word records, which starts at 1. After a repeated phrase, the number is higher than `position` minus 1. Only applies when a verse is selected.\n  word_from: First word of the range, counted from 0 like `word`. Use with `word_to`.\n  word_to: Last word of the range, counted from 0 like `word`. The range includes this word. Use with `word_from`.\n\nImplementation Requirements:\n1. Build the request URL: {baseUrl}/audio/reciters/{reciter_id}/timestamp?{queryParams}\n2. Inject both required headers on every request\n3. Handle errors safely:\n   - 401: Token expired → re-request token and retry once\n   - 403: Access denied → check client credentials\n   - 429: Rate limited → implement exponential backoff\n\nAcceptance Checklist:\n- [ ] Function accepts reciter_id and optional parameters\n- [ ] Headers x-auth-token and x-client-id are sent\n- [ ] 401/403/429 errors are handled gracefully"
           }
         ],
         "x-qf-scopes": {
@@ -30606,11 +30606,26 @@
           },
           "duration": {
             "type": "integer",
-            "description": "Length of the ayah's audio file, in whole seconds. Returned by the recitation endpoints when requested with `fields`."
+            "description": "Length of the ayah's audio file, in whole seconds. Returned by the recitation endpoints when requested with `fields`.",
+            "example": 6
           },
           "segments": {
             "type": "array",
-            "description": "Word timings, as a list of `[from, to, start_ms, end_ms]` entries. `from` counts words from 0 and `to` is exclusive, so for a single word `to` equals the word's `position`. One entry can cover several words. Times are milliseconds from the start of this ayah's audio file. Some recitations return the numbers as strings, so convert them. Chapter recitations use a different format. See [Ayah word timings](/docs/api/field-reference#ayah-word-timings).",
+            "description": "Word timings, as a list of `[from, to, start_ms, end_ms]` entries. `from` counts words from 0 and `to` is exclusive, so for a single word `to` equals the word's `position`. One entry can cover several words. Times are milliseconds from the start of this ayah's audio file. Some recitations return the numbers as strings, so convert them. The list is empty when an ayah has no timings. Chapter recitations use a different format. See [Ayah word timings](/docs/api/field-reference#ayah-word-timings).",
+            "example": [
+              [
+                0,
+                1,
+                60,
+                610
+              ],
+              [
+                1,
+                2,
+                620,
+                1310
+              ]
+            ],
             "items": {
               "type": "array",
               "minItems": 4,
@@ -31624,11 +31639,26 @@
           },
           "duration": {
             "type": "integer",
-            "description": "Length of the ayah's audio file, in whole seconds. Returned by the recitation endpoints when requested with `fields`."
+            "description": "Length of the ayah's audio file, in whole seconds. Returned by the recitation endpoints when requested with `fields`.",
+            "example": 6
           },
           "segments": {
             "type": "array",
-            "description": "Word timings, as a list of `[from, to, start_ms, end_ms]` entries. `from` counts words from 0 and `to` is exclusive, so for a single word `to` equals the word's `position`. One entry can cover several words. Times are milliseconds from the start of this ayah's audio file. Some recitations return the numbers as strings, so convert them. Chapter recitations use a different format. See [Ayah word timings](/docs/api/field-reference#ayah-word-timings).",
+            "description": "Word timings, as a list of `[from, to, start_ms, end_ms]` entries. `from` counts words from 0 and `to` is exclusive, so for a single word `to` equals the word's `position`. One entry can cover several words. Times are milliseconds from the start of this ayah's audio file. Some recitations return the numbers as strings, so convert them. The list is empty when an ayah has no timings. Chapter recitations use a different format. See [Ayah word timings](/docs/api/field-reference#ayah-word-timings).",
+            "example": [
+              [
+                0,
+                1,
+                60,
+                610
+              ],
+              [
+                1,
+                2,
+                620,
+                1310
+              ]
+            ],
             "items": {
               "type": "array",
               "minItems": 4,
