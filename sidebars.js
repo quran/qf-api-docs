@@ -674,6 +674,7 @@ const contentQuickstartDocIds = [
   "quickstart/manual-authentication",
   "quickstart/token-management",
   "quickstart/first-api-call",
+  "quickstart/rate-limits",
   "quickstart/migration",
 ];
 

@@ -50,6 +50,7 @@ This limitation applies to Quran content in the Content API, not to User-related
 - [First Content API Call](https://api-docs.quran.foundation/docs/quickstart/first-api-call/)
 - [Manual Authentication for Content APIs](https://api-docs.quran.foundation/docs/quickstart/manual-authentication/)
 - [Quran ID](https://api-docs.quran.foundation/docs/quran-id/)
+- [Rate Limits](https://api-docs.quran.foundation/docs/quickstart/rate-limits/)
 - [Token Management for Content APIs](https://api-docs.quran.foundation/docs/quickstart/token-management/)
 
 ## SDKs
