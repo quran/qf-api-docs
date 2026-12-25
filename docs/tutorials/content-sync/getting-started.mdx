@@ -297,7 +297,8 @@ sequenceDiagram
 ```
 
 ```bash
-curl "https://apis.quran.foundation/content/api/v4/resources/sync?sync_token=$SYNC_TOKEN&resources=chapter_recitations:159%3Bmushafs:1%3Btranslations:19%3Btafsirs:151%3Bword_by_word_transliterations:60&per_page=100" \
+curl -G "https://apis.quran.foundation/content/api/v4/resources/sync?resources=chapter_recitations:159%3Bmushafs:1%3Btranslations:19%3Btafsirs:151%3Bword_by_word_transliterations:60&per_page=100" \
+  --data-urlencode "sync_token=$SYNC_TOKEN" \
   -H "x-auth-token: $ACCESS_TOKEN" \
   -H "x-client-id: $CLIENT_ID"
 ```
