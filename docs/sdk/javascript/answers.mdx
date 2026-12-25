@@ -49,15 +49,17 @@ const counts = await client.content.v4.answers.countWithinRange(
 The same methods are also available from the root content client:
 
 ```ts
+import { Language } from "@quranjs/api";
+
 const questions = await client.answers.findByAyah("1:1", {
-  language: "en",
+  language: Language.ENGLISH,
   page: 1,
   pageSize: 2,
 });
 
 const answerThread = await client.answers.findByQuestionId("64");
 const counts = await client.answers.countWithinRange("1:1", "1:1", {
-  language: "en",
+  language: Language.ENGLISH,
 });
 ```
 
