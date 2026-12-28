@@ -54,17 +54,6 @@
   },
   {
     "endpoint": "/v1/posts/feed",
-    "parameter": "filter[tags]",
-    "writtenFor": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-    "description": "Comma-separated list of Quran Reflect tag values to include in the lessons and reflections feed."
-  },
-  {
-    "endpoint": "/v1/posts/feed",
     "parameter": "filter[references][0][chapterId]",
     "writtenFor": {
       "type": "number",

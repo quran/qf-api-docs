@@ -25145,7 +25145,7 @@
             "in": "query",
             "style": "form",
             "explode": false,
-            "description": "Comma-separated list of Quran Reflect tag values to include in the lessons and reflections feed.",
+            "description": "Comma-separated list of tag values to include. Anonymous requests filter by the first five tags only (at most 64 characters each); additional tags are ignored.",
             "schema": {
               "type": "array",
               "items": {
