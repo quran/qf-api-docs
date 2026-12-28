@@ -157,6 +157,12 @@ Client rules:
   record is justified, so most lines have no record. Line records come after
   all other records, ordered by `page_number`, `line_number`, then `id`, with
   at most one per line.
+- Some printed Mushafs put the surah name and the bismillah on the same line.
+  Such a line has one record, `surah_name`. So in a Mushaf with line records,
+  look at the next `mushaf_line` record after each `surah_name` record, also
+  when it is on the following page. If it is not a `bismillah` record, draw the
+  bismillah on the name line too, except for surah 1 (its bismillah is its
+  first ayah) and surah 9 (it has none).
 - Line types have not been entered for every Mushaf yet, so a Mushaf may have
   no `mushaf_line` records. A local copy fetched before `mushaf_line` was added
   has none until a `RESOURCE_INVALIDATE` for that Mushaf replaces it. In a
