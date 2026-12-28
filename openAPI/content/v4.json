@@ -35574,14 +35574,14 @@
         }
       },
       "forbidden": {
-        "description": "The request is forbidden, for example because a valid access token lacks the required scope or the client lacks permission.",
+        "description": "The request is forbidden, for example because a valid access token lacks the required scope or the client lacks permission. When the token lacks the scope, `message` lists the scopes that the endpoint accepts. The example is the response of `GET /chapters`.",
         "content": {
           "application/json": {
             "schema": {
               "$ref": "#/components/schemas/forbiddenResponse"
             },
             "example": {
-              "message": "The access token does not have the required scopes",
+              "message": "The access token does not have the required scopes. Accepted scopes for this endpoint: content.read, content, content.quran.read. Request a new token that includes one your app has permission for, because an existing token keeps its old scopes",
               "type": "insufficient_scope",
               "success": false
             }

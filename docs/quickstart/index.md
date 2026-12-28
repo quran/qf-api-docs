@@ -183,7 +183,7 @@ These examples default to pre-live and use `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, a
 
 ### Troubleshooting
 
-Check the response status and the error body's `type` and `message`; do not blindly retry every failure. The [first API call guide](/docs/quickstart/first-api-call#handle-errors) has the full error table.
+Check the response status and the error body's `type`, not the text of `message`; do not blindly retry every failure. The [first API call guide](/docs/quickstart/first-api-call#handle-errors) has the full error table.
 
 | Status | Check or action |
 | --- | --- |
