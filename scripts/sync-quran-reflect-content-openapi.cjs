@@ -5,7 +5,8 @@
  * Five QuranReflect endpoints are documented twice. `openAPI/user-related-apis/v1.json` is
  * generated from the backend and replaced on every production deploy. `openAPI/content/v4.json` is
  * edited by hand, so its copy of these endpoints falls behind. This script takes the parameters,
- * the responses and the schemas they need from v1.json and writes them to v4.json.
+ * the responses, the schemas they need and the `deprecated` flag from v1.json and writes them to
+ * v4.json.
  *
  * What stays as it is in v4.json: everything else on these five operations (`summary`,
  * `description`, `tags`, `operationId`, `security`, `servers`, `x-qf-scopes`), every other path,
@@ -14,13 +15,14 @@
  * All the rest follows v1.json on every run, so an edit to it in v4.json does not last. The only
  * exception is the wording people wrote for the Content API: it lives in
  * `quran-reflect-content-wording.json`, next to this file. Each entry there names one parameter,
- * response or schema property, its `description`, `example` or `examples`, and in `writtenFor` the
- * type, enum, limits and default it was written for. When these differ in v1.json, or the field is
- * gone, the script uses v1.json and prints a warning, so that the entry can be corrected or removed.
+ * response or schema property and gives its `description`, `example` or `examples`. `replaces` is
+ * the v1.json entry it was written for, without examples. When anything in it is different in
+ * v1.json now, also the text, the script uses v1.json and prints a warning. Then check the new
+ * v1.json entry, and update or remove the wording.
  *
  * A response example must match the schema. When a hand-written one does not, the script first adds
  * missing required fields that have a default value, then uses the example in v1.json with a
- * warning, and fails if that one does not match either.
+ * warning. When that one does not match either, the response gets no example.
  *
  * Fields in SKIPPED_FIELDS are never copied, at any depth.
  *
@@ -62,6 +64,18 @@ const SKIPPED_FIELDS = {
   pushedUpAt: 'moderation: when a moderator pushed the post up, or 1970-01-01 when nobody did',
   reviewStatus: 'moderation: whether a moderator has reviewed the post',
 };
+
+// Operation keys that v4.json keeps. The script warns about a key that is in neither list.
+const KEPT_KEYS = [
+  'summary',
+  'description',
+  'tags',
+  'operationId',
+  'security',
+  'servers',
+  'x-qf-scopes',
+];
+const COPIED_KEYS = ['parameters', 'responses', 'deprecated'];
 
 const MEDIA_TYPE = 'application/json';
 const SCHEMA_REF = '#/components/schemas/';
@@ -158,49 +172,40 @@ const parametersInOrderOf = (next, previous = []) => {
     .map((parameter) => inOrderOf(parameter, previous[rank(parameter)]));
 };
 
-/** The facts a text may mention. When one of them changes, the hand-written text may be wrong. */
-const factsOf = (schema = {}) => ({
-  $ref: schema.$ref,
-  type: schema.type,
-  enum: schema.enum && [...schema.enum].sort(),
-  minimum: schema.minimum,
-  maximum: schema.maximum,
-  default: schema.default,
-  items: schema.items && factsOf(schema.items),
-});
+const withoutExamples = (node) => {
+  if (Array.isArray(node)) return node.map(withoutExamples);
+  if (!isObject(node)) return node;
+  const { example: _example, examples: _examples, properties, ...rest } = node;
+  const result = mapValues(rest, withoutExamples);
+  // Apart from the rest, because a field may be called `example`.
+  if (properties) result.properties = mapValues(properties, withoutExamples);
+  return result;
+};
 
-/** The part of the document a wording entry is about, and the schema that describes it. */
-const findPlace = (document, { schema: name, property, endpoint, parameter, response }) => {
-  if (name) {
-    const node = document.components.schemas[name]?.properties?.[property];
-    return { node, schema: node };
-  }
+/** The parameter, response or schema property a wording entry is about. */
+const findPlace = (document, { schema, property, endpoint, parameter, response }) => {
+  if (schema) return document.components.schemas[schema]?.properties?.[property];
   const operation = document.paths[endpoint]?.get;
-  if (parameter) {
-    const node = operation?.parameters?.find((item) => item.name === parameter);
-    return { node, schema: node?.schema };
-  }
-  const node = operation?.responses[response];
-  const media = node?.content?.[MEDIA_TYPE];
-  return { node, media, schema: media?.schema };
+  if (parameter) return operation?.parameters?.find(({ name }) => name === parameter);
+  return operation?.responses[response];
 };
 
 /** Put the hand-written wording into the document. Returns a warning for each unusable entry. */
 const applyWording = (document, wording) => {
   const warnings = [];
-  for (const { writtenFor, description, example, examples, ...place } of wording) {
-    const { node, media, schema } = findPlace(document, place);
-    if (!node || !isDeepStrictEqual(factsOf(schema), factsOf(writtenFor))) {
+  for (const { replaces, description, example, examples, ...place } of wording) {
+    const node = findPlace(document, place);
+    if (!node || !isDeepStrictEqual(withoutExamples(node), replaces)) {
       const reason = node ? 'has changed in v1.json' : 'is not in v1.json';
       warnings.push(`wording not used: ${Object.values(place).join(' ')} ${reason}`);
       continue;
     }
     if (description !== undefined) node.description = description;
     if (example !== undefined) node.example = example;
-    if (examples && media) {
+    if (examples) {
       // `example` and `examples` exclude each other.
-      delete media.example;
-      media.examples = examples;
+      delete node.content[MEDIA_TYPE].example;
+      node.content[MEDIA_TYPE].examples = examples;
     }
   }
   return warnings;
@@ -229,25 +234,43 @@ const withRequiredDefaults = (value, schema, schemas) => {
   return result;
 };
 
-/** Translate an OpenAPI 3.0 schema for the JSON Schema validator. Undocumented fields are errors. */
-const toJsonSchema = (schema, isPart = false) => {
-  if (!isObject(schema)) return true;
+/** Translate an OpenAPI 3.0 schema for the JSON Schema validator. */
+const toJsonSchema = (schema) => {
+  if (!isObject(schema)) return schema ?? true;
   const result = {};
   for (const key of ['type', 'enum', 'minimum', 'maximum', 'minItems', 'maxItems']) {
     if (Object.hasOwn(schema, key)) result[key] = schema[key];
   }
   if (schema.$ref) result.$ref = `#/definitions/${schema.$ref.slice(SCHEMA_REF.length)}`;
-  if (schema.items) result.items = toJsonSchema(schema.items);
   if (Array.isArray(schema.required)) result.required = schema.required;
-  if (schema.properties) {
-    result.properties = mapValues(schema.properties, (property) => toJsonSchema(property));
-    if (!isPart) result.additionalProperties = false;
+  if (schema.properties) result.properties = mapValues(schema.properties, toJsonSchema);
+  for (const key of ['items', 'additionalProperties']) {
+    if (Object.hasOwn(schema, key)) result[key] = toJsonSchema(schema[key]);
   }
   for (const key of ['allOf', 'anyOf', 'oneOf']) {
-    // One part of a combined schema does not know the fields of the other parts.
-    if (schema[key]) result[key] = schema[key].map((part) => toJsonSchema(part, true));
+    if (schema[key]) result[key] = schema[key].map(toJsonSchema);
   }
   return schema.nullable ? { anyOf: [{ type: 'null' }, result] } : result;
+};
+
+/** The fields in an example that its schema does not have. */
+const undocumentedFields = (value, schema, schemas) => {
+  const partsOf = (part) => {
+    const resolved = resolveSchema(part, schemas) ?? {};
+    const { allOf = [], anyOf = [], oneOf = [] } = resolved;
+    return [resolved, ...[...allOf, ...anyOf, ...oneOf].flatMap(partsOf)];
+  };
+  const parts = partsOf(schema);
+  if (Array.isArray(value)) {
+    const items = { anyOf: parts.flatMap((part) => part.items ?? []) };
+    return value.flatMap((item) => undocumentedFields(item, items, schemas));
+  }
+  const isOpen = parts.some((part) => part.additionalProperties);
+  if (!isObject(value) || isOpen || !parts.some((part) => part.properties)) return [];
+  return Object.entries(value).flatMap(([name, field]) => {
+    const anyOf = parts.flatMap((part) => part.properties?.[name] ?? []);
+    return anyOf.length > 0 ? undocumentedFields(field, { anyOf }, schemas) : [name];
+  });
 };
 
 const mapExamples = (media, change) => {
@@ -264,10 +287,15 @@ const mapExamples = (media, change) => {
 const exampleErrors = (media, schemas) => {
   const schema = {
     allOf: [toJsonSchema(media.schema)],
-    definitions: mapValues(schemas, (definition) => toJsonSchema(definition)),
+    definitions: mapValues(schemas, toJsonSchema),
   };
   const errors = [];
-  mapExamples(media, (value) => errors.push(...validate(value, schema)));
+  mapExamples(media, (value) => {
+    errors.push(...validate(value, schema));
+    for (const name of undocumentedFields(value, media.schema, schemas)) {
+      errors.push(`the schema has no field "${name}"`);
+    }
+  });
   return errors;
 };
 
@@ -297,6 +325,14 @@ const sync = (source, target, wording) => {
   });
   if (missing.length > 0) fail(missing);
   const warnings = applyWording(worded, wording);
+  operations.forEach(({ from, to }, index) => {
+    for (const key of Object.keys(from)) {
+      if (KEPT_KEYS.includes(key) || COPIED_KEYS.includes(key)) continue;
+      warnings.push(`not copied: ${ENDPOINTS[index]} has "${key}" in v1.json`);
+    }
+    if (from.deprecated === undefined) delete to.deprecated;
+    else to.deprecated = from.deprecated;
+  });
 
   const schemas = document.components.schemas;
   const synced = ({ parameters, responses }) => ({ parameters, responses });
@@ -368,19 +404,18 @@ const sync = (source, target, wording) => {
         withoutSkipped(source.paths[ENDPOINTS[index]].get.responses[status].content[MEDIA_TYPE]),
         renamed,
       );
-      const ownErrors = exampleErrors(own, schemas);
-      if (ownErrors.length === 0) {
-        response.content[MEDIA_TYPE] = own;
-      } else if (exampleErrors(generated, schemas).length === 0) {
-        response.content[MEDIA_TYPE] = generated;
-        warnings.push(`example not used: ${place} does not match its schema: ${ownErrors[0]}`);
-      } else {
-        errors.push(`${place}: the example does not match the schema: ${ownErrors.join('; ')}`);
+      const [ownError] = exampleErrors(own, schemas);
+      if (ownError) {
+        warnings.push(`example not used: ${place} does not match its schema: ${ownError}`);
+        if (exampleErrors(generated, schemas).length > 0) {
+          delete generated.example;
+          delete generated.examples;
+        }
       }
+      response.content[MEDIA_TYPE] = ownError ? generated : own;
     }
     to.responses = inOrderOf(responses, to.responses);
   });
-  if (errors.length > 0) fail(errors);
 
   const { schemas: _schemas, ...otherComponents } = document.components;
   const stillUsed = schemasUsedBy(

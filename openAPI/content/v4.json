@@ -25161,7 +25161,7 @@
             "name": "filter[references][0][chapterId]",
             "required": false,
             "in": "query",
-            "description": "Chapter number for Quran reference filter index `0`. Use matching `from` and `to` values to target a specific ayah or passage.",
+            "description": "Reference filter example for index `0`. Use additional indices such as `filter[references][1][chapterId]` for more references.",
             "schema": {
               "type": "number",
               "minimum": 1,
@@ -25232,7 +25232,7 @@
             "in": "query",
             "style": "form",
             "explode": false,
-            "description": "Comma-separated Quran Reflect post type IDs. Use `1` to return reflections, `2` to return lessons, or include both values to search both content types. `1` means Reflection, a personal and heart-centered response to an ayah; see https://quranreflect.com/faq. `2` means Lesson, a knowledge-based takeaway from an ayah focused on explaining a benefit or point of understanding.",
+            "description": "Comma-separated client-visible Quran Reflect PostType IDs. Re-reflect is moderation-only and is excluded; requesting only that type returns an empty feed.",
             "schema": {
               "type": "array",
               "items": {
@@ -25274,7 +25274,7 @@
             "name": "filter[verifiedOnly]",
             "required": false,
             "in": "query",
-            "description": "When `true`, return only verified Quran Reflect content in the lessons and reflections feed. Public ayah-by-ayah reads typically combine this with the documented Quran reference filters.",
+            "description": "Whether to limit the feed to verified contributors. Public ayah-by-ayah reads typically combine this with indexed reference filters such as `filter[references][0][chapterId]`, `filter[references][0][from]`, and `filter[references][0][to]`.",
             "schema": {
               "default": false,
               "type": "boolean",
@@ -25693,7 +25693,7 @@
             "name": "postTypeIds",
             "required": false,
             "in": "query",
-            "description": "Filter a user's Quran Reflect lessons and reflections by post type. Use `1` to return reflections, `2` to return lessons, or include both values to return both content types.\n\n- `1` = Reflection: A personal, heart-centered response to an ayah, how it affects, reminds, or changes a person; it is broader and can come from any thoughtful contributor. To learn more, please visit [https://quranreflect.com/faq](https://quranreflect.com/faq).\n- `2` = Lesson: A knowledge-based takeaway from an ayah, closer to a scholarly insight, focused more on explaining a benefit or point of understanding.",
+            "description": "Array of client-visible post type IDs. Re-reflect is excluded; requesting only that type returns an empty result.",
             "schema": {
               "type": "array",
               "items": {
