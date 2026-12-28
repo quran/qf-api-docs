@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "@docusaurus/Link";
 import clsx from "clsx";
 import { copyToClipboard } from "@site/src/lib/clipboard";
 import { NEXT_JS_STARTER_COMMAND } from "@site/src/lib/onboarding";
@@ -67,7 +68,13 @@ export default function StarterCommandCard({
         <a href="https://dev-console.quran.foundation/projects/new">
           Backend/server app in Developer Console
         </a>{" "}
-        and save its client secret. The starter’s search feature needs separate
+        and save its client secret. Or have this command create it for you:{" "}
+        <Link to="/docs/tutorials/oidc/starter-with-npx/#cli-provisioning">
+          sign in from your terminal
+        </Link>
+        , then add <code>--provision-app</code> and, if you accept the{" "}
+        <Link to="/legal/developer-terms/">Developer Terms</Link>,{" "}
+        <code>--accept-terms</code>. The starter’s search feature needs separate
         pre-live permission.
       </p>
       <div className={styles.commandRow}>

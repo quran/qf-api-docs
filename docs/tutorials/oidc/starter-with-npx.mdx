@@ -99,10 +99,12 @@ npx @quranjs/create-app@latest apps create \
   --name my-quran-app \
   --capability api-access \
   --platform server \
-  --env prelive \
+  --env production \
   --accept-terms \
   --yes
 ```
+
+This app reads Quran content and has no Quran ID sign-in. Its production credentials read all 114 surahs; pre-live credentials (`--env prelive`, the default) read Surahs 1 and 2 only.
 
 Key `apps create` and `apps list` flags:
 
@@ -126,7 +128,7 @@ Key `apps create` and `apps list` flags:
 When creating a project, pass `--provision-app` (or `--no-provision-app` to skip) together with `--accept-terms`, `--capability api-access|oauth`, `--policy-uri <https-url>`, `--tos-uri <https-url>`, `--env prelive|production`, and `--api-base-url <url>` to write provisioned `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, and `QF_ENV` credentials directly into `.env.local`. The secret is written to the file either way; `--show-secret` only also prints it to the terminal, so leave it out of logs and CI:
 
 ```bash
-npx @quranjs/create-app@latest my-quran-proxy --template proxy --provision-app --capability api-access --env prelive --accept-terms --yes
+npx @quranjs/create-app@latest my-quran-proxy --template proxy --provision-app --capability api-access --env production --accept-terms --yes
 ```
 
 ## What You Get

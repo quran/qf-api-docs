@@ -40,8 +40,10 @@ export QF_CLI_TOKEN="qf_cli_..."
 npx @quranjs/create-app@latest whoami --json
 
 # Only pass --accept-terms after the developer reviews /legal/developer-terms and confirms
-npx @quranjs/create-app@latest apps create --name my-quran-app --capability api-access --platform server --env prelive --env-path .env --accept-terms --yes --json
+npx @quranjs/create-app@latest apps create --name my-quran-app --capability api-access --platform server --env production --env-path .env --accept-terms --yes --json
 ```
+
+This app reads Quran content and has no Quran ID sign-in. Its production credentials read all 114 surahs; pre-live credentials (`--env prelive`, the default) read Surahs 1 and 2 only.
 
 Agents can fetch version-matched guidance from the CLI:
 

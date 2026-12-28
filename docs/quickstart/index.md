@@ -24,6 +24,29 @@ Use this quickstart after choosing Content APIs from the [Developer Journey](/do
 A browser or mobile app must not embed a Content API `client_secret`. If it needs Content API data, call your own backend, which holds the secret and makes the Content API request.
 :::
 
+## Create Your App
+
+Create a **Backend/server app** in Developer Console or from your terminal. Both ways create the app in pre-live and production.
+
+### In Developer Console
+
+[Create your app](https://dev-console.quran.foundation/projects/new) in the browser, then copy its pre-live Client ID and Client Secret. The secret is shown only once.
+
+### From Your Terminal
+
+With Node.js installed, run:
+
+```bash
+npx @quranjs/create-app@latest login
+npx @quranjs/create-app@latest apps create
+```
+
+The first command opens your browser to sign in. The second asks for a name, asks you to accept the [Developer Terms](/legal/developer-terms), and saves `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, and `QF_ENV` in `.env`.
+
+These are your pre-live credentials, which the examples below use. To save your production credentials instead, add `--env production` to the second command. To get the other environment's secret later, open your app in Developer Console, go to **Credentials**, switch to that environment, and rotate its Client Secret.
+
+For more options, and for AI agents and CI, see [Starter With NPX](/docs/tutorials/oidc/starter-with-npx#cli-provisioning).
+
 :::note Which Content scope to request
 Request the Content scopes listed in your app's approved permissions in [Developer Console](https://dev-console.quran.foundation/projects):
 
@@ -38,7 +61,7 @@ The token request examples below request three of these scopes. If your credenti
 :::info Quick Summary
 **Audience:** Backend teams, server-rendered apps, and web apps that proxy Content API calls through a server.
 
-**Prerequisites:** A **Backend/server app** from [Developer Console](https://dev-console.quran.foundation/projects) (or, starting with `@quranjs/create-app` 0.4.0, provisioned with `npx @quranjs/create-app@latest login` and `npx @quranjs/create-app@latest apps create --capability api-access`), its `client_id`, and its one-time `client_secret`. **Frontend or mobile app** clients cannot use this Client Credentials flow because they do not have a client secret. Developer Console provisions both pre-live and production credentials immediately: use pre-live for safe testing (Surahs 1–2 only), and use your production credentials right away for default Content read permissions (the full 114-surah dataset, with no manual approval wait). Manual Quran Foundation approval is only required for additional Production permissions such as Search, Analytics events, App State, or User APIs that access user data.
+**Prerequisites:** A **Backend/server app** ([create one](#create-your-app) in Developer Console or from your terminal), its `client_id`, and its one-time `client_secret`. **Frontend or mobile app** clients cannot use this Client Credentials flow because they do not have a client secret. Every new app has both pre-live and production credentials immediately: use pre-live for safe testing (Surahs 1–2 only), and use your production credentials right away for default Content read permissions (the full 114-surah dataset, with no manual approval wait). Manual Quran Foundation approval is only required for additional Production permissions such as Search, Analytics events, App State, or User APIs that access user data.
 
 **Recommended path:** Use the official JS/TS SDK for JavaScript or TypeScript backends, or scaffold a thin backend proxy with `npx @quranjs/create-app@latest my-quran-proxy --template proxy` (requires `@quranjs/create-app` 0.4.0 or later). Use raw HTTP for non-JS stacks or when you want to inspect the OAuth2 Client Credentials flow directly.
 

@@ -197,6 +197,9 @@
   color: var(--qf-text-primary);
 }
 
+/* a command-line flag stays on one line: "--" never splits from its name */
+.flag { white-space: nowrap; }
+
 /* the one step back */
 .cardSupporting {
   margin: 0;
@@ -291,9 +294,10 @@
   border-radius: var(--ifm-global-radius);
 }
 
-/* the command strip goes back up to elevated on its canvas parent */
+/* the command strip goes back up to elevated on its canvas parent;
+   code inside the card's text keeps the normal inline style */
 .starterCard :global(pre),
-.starterCard :global(code) {
+.starterCard :global(div > code) {
   background: var(--qf-surface-card);
   border: 1px solid var(--qf-border-card);
   border-radius: var(--ifm-global-radius);

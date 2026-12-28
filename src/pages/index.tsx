@@ -12,6 +12,8 @@ const PAGE_DESCRIPTION =
   "Add Quran content and connected user features to your app with Quran Foundation APIs and Quran ID.";
 const CREATE_APP_URL = "https://dev-console.quran.foundation/projects/new";
 const DEVELOPER_CONSOLE_URL = "https://dev-console.quran.foundation/projects";
+const TERMINAL_GUIDE_URL =
+  "/docs/tutorials/oidc/starter-with-npx/#cli-provisioning";
 const QURAN_ID_OVERVIEW = "/docs/quran-id/";
 const QURAN_ID_GUIDE = "/docs/tutorials/oidc/getting-started-with-oauth2/";
 const SUPPORT_EMAIL_URL = "mailto:developers@quran.com";
@@ -273,9 +275,49 @@ function ImplementationChoices() {
           Choose how to build
         </h2>
         <p className={styles.sectionIntro}>
-          Create your app in Developer Console, then start with a template, use
-          an SDK, or call the APIs directly.
+          Create your app in Developer Console or from your terminal. Then
+          start with a template, use an SDK, or call the APIs directly.
         </p>
+
+        <ul className={`${styles.cardGrid} ${styles.cardGridTwo}`}>
+          <li className={styles.card}>
+            <p className={styles.cardLabel}>Developer Console</p>
+            <h3 className={styles.exchangeHeading}>
+              Create your app in the browser
+            </h3>
+            <p className={styles.cardText}>
+              Sign in, name your app, and accept the Developer Terms. You get a
+              Client ID and Client Secret for pre-live and production.
+            </p>
+            <a className={styles.cardLink} href={CREATE_APP_URL}>
+              Create your app <span aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li className={styles.card}>
+            <p className={styles.cardLabel}>Terminal</p>
+            <h3 className={styles.exchangeHeading}>
+              Create your app with two commands
+            </h3>
+            <p className={styles.cardText}>
+              <code>npx @quranjs/create-app@latest login</code>
+            </p>
+            <p className={styles.cardText}>
+              <code>npx @quranjs/create-app@latest apps create</code>
+            </p>
+            <p className={styles.cardText}>
+              The second command asks for a name, asks you to accept the
+              Developer Terms, and saves your pre-live credentials in{" "}
+              <code>.env</code>. Add{" "}
+              <code className={styles.flag}>--env production</code> to save
+              production credentials instead, and{" "}
+              <code className={styles.flag}>--capability oauth</code> if your
+              users sign in with Quran ID.
+            </p>
+            <Link className={styles.cardLink} to={TERMINAL_GUIDE_URL}>
+              Read the terminal guide <span aria-hidden="true">→</span>
+            </Link>
+          </li>
+        </ul>
 
         <StarterCommandCard className={styles.starterCard} headingLevel="h3" />
 
