@@ -1,0 +1,143 @@
+---
+title: "Layered Translations"
+description: "Render a layered translation from the Quran Foundation Content API: collapsed and expanded forms, groups of alternative wordings, default options and footnotes."
+sidebar_label: "Layered Translations"
+displayed_sidebar: APIsSidebar
+---
+
+# Layered Translations
+
+A layered translation gives the translation of a verse in two forms, collapsed and expanded. Inside
+each form, some places have a group of alternative wordings. Your reader can switch between the two
+forms, and between the wordings of each group.
+
+Two endpoints serve it:
+
+| Endpoint | Use it to |
+| --- | --- |
+| [`GET /layered_translations/count_within_range`](/docs/content_apis_versioned/count-layered-translations-within-range) | Find which verses in a range have a layered translation |
+| [`GET /layered_translations/by_verse/{verse_key}`](/docs/content_apis_versioned/get-layered-translation-by-verse) | Get the layered translation of one verse |
+
+Both need the `content.translations.read` scope. Tokens with the legacy `content.read` or `content`
+scope also work. See [OAuth2 Scopes](/docs/user_related_apis_versioned/scopes#granular-content-scopes).
+
+:::note Production only
+The layered translation endpoints are available in production only. They are not available in the prelive
+environment, which holds only surahs 1 and 2. Layered translations currently cover surahs 36 and 67.
+:::
+
+## Find the verses
+
+```bash
+curl "https://apis.quran.foundation/content/api/v4/layered_translations/count_within_range?from=67:1&to=67:3" \
+  -H "x-auth-token: <YOUR_ACCESS_TOKEN>" \
+  -H "x-client-id: <YOUR_CLIENT_ID>"
+```
+
+```json
+{ "67:1": 1, "67:2": 1, "67:3": 1 }
+```
+
+Verses without a layered translation are left out, so check whether the verse key is present. An
+empty object means that no verse in the range has one.
+
+## What the response contains
+
+`by_verse` returns the two forms and the groups. The text in this example is placeholder text:
+
+```json
+{
+  "collapsed_template": "Placeholder text with {{g:g1}}.",
+  "expanded_template": "Longer placeholder text with {{g:g1}} and a footnote.<sup foot_note=\"5\">1</sup>",
+  "groups": [
+    {
+      "group_key": "g1",
+      "position": 1,
+      "default_option_key": "opt_1",
+      "explanation_html": "Placeholder explanation of the two wordings.",
+      "options": [
+        {
+          "option_key": "opt_1",
+          "position": 1,
+          "collapsed_html": "wording one",
+          "expanded_html": "the expanded form of wording one"
+        },
+        {
+          "option_key": "opt_2",
+          "position": 2,
+          "collapsed_html": "wording two",
+          "expanded_html": "the expanded form of wording two"
+        }
+      ]
+    }
+  ]
+}
+```
+
+- **Templates**: `collapsed_template` and `expanded_template` are HTML. A placeholder such as
+  `{{g:g1}}` marks where the group with `group_key` `g1` goes.
+- **Tokens**: `collapsed_tokens` and `expanded_tokens` are the same templates already split into
+  parts. A `text` token has `html`, and an `alt_group` token has `group_key`.
+- **Groups**: each group has its `options` and an `explanation_html`, which can be `null` or empty.
+  A verse with no alternative wordings has an empty `groups` list. A `group_key` is unique only
+  within its verse.
+- **Options**: each option has the wording for both forms, `collapsed_html` and `expanded_html`.
+- **Default option**: `default_option_key` names the option to show until the reader chooses another.
+
+## Render a verse
+
+1. Choose the form to show, collapsed or expanded.
+2. Replace each placeholder with the HTML of one option of that group, for the same form. Start with
+   the default option.
+3. When the reader chooses another option, render again with its `option_key`.
+
+```javascript
+const PLACEHOLDER = /\{\{\s*g:([A-Za-z0-9_-]+)\s*\}\}/g;
+
+// form: "collapsed" or "expanded"
+// chosen: the reader's choices, for example { g1: "opt_2" }
+function renderLayeredTranslation(data, form, chosen = {}) {
+  const groups = new Map(data.groups.map((group) => [group.group_key, group]));
+
+  return data[`${form}_template`].replace(PLACEHOLDER, (placeholder, groupKey) => {
+    const group = groups.get(groupKey);
+    if (!group) return "";
+
+    const optionKey = chosen[groupKey] ?? group.default_option_key;
+    const option = group.options.find((item) => item.option_key === optionKey);
+    return option ? option[`${form}_html`] : "";
+  });
+}
+```
+
+With the example above, `renderLayeredTranslation(data, "collapsed")` returns
+`Placeholder text with wording one.`
+
+A group can have a single option. It then has nothing to switch, but it can still have an
+explanation.
+
+:::tip Rendering from tokens
+Use the tokens if you want to build each group as its own component. A text token is a fragment of
+HTML, so a tag can open in one token and close in another: join the parts before you parse them as
+HTML. Text that is only whitespace has no token, so two groups with only a space between them come as
+two `alt_group` tokens in a row. Use the template when you need the exact spacing.
+:::
+
+## Show footnotes
+
+Templates and options can contain footnote markers such as `<sup foot_note="5">1</sup>`. The
+`foot_note` attribute is the footnote ID. Get its text from
+[`GET /foot_notes/{id}`](/docs/content_apis_versioned/get-foot-note), which uses the same scope. If you
+sanitize the HTML, keep the `sup` tag and its `foot_note` attribute.
+
+## Choose the language
+
+- Without parameters, the endpoints use the English layered translation.
+- `language` asks for another language. If it has no layered translation, you get the English one,
+  and `meta.fallback_used` is `true`.
+- Arabic is the exception: `language=ar` falls back to English only when you also send
+  `fallback_to_english=true`.
+- `resource_id` selects one layered translation by ID, whatever the `language`. The ID is in
+  `resource.id` of the `by_verse` response.
+
+When nothing matches, `by_verse` returns `404` and `count_within_range` returns `{}`.

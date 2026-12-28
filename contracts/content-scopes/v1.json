@@ -11,7 +11,7 @@
     },
     "policy": {
       "path": "contracts/content-scopes/policy.json",
-      "sha256": "6ff0a3cafe5db5ca502342777ae367be04a49b5936d8dd2e60d1d38619ab9c3d"
+      "sha256": "f2b321474c2f4700dd5467ccde2affd80ef57a6ceb2dacbeec80f81b8d4c230a"
     }
   },
   "responseBoundary": {
@@ -117,7 +117,7 @@
       "description": "Translation catalogs, information, verse translations and footnotes.",
       "grantType": "read",
       "operationCount": 13,
-      "supplementalOperationCount": 1,
+      "supplementalOperationCount": 3,
       "sourceRows": [
         47,
         52,
@@ -918,6 +918,24 @@
         "rule": "the word hadith present in the path"
       },
       {
+        "gatewayPath": "/api/v4/layered_translations/by_verse/:verse_key",
+        "granularAnyOf": [
+          "content.translations.read"
+        ],
+        "rule": "the word translations present in the path segment layered_translations",
+        "assignmentDate": "2026-12-22",
+        "assignmentSource": "owner instruction"
+      },
+      {
+        "gatewayPath": "/api/v4/layered_translations/count_within_range",
+        "granularAnyOf": [
+          "content.translations.read"
+        ],
+        "rule": "the word translations present in the path segment layered_translations",
+        "assignmentDate": "2026-12-22",
+        "assignmentSource": "owner instruction"
+      },
+      {
         "gatewayPath": "/api/v4/mushafs",
         "granularAnyOf": [
           "content.quran.read"
@@ -1002,9 +1020,9 @@
   "counts": {
     "sheetRowsTotal": 208,
     "contentRowsMapped": 95,
-    "supplementalOperationsAssigned": 16,
+    "supplementalOperationsAssigned": 18,
     "supplementalOperationsUnassigned": 3,
-    "operationsTotal": 111,
+    "operationsTotal": 113,
     "outOfScopeOperations": 11,
     "regressionInventoryRows": 113,
     "byScope": {
@@ -5826,6 +5844,100 @@
       "responseBoundary": "endpoint-family-not-data-isolation",
       "appCredentialsOnlyScopes": [
         "content.hadith.read"
+      ],
+      "deprecatedForNewClients": [
+        "content.read",
+        "content"
+      ]
+    },
+    {
+      "routeId": "content.v4.supplemental.layered_translations.by_verse.verse_key",
+      "origin": "owner-assignment",
+      "service": "content",
+      "gatewayService": "content",
+      "method": "GET",
+      "gatewayPath": "/api/v4/layered_translations/by_verse/:verse_key",
+      "upstreamPath": "/api/v4/layered_translations/by_verse/:verse_key",
+      "openApiPath": "/layered_translations/by_verse/{verse_key}",
+      "openApiDocument": "openAPI/content/v4.json",
+      "operationId": "get-layered-translation-by-verse",
+      "pathParams": [
+        "verse_key"
+      ],
+      "sourceRows": [],
+      "assignmentRule": "the word translations present in the path segment layered_translations",
+      "assignmentDate": "2026-12-22",
+      "assignmentSource": "owner instruction",
+      "sheetLabel": "Translation Scope",
+      "sheetLabelOriginal": null,
+      "labelOverride": null,
+      "environments": [
+        "production"
+      ],
+      "authContext": "app-compatible-public-read",
+      "legacyAnyOf": [
+        "content.read",
+        "content"
+      ],
+      "legacyMatchSource": "src/utils/scopes/index.ts :: Oauth2WildcardScopes['GET /content/*']",
+      "legacyRuleId": "gateway-wildcard-content-get",
+      "granularAnyOf": [
+        "content.translations.read"
+      ],
+      "quotaBuckets": [
+        "content.read",
+        "content"
+      ],
+      "rateLimitPolicyId": "preserve-existing-content-read-policy",
+      "responseBoundary": "endpoint-family-not-data-isolation",
+      "appCredentialsOnlyScopes": [
+        "content.translations.read"
+      ],
+      "deprecatedForNewClients": [
+        "content.read",
+        "content"
+      ]
+    },
+    {
+      "routeId": "content.v4.supplemental.layered_translations.count_within_range",
+      "origin": "owner-assignment",
+      "service": "content",
+      "gatewayService": "content",
+      "method": "GET",
+      "gatewayPath": "/api/v4/layered_translations/count_within_range",
+      "upstreamPath": "/api/v4/layered_translations/count_within_range",
+      "openApiPath": "/layered_translations/count_within_range",
+      "openApiDocument": "openAPI/content/v4.json",
+      "operationId": "count-layered-translations-within-range",
+      "pathParams": [],
+      "sourceRows": [],
+      "assignmentRule": "the word translations present in the path segment layered_translations",
+      "assignmentDate": "2026-12-22",
+      "assignmentSource": "owner instruction",
+      "sheetLabel": "Translation Scope",
+      "sheetLabelOriginal": null,
+      "labelOverride": null,
+      "environments": [
+        "production"
+      ],
+      "authContext": "app-compatible-public-read",
+      "legacyAnyOf": [
+        "content.read",
+        "content"
+      ],
+      "legacyMatchSource": "src/utils/scopes/index.ts :: Oauth2WildcardScopes['GET /content/*']",
+      "legacyRuleId": "gateway-wildcard-content-get",
+      "granularAnyOf": [
+        "content.translations.read"
+      ],
+      "quotaBuckets": [
+        "content.read",
+        "content"
+      ],
+      "rateLimitPolicyId": "preserve-existing-content-read-policy",
+      "responseBoundary": "endpoint-family-not-data-isolation",
+      "appCredentialsOnlyScopes": [
+        "content.translations.read"
       ],
       "deprecatedForNewClients": [
         "content.read",

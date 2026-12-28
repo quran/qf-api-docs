@@ -47,7 +47,7 @@ test('ignores Path Item metadata instead of treating it as an operation', () => 
   const doc = structuredClone(contentApi);
   doc.paths['/chapters'].parameters = [];
   doc.paths['/chapters'].summary = 'Chapters';
-  assert.equal(apply(doc).applied, 111);
+  assert.equal(apply(doc).applied, 113);
 });
 
 test('rejects an operation-level empty security override', () => {
