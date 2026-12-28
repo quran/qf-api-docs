@@ -80,6 +80,21 @@
   },
   {
     "endpoint": "/v1/posts/feed",
+    "parameter": "filter[references][0][chapterId]",
+    "replaces": {
+      "name": "filter[references][0][chapterId]",
+      "required": false,
+      "in": "query",
+      "description": "Reference filter example for index `0`. Use additional indices such as `filter[references][1][chapterId]` for more references.",
+      "schema": {
+        "type": "number",
+        "minimum": 1
+      }
+    },
+    "description": "Chapter number for Quran reference filter index `0`. Use matching `from` and `to` values to target a specific ayah or passage. Use additional indices such as `filter[references][1][chapterId]` for more references."
+  },
+  {
+    "endpoint": "/v1/posts/feed",
     "parameter": "filter[references][0][from]",
     "replaces": {
       "name": "filter[references][0][from]",
