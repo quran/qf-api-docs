@@ -9,17 +9,18 @@
  *
  * What stays as it is in v4.json: everything else on these five operations (`summary`,
  * `description`, `tags`, `operationId`, `security`, `servers`, `x-qf-scopes`), every other path,
- * and every schema another operation uses. v1.json is only read.
+ * every schema another operation uses, and the order of keys. v1.json is only read.
  *
- * Structure always comes from v1.json: fields, types, enums, formats, limits, defaults, `required`
- * and response codes. Wording does not: where v4.json already has a description or an example, it
- * keeps its own, unless the type or enum of that field or parameter changed. This also holds for
- * wording an earlier run copied. To take newer wording from v1.json, delete the old text from
- * v4.json and run the script again.
+ * All the rest follows v1.json on every run, so an edit to it in v4.json does not last. The only
+ * exception is the wording people wrote for the Content API: it lives in
+ * `quran-reflect-content-wording.json`, next to this file. Each entry there names one parameter,
+ * response or schema property, its `description`, `example` or `examples`, and in `writtenFor` the
+ * type, enum, limits and default it was written for. When these differ in v1.json, or the field is
+ * gone, the script uses v1.json and prints a warning, so that the entry can be corrected or removed.
  *
- * A response example must match the new schema. When it does not, the script first adds missing
- * required fields that have a default value, then falls back to the example in v1.json, and fails
- * if that one does not match either.
+ * A response example must match the schema. When a hand-written one does not, the script first adds
+ * missing required fields that have a default value, then uses the example in v1.json with a
+ * warning, and fails if that one does not match either.
  *
  * Fields in SKIPPED_FIELDS are never copied, at any depth.
  *
@@ -39,6 +40,7 @@ const { validate } = require('./lib/json-schema-lite.cjs');
 const repoRoot = path.join(__dirname, '..');
 const sourcePath = path.join(repoRoot, 'openAPI', 'user-related-apis', 'v1.json');
 const targetPath = path.join(repoRoot, 'openAPI', 'content', 'v4.json');
+const wordingPath = path.join(__dirname, 'quran-reflect-content-wording.json');
 
 const TARGET_PREFIX = '/quran-reflect';
 const ENDPOINTS = [
@@ -60,6 +62,7 @@ const SKIPPED_FIELDS = {
   reviewStatus: 'moderation: whether a moderator has reviewed the post',
 };
 
+const MEDIA_TYPE = 'application/json';
 const SCHEMA_REF = '#/components/schemas/';
 // Used when v4.json already has a different schema with the same name for another endpoint.
 const RENAME_PREFIX = 'QuranReflect';
@@ -69,7 +72,7 @@ const isObject = (value) => typeof value === 'object' && value !== null && !Arra
 const isSkipped = (name) => Object.hasOwn(SKIPPED_FIELDS, name);
 const isRef = (value) => typeof value === 'string' && value.startsWith('#/');
 const mapValues = (object, change) =>
-  Object.fromEntries(Object.entries(object).map(([key, value]) => [key, change(value, key)]));
+  Object.fromEntries(Object.entries(object).map(([key, value]) => [key, change(value)]));
 
 /** Copy a node without the skipped fields: in `properties`, in `required` and inside examples. */
 const withoutSkipped = (node, inExample = false) => {
@@ -141,81 +144,65 @@ const inOrderOf = (next, previous) => {
   return Object.fromEntries([...keys].map((key) => [key, inOrderOf(next[key], known[key])]));
 };
 
-/** What a schema accepts. When this changes, the old wording may no longer be true. */
-const typeKey = (schema) =>
-  isObject(schema)
-    ? JSON.stringify([
-        schema.$ref,
-        schema.type,
-        schema.enum?.map((value) => JSON.stringify(value)).sort(),
-        typeKey(schema.items),
-        ...['allOf', 'anyOf', 'oneOf'].map((key) => schema[key]?.map(typeKey)),
-      ])
-    : undefined;
-
-/** Take the examples of `from`. `example` and `examples` exclude each other, so both are replaced. */
-const withExamplesOf = (node, from = {}) => {
-  const { example: _example, examples: _examples, ...result } = node;
-  for (const key of ['example', 'examples']) {
-    if (Object.hasOwn(from, key)) result[key] = from[key];
-  }
-  return result;
-};
-
-const withWordingOf = (next, previous) => {
-  const hasExample = Object.hasOwn(previous, 'example') || Object.hasOwn(previous, 'examples');
-  const result = hasExample ? withExamplesOf(next, previous) : { ...next };
-  if (Object.hasOwn(previous, 'description')) result.description = previous.description;
-  return result;
-};
-
-/** Merge the entries both objects have; entries only `next` has stay as they are. */
-const mergeEntries = (next, previous, merge) =>
-  mapValues(next, (value, key) =>
-    isObject(previous) && Object.hasOwn(previous, key) ? merge(value, previous[key]) : value,
-  );
-
-/** `next` with the wording of `previous`, for the schema and everything inside it. */
-const mergeSchema = (next, previous) => {
-  if (!isObject(next) || !isObject(previous) || typeKey(next) !== typeKey(previous)) return next;
-  const result = withWordingOf(next, previous);
-  if (next.properties) {
-    result.properties = mergeEntries(next.properties, previous.properties, mergeSchema);
-  }
-  if (next.items) result.items = mergeSchema(next.items, previous.items);
-  for (const key of ['allOf', 'anyOf', 'oneOf']) {
-    if (next[key]) result[key] = next[key].map((item, i) => mergeSchema(item, previous[key]?.[i]));
-  }
-  return result;
-};
-
-/** The same for a parameter or for one media type of a response. */
-const mergeSchemaHolder = (next, previous) => {
-  if (typeKey(next.schema) !== typeKey(previous.schema)) return next;
-  const result = withWordingOf(next, previous);
-  if (next.schema) result.schema = mergeSchema(next.schema, previous.schema);
-  return result;
-};
-
-const mergeResponse = (next, previous) => {
-  const result = withWordingOf(next, previous);
-  if (next.content) {
-    result.content = mergeEntries(next.content, previous.content, mergeSchemaHolder);
-  }
-  return result;
-};
-
-/** Known parameters keep their place in v4.json; new ones go last. */
-const mergeParameters = (next, previous = []) => {
-  const identity = (parameter) => `${parameter.in} ${parameter.name}`;
-  const position = new Map(previous.map((parameter, index) => [identity(parameter), index]));
-  const rank = (parameter) => position.get(identity(parameter)) ?? previous.length;
+/** The same for a parameter list, where a parameter is known by its place and name. */
+const parametersInOrderOf = (next, previous = []) => {
+  const rank = (parameter) => {
+    const index = previous.findIndex(
+      (item) => item.in === parameter.in && item.name === parameter.name,
+    );
+    return index === -1 ? previous.length : index;
+  };
   return [...next]
     .sort((a, b) => rank(a) - rank(b))
-    .map((parameter) => {
-      const known = previous[rank(parameter)];
-      return known ? inOrderOf(mergeSchemaHolder(parameter, known), known) : parameter;
-    });
+    .map((parameter) => inOrderOf(parameter, previous[rank(parameter)]));
+};
+
+/** The facts a text may mention. When one of them changes, the hand-written text may be wrong. */
+const factsOf = (schema = {}) => ({
+  $ref: schema.$ref,
+  type: schema.type,
+  enum: schema.enum && [...schema.enum].sort(),
+  minimum: schema.minimum,
+  maximum: schema.maximum,
+  default: schema.default,
+  items: schema.items && factsOf(schema.items),
+});
+
+/** The part of the document a wording entry is about, and the schema that describes it. */
+const findPlace = (document, { schema: name, property, endpoint, parameter, response }) => {
+  if (name) {
+    const node = document.components.schemas[name]?.properties?.[property];
+    return { node, schema: node };
+  }
+  const operation = document.paths[endpoint]?.get;
+  if (parameter) {
+    const node = operation?.parameters?.find((item) => item.name === parameter);
+    return { node, schema: node?.schema };
+  }
+  const node = operation?.responses[response];
+  const media = node?.content?.[MEDIA_TYPE];
+  return { node, media, schema: media?.schema };
+};
+
+/** Put the hand-written wording into the document. Returns a warning for each unusable entry. */
+const applyWording = (document, wording) => {
+  const warnings = [];
+  for (const { writtenFor, description, example, examples, ...place } of wording) {
+    const { node, media, schema } = findPlace(document, place);
+    if (!node || !isDeepStrictEqual(factsOf(schema), factsOf(writtenFor))) {
+      const reason = node ? 'has changed in v1.json' : 'is not in v1.json';
+      warnings.push(`wording not used: ${Object.values(place).join(' ')} ${reason}`);
+      continue;
+    }
+    if (description !== undefined) node.description = description;
+    if (example !== undefined) node.example = example;
+    if (examples && media) {
+      // `example` and `examples` exclude each other.
+      delete media.example;
+      media.examples = examples;
+    }
+  }
+  return warnings;
 };
 
 const resolveSchema = (schema, schemas) =>
@@ -284,28 +271,31 @@ const exampleErrors = (media, schemas) => {
 };
 
 /**
- * Build the new Content API document. Neither input is changed.
+ * Build the new Content API document. The inputs are not changed.
  *
  * @param {object} source - parsed v1.json.
  * @param {object} target - parsed v4.json.
+ * @param {object[]} wording - parsed quran-reflect-content-wording.json.
  * @returns {{document: object, added: string[], renamed: string[], dropped: string[],
- *   replacedExamples: string[]}} result.
+ *   warnings: string[]}} result.
  */
-const sync = (source, target) => {
+const sync = (source, target, wording) => {
   const document = structuredClone(target);
+  const worded = structuredClone(source);
   const fail = (errors) => {
     throw new Error(`QuranReflect OpenAPI sync failed:\n  - ${errors.join('\n  - ')}`);
   };
 
   const missing = [];
   const operations = ENDPOINTS.map((endpoint) => {
-    const from = source.paths?.[endpoint]?.get;
+    const from = worded.paths?.[endpoint]?.get;
     const to = document.paths?.[`${TARGET_PREFIX}${endpoint}`]?.get;
     if (!from?.responses) missing.push(`GET ${endpoint} is missing from v1.json`);
     if (!to?.responses) missing.push(`GET ${TARGET_PREFIX}${endpoint} is missing from v4.json`);
     return { from, to };
   });
   if (missing.length > 0) fail(missing);
+  const warnings = applyWording(worded, wording);
 
   const schemas = document.components.schemas;
   const synced = ({ parameters, responses }) => ({ parameters, responses });
@@ -324,12 +314,8 @@ const sync = (source, target) => {
   }
   const usedElsewhere = schemasUsedBy(rest, (name) => schemas[name]);
 
-  const mergedSchema = (schema, previousName) => {
-    const previous = withoutSkipped(schemas[previousName]);
-    return inOrderOf(mergeSchema(schema, previous), previous);
-  };
   const incoming = operations.map(({ from }) => withoutSkipped(synced(from)));
-  const sourceSchema = (name) => withoutSkipped(source.components?.schemas?.[name]);
+  const sourceSchema = (name) => withoutSkipped(worded.components.schemas[name]);
   const wanted = new Map(
     [...schemasUsedBy(incoming, sourceSchema)].map((name) => [name, sourceSchema(name)]),
   );
@@ -349,8 +335,7 @@ const sync = (source, target) => {
     size = renamed.size;
     for (const [name, schema] of wanted) {
       if (!usedElsewhere.has(name) || renamed.has(name)) continue;
-      const merged = mergedSchema(renameRefs(schema, renamed), name);
-      if (!isDeepStrictEqual(merged, schemas[name])) renamed.add(name);
+      if (!isDeepStrictEqual(renameRefs(schema, renamed), schemas[name])) renamed.add(name);
     }
   }
   for (const name of renamed) {
@@ -362,44 +347,37 @@ const sync = (source, target) => {
   if (errors.length > 0) fail(errors);
 
   const added = [];
-  const merged = [...wanted].map(([name, schema]) => {
+  for (const [name, schema] of wanted) {
     const newName = renamed.has(name) ? `${RENAME_PREFIX}${name}` : name;
-    const isKnown = Object.hasOwn(schemas, newName);
-    if (!isKnown) added.push(newName);
-    return [newName, mergedSchema(renameRefs(schema, renamed), isKnown ? newName : name)];
-  });
-  for (const [name, schema] of merged) schemas[name] = schema;
+    if (!Object.hasOwn(schemas, newName)) added.push(newName);
+    schemas[newName] = inOrderOf(renameRefs(schema, renamed), schemas[newName]);
+  }
 
-  const replacedExamples = [];
   operations.forEach(({ to }, index) => {
     const { parameters, responses } = renameRefs(incoming[index], renamed);
-    const previous = withoutSkipped(synced(to));
-    if (parameters) to.parameters = mergeParameters(parameters, previous.parameters);
+    if (parameters) to.parameters = parametersInOrderOf(parameters, to.parameters);
     else delete to.parameters;
 
-    to.responses = inOrderOf(
-      mergeEntries(responses, previous.responses, mergeResponse),
-      previous.responses,
-    );
-    for (const [status, response] of Object.entries(to.responses)) {
-      for (const [mediaType, media] of Object.entries(response.content ?? {})) {
-        if (!media.schema) continue;
-        const place = `GET ${TARGET_PREFIX}${ENDPOINTS[index]} ${status}`;
-        const own = mapExamples(media, (value) =>
-          withRequiredDefaults(value, media.schema, schemas),
-        );
-        const fallback = withExamplesOf(media, responses[status].content[mediaType]);
-        const ownErrors = exampleErrors(own, schemas);
-        if (ownErrors.length === 0) {
-          response.content[mediaType] = own;
-        } else if (exampleErrors(fallback, schemas).length === 0) {
-          response.content[mediaType] = fallback;
-          replacedExamples.push(place);
-        } else {
-          errors.push(`${place}: the example does not match the schema: ${ownErrors.join('; ')}`);
-        }
+    for (const [status, response] of Object.entries(responses)) {
+      const media = response.content?.[MEDIA_TYPE];
+      if (!media?.schema) continue;
+      const place = `${ENDPOINTS[index]} ${status}`;
+      const own = mapExamples(media, (value) => withRequiredDefaults(value, media.schema, schemas));
+      const generated = renameRefs(
+        withoutSkipped(source.paths[ENDPOINTS[index]].get.responses[status].content[MEDIA_TYPE]),
+        renamed,
+      );
+      const ownErrors = exampleErrors(own, schemas);
+      if (ownErrors.length === 0) {
+        response.content[MEDIA_TYPE] = own;
+      } else if (exampleErrors(generated, schemas).length === 0) {
+        response.content[MEDIA_TYPE] = generated;
+        warnings.push(`example not used: ${place} does not match its schema: ${ownErrors[0]}`);
+      } else {
+        errors.push(`${place}: the example does not match the schema: ${ownErrors.join('; ')}`);
       }
     }
+    to.responses = inOrderOf(responses, to.responses);
   });
   if (errors.length > 0) fail(errors);
 
@@ -425,7 +403,7 @@ const sync = (source, target) => {
   }
   if (errors.length > 0) fail(errors);
 
-  return { document, added, renamed: [...renamed], dropped, replacedExamples };
+  return { document, added, renamed: [...renamed], dropped, warnings };
 };
 
 /** Split the text of a JSON object into the text of each member value. */
@@ -471,7 +449,11 @@ const main = () => {
   const source = JSON.parse(fs.readFileSync(sourcePath, 'utf8'));
   const currentText = normalizeEol(fs.readFileSync(targetPath, 'utf8'));
   const current = JSON.parse(currentText);
-  const { document, added, renamed, dropped, replacedExamples } = sync(source, current);
+  const wording = JSON.parse(fs.readFileSync(wordingPath, 'utf8'));
+  const { document, added, renamed, dropped, warnings } = sync(source, current, wording);
+  // GitHub Actions shows lines that start with ::warning:: on the page of the run.
+  const prefix = process.env.GITHUB_ACTIONS ? '::warning::' : 'warning: ';
+  for (const warning of warnings) console.warn(`${prefix}${warning}`);
 
   if (isDeepStrictEqual(document, current)) {
     console.log(`openAPI/content/v4.json is up to date (${ENDPOINTS.length} QuranReflect endpoints)`);
@@ -495,8 +477,7 @@ const main = () => {
     `wrote openAPI/content/v4.json (${ENDPOINTS.length} QuranReflect endpoints)\n` +
       `  schemas added: ${list(added)}\n` +
       `  schemas renamed to avoid a clash: ${list(renamed)}\n` +
-      `  schemas dropped: ${list(dropped)}\n` +
-      `  examples replaced by the ones in v1.json: ${list(replacedExamples)}`,
+      `  schemas dropped: ${list(dropped)}`,
   );
 };
 

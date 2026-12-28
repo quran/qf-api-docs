@@ -15,7 +15,7 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 
 const {
-  sync,
+  sync: syncWith,
   render,
   ENDPOINTS,
   SKIPPED_FIELDS,
@@ -35,7 +35,7 @@ const documentWith = (prefix, operation, schemas) => ({
   components: { schemas },
 });
 
-/** v1.json: has a new parameter, a new response code, new fields and generated examples. */
+/** v1.json: has new parameters, a new response code, new fields and generated examples. */
 const makeSource = () =>
   documentWith(
     '',
@@ -44,7 +44,13 @@ const makeSource = () =>
       summary: 'Generated summary',
       parameters: [
         { name: 'sortBy', in: 'query', description: 'New.', schema: { type: 'string' } },
-        { name: 'limit', in: 'query', description: 'Limit.', schema: { type: 'number', minimum: 1 } },
+        { name: 'limit', in: 'query', description: 'Limit.', schema: { type: 'number', maximum: 20 } },
+        {
+          name: 'page',
+          in: 'query',
+          description: 'Page, from 1.',
+          schema: { type: 'number', minimum: 1, default: 1 },
+        },
       ],
       responses: {
         200: {
@@ -71,6 +77,7 @@ const makeSource = () =>
     },
   );
 
+/** v4.json: behind v1.json, with text from an older version of it. */
 const makeTarget = () => {
   const document = documentWith(
     TARGET_PREFIX,
@@ -79,14 +86,9 @@ const makeTarget = () => {
       summary: 'Hand-written summary',
       description: 'Hand-written description',
       parameters: [
-        { name: 'limit', in: 'query', description: 'Posts per page.', schema: { type: 'number' } },
+        { name: 'limit', in: 'query', description: 'Old limit.', schema: { type: 'number' } },
       ],
-      responses: {
-        200: {
-          description: 'Posts.',
-          content: json(ref('Post'), { examples: { one: { summary: 'One', value: { id: 101 } } } }),
-        },
-      },
+      responses: { 200: { description: 'Old.', content: json(ref('Post'), { example: {} }) } },
       tags: ['Quran Reflect'],
       security: [{ 'x-auth-token': [], 'x-client-id': [] }],
       'x-qf-scopes': { anyOf: ['post.read'] },
@@ -95,7 +97,7 @@ const makeTarget = () => {
       Post: {
         type: 'object',
         properties: {
-          id: { type: 'number', description: 'Hand-written id text.' },
+          id: { type: 'number', description: 'Old id text.' },
           isPublic: { type: 'object', description: 'Old visibility text.', example: {} },
           oldTag: ref('OldTag'),
         },
@@ -110,6 +112,30 @@ const makeTarget = () => {
   return document;
 };
 
+const makeWording = () => [
+  {
+    endpoint: FEED,
+    parameter: 'limit',
+    writtenFor: { type: 'number', maximum: 20 },
+    description: 'Hand-written limit, at most 20.',
+  },
+  {
+    endpoint: FEED,
+    response: '200',
+    writtenFor: ref('Post'),
+    description: 'Hand-written response.',
+    examples: { one: { summary: 'One', value: { id: 101 } } },
+  },
+  {
+    schema: 'Post',
+    property: 'id',
+    writtenFor: { type: 'number' },
+    description: 'Hand-written id text.',
+    example: 7,
+  },
+];
+
+const sync = (source, target, wording = makeWording()) => syncWith(source, target, wording);
 const feedOf = (document) => document.paths[`${TARGET_PREFIX}${FEED}`].get;
 const mediaOf = (document) => feedOf(document).responses[200].content['application/json'];
 
@@ -118,8 +144,8 @@ test('structure comes from v1.json: parameters, response codes, fields, limits, 
   const { parameters, responses } = feedOf(document);
   const { Post, Tag } = document.components.schemas;
 
-  assert.deepEqual(parameters.map(({ name }) => name), ['limit', 'sortBy']);
-  assert.equal(parameters[0].schema.minimum, 1);
+  assert.deepEqual(parameters.map(({ name }) => name), ['limit', 'sortBy', 'page']);
+  assert.equal(parameters[0].schema.maximum, 20);
   assert.deepEqual(responses[422], { description: 'Invalid query.' });
   assert.deepEqual(Object.keys(Post.properties), ['id', 'isPublic', 'readsCount', 'isEdited', 'tag']);
   assert.deepEqual(Post.required, ['id', 'isEdited']);
@@ -143,86 +169,106 @@ test('the rest of the operation, other paths and the inputs do not change', () =
   assert.deepEqual(target, makeTarget());
 });
 
-test('v4.json keeps its wording, and v1.json fills the gaps', () => {
-  const { document } = sync(makeSource(), makeTarget());
-  const { id, readsCount } = document.components.schemas.Post.properties;
+test('hand-written wording survives, and all other text comes from v1.json', () => {
+  const { document, warnings } = sync(makeSource(), makeTarget());
+  const { id, isPublic } = document.components.schemas.Post.properties;
+  const [limit, sortBy] = feedOf(document).parameters;
 
-  assert.equal(feedOf(document).parameters[0].description, 'Posts per page.');
-  assert.equal(feedOf(document).parameters[1].description, 'New.');
-  assert.equal(feedOf(document).responses[200].description, 'Posts.');
-  assert.equal(id.description, 'Hand-written id text.');
-  assert.deepEqual(readsCount, { type: 'number', description: 'Reads.', example: 3 });
+  assert.equal(limit.description, 'Hand-written limit, at most 20.');
+  assert.equal(feedOf(document).responses[200].description, 'Hand-written response.');
+  assert.deepEqual(id, { type: 'number', description: 'Hand-written id text.', example: 7 });
+  assert.equal(sortBy.description, 'New.');
+  assert.deepEqual(isPublic, { type: 'boolean', description: 'Generated visibility text.' });
+  assert.deepEqual(warnings, []);
 });
 
-test('a changed type or enum brings the whole entry from v1.json', () => {
+test('later changes in v1.json arrive, also where an earlier run copied the old text', () => {
+  const { document: first } = sync(makeSource(), makeTarget());
   const source = makeSource();
-  const target = makeTarget();
-  for (const [document, prefix, values] of [
-    [source, '', ['latest', 'popular']],
-    [target, TARGET_PREFIX, ['latest']],
-  ]) {
-    document.paths[`${prefix}${FEED}`].get.parameters.push({
-      name: 'tab',
-      in: 'query',
-      description: `${values.length} values`,
-      schema: { type: 'string', enum: values },
-    });
-  }
-  const { document } = sync(source, target);
-
-  assert.deepEqual(document.components.schemas.Post.properties.isPublic, {
-    type: 'boolean',
-    description: 'Generated visibility text.',
+  const page = source.paths[FEED].get.parameters.find(({ name }) => name === 'page');
+  page.description = 'Page, from 2 to 9.';
+  Object.assign(page.schema, { minimum: 2, maximum: 9, default: 3 });
+  Object.assign(source.components.schemas.Post.properties.readsCount, {
+    description: 'New reads text.',
+    example: 4,
   });
-  assert.equal(
-    feedOf(document).parameters.find(({ name }) => name === 'tab').description,
-    '2 values',
+
+  const { document } = sync(source, first);
+  assert.deepEqual(
+    feedOf(document).parameters.find(({ name }) => name === 'page'),
+    page,
   );
+  assert.deepEqual(document.components.schemas.Post.properties.readsCount, {
+    type: 'number',
+    description: 'New reads text.',
+    example: 4,
+  });
+  assert.equal(document.components.schemas.Post.properties.id.description, 'Hand-written id text.');
 });
 
-test('a field named like a schema keyword is a field, not wording', () => {
+test('wording written for another type, enum, limit or default is not used', () => {
+  const wordingFor = (writtenFor) => [
+    { endpoint: FEED, parameter: 'tab', writtenFor, description: 'Hand-written.' },
+  ];
   const source = makeSource();
-  const target = makeTarget();
-  source.components.schemas.Post.properties.description = { type: 'string', maxLength: 5 };
-  target.components.schemas.Post.properties.description = { type: 'string' };
-  source.components.schemas.Post.properties.type = { type: 'string' };
-  target.components.schemas.Post.properties.type = { type: 'number' };
-  const { properties } = sync(source, target).document.components.schemas.Post;
+  const schema = { type: 'string', enum: ['b', 'a'], default: 'a' };
+  source.paths[FEED].get.parameters.push({ name: 'tab', in: 'query', description: 'v1', schema });
+  const textFor = (writtenFor) => {
+    const { document, warnings } = sync(source, makeTarget(), wordingFor(writtenFor));
+    return [feedOf(document).parameters.find(({ name }) => name === 'tab').description, warnings];
+  };
 
-  assert.deepEqual(properties.description, { type: 'string', maxLength: 5 });
-  assert.equal(properties.id.description, 'Hand-written id text.');
+  assert.deepEqual(textFor({ ...schema, enum: ['a', 'b'] }), ['Hand-written.', []]);
+  const warnings = ['wording not used: /v1/posts/feed tab has changed in v1.json'];
+  for (const change of [{ type: 'number' }, { enum: ['a'] }, { maximum: 5 }, { default: 'b' }]) {
+    assert.deepEqual(textFor({ ...schema, ...change }), ['v1', warnings]);
+  }
 });
 
-test('a kept example gains new required fields that have a default', () => {
-  const { document, replacedExamples } = sync(makeSource(), makeTarget());
+test('wording for something that is gone only gives a warning', () => {
+  const { warnings } = sync(makeSource(), makeTarget(), [
+    { schema: 'Post', property: 'gone', writtenFor: { type: 'string' }, description: 'x' },
+    { schema: 'Gone', property: 'id', writtenFor: { type: 'string' }, description: 'x' },
+    { endpoint: FEED, parameter: 'gone', writtenFor: { type: 'string' }, description: 'x' },
+    { endpoint: FEED, response: '418', writtenFor: {}, description: 'x' },
+  ]);
+  assert.deepEqual(warnings, [
+    'wording not used: Post gone is not in v1.json',
+    'wording not used: Gone id is not in v1.json',
+    'wording not used: /v1/posts/feed gone is not in v1.json',
+    'wording not used: /v1/posts/feed 418 is not in v1.json',
+  ]);
+});
+
+test('a hand-written example gains new required fields that have a default', () => {
+  const { document } = sync(makeSource(), makeTarget());
   assert.deepEqual(mediaOf(document).examples.one.value, { id: 101, isEdited: false });
   assert.equal(Object.hasOwn(mediaOf(document), 'example'), false);
-  assert.deepEqual(replacedExamples, []);
 });
 
-test('an example that no longer fits is replaced by the one in v1.json', () => {
-  for (const change of [
-    (source) => delete source.components.schemas.Post.properties.isEdited.default,
-    (_source, target) => {
-      mediaOf(target).examples.one.value.removedField = true;
-    },
-  ]) {
-    const source = makeSource();
-    const target = makeTarget();
-    change(source, target);
-    const { document, replacedExamples } = sync(source, target);
-    assert.deepEqual(mediaOf(document).example, { id: 1, isEdited: true });
-    assert.equal(Object.hasOwn(mediaOf(document), 'examples'), false);
-    assert.ok(replacedExamples.includes(`GET ${TARGET_PREFIX}${FEED} 200`));
+test('a hand-written example that does not fit gives way to the one in v1.json', () => {
+  const source = makeSource();
+  delete source.components.schemas.Post.properties.isEdited.default;
+  const wording = makeWording();
+  wording[1].examples.one.value = { id: 101, isEdited: false, removedField: true };
+
+  for (const result of [sync(source, makeTarget()), sync(makeSource(), makeTarget(), wording)]) {
+    assert.deepEqual(mediaOf(result.document).example, { id: 1, isEdited: true });
+    assert.equal(Object.hasOwn(mediaOf(result.document), 'examples'), false);
+    assert.equal(result.warnings.length, 1);
+    assert.match(result.warnings[0], /example not used: \/v1\/posts\/feed 200/u);
   }
 });
 
 test('the sync fails when neither example fits the schema', () => {
   const source = makeSource();
-  const target = makeTarget();
-  mediaOf(target).examples.one.value.id = 'text';
+  const wording = makeWording();
+  wording[1].examples.one.value.id = 'text';
   source.paths[FEED].get.responses[200].content['application/json'].example.id = 'text';
-  assert.throws(() => sync(source, target), /feed 200: the example does not match the schema/u);
+  assert.throws(
+    () => sync(source, makeTarget(), wording),
+    /feed 200: the example does not match the schema/u,
+  );
 });
 
 test('skipped fields are left out at every depth, in `required` and in examples', () => {
@@ -241,10 +287,8 @@ test('skipped fields are left out at every depth, in `required` and in examples'
   Tag.required = [...names];
   source.components.schemas.Internal = { type: 'object' };
   source.paths[FEED].get.responses[200].content['application/json'].example = example;
-  const target = makeTarget();
-  delete mediaOf(target).examples;
 
-  const { document, added } = sync(source, target);
+  const { document, added } = sync(source, makeTarget(), []);
   const text = JSON.stringify(document);
   for (const name of names) assert.equal(text.includes(`"${name}"`), false, name);
   assert.deepEqual(mediaOf(document).example, { id: 1, isEdited: true, tag: { id: 1 } });
@@ -318,7 +362,7 @@ test('a second run changes nothing', () => {
   const { document } = sync(makeSource(), makeTarget());
   const second = sync(makeSource(), document);
   assert.deepEqual(second.document, document);
-  assert.deepEqual([second.added, second.dropped, second.replacedExamples], [[], [], []]);
+  assert.deepEqual([second.added, second.dropped], [[], []]);
 });
 
 const runScript = (root, ...args) =>
@@ -346,12 +390,19 @@ test('the command keeps the formatting, checks without writing and writes nothin
   const before = `${JSON.stringify(target, null, 2).replace('"Verse": "BY_HAND"', byHand)}\n`;
   fs.writeFileSync(targetFile, before);
   fs.writeFileSync(sourceFile, JSON.stringify(makeSource()));
+  const wording = [...makeWording(), { schema: 'Post', property: 'gone', writtenFor: {} }];
+  fs.writeFileSync(
+    path.join(root, 'scripts', 'quran-reflect-content-wording.json'),
+    JSON.stringify(wording),
+  );
   const targetText = () => fs.readFileSync(targetFile, 'utf8');
 
   assert.equal(runScript(root, '--check').status, 1);
   assert.equal(targetText(), before);
 
-  assert.equal(runScript(root).status, 0);
+  const written = runScript(root);
+  assert.equal(written.status, 0);
+  assert.match(written.stderr, /wording not used: Post gone/u);
   const after = targetText();
   assert.ok(after.includes(byHand));
   assert.deepEqual(JSON.parse(after), sync(makeSource(), JSON.parse(before)).document);
