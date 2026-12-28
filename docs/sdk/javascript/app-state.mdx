@@ -43,7 +43,7 @@ const created = await appState.putDocument(
   { idempotencyKey: crypto.randomUUID(), ifNoneMatch: "*" },
 );
 const current = await appState.getDocument("settings", "theme");
-console.log(current.value);
+console.log(current.data.value);
 
 const replaced = await appState.putDocument(
   "settings",

@@ -58,9 +58,10 @@ export default function DeveloperJourneyMap({ variant = "docs" }: Props) {
           <p className={styles.eyebrow}>Pick your path</p>
           <h2 className={styles.title}>Start with the route that matches your app</h2>
           <p className={styles.description}>
-            Create your app in Developer Console first. Then choose the path that
-            matches what you need: content without login, typed SDK clients,
-            signed-in user data with Quran ID, or a manual OAuth2 integration.
+            Create your app first, in Developer Console or from your terminal.
+            Then choose the path that matches what you need: content without
+            login, typed SDK clients, signed-in user data with Quran ID, or a
+            manual OAuth2 integration.
           </p>
         </div>
 

@@ -131,6 +131,8 @@ async function listChapters() {
 
 Check the HTTP status before trusting the response body. Content API error responses usually include a JSON body with `message`, `type`, and `success: false`; endpoint reference pages show the exact response shapes.
 
+In your code, decide what to do from the HTTP status and the `type` field, for example `403` with `insufficient_scope`. Some errors also have a more specific code in `details.error.code`; use it when it is there. `message` is written for people and can change at any time, so never compare its text. If a response has no `type`, use the status alone.
+
 | Status | What it usually means | What to do |
 | --- | --- | --- |
 | `400` or `422` | Missing headers, invalid query parameters, or validation failure | Fix the request before retrying. |

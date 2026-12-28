@@ -114,6 +114,29 @@ test("builds markdown from article content and preserves code blocks", () => {
   assert.doesNotMatch(markdown, /Ignore me/);
 });
 
+test("keeps section headings but drops the navigation bar", () => {
+  // The bar is a <div> here because every <nav> is already skipped by its tag.
+  const markdown = buildMarkdown.buildMarkdownDocument({
+    html: `<!doctype html>
+      <html>
+        <body>
+          <div class="navbar__inner">
+            <a class="navbar__item navbar__link" href="/docs/sdk/">Navigation link</a>
+          </div>
+          <h2 class="anchor anchorWithStickyNavbar_LWe7" id="primary-command">Primary Command<a class="hash-link" href="#primary-command" title="Direct link to heading">\u200b</a></h2>
+          <p>Next.js full-stack template:</p>
+          <h3 class="anchor anchorWithStickyNavbar_LWe7" id="template-proxy">Thin Backend Proxy (<code>--template proxy</code>)<a class="hash-link" href="#template-proxy" title="Direct link to heading">\u200b</a></h3>
+          <p>Use it from a backend.</p>
+        </body>
+      </html>`,
+    sourceUrl: "https://api-docs.quran.foundation/docs/tutorials/oidc/starter-with-npx/",
+  });
+
+  assert.match(markdown, /^## Primary Command$/m);
+  assert.match(markdown, /^### Thin Backend Proxy \(`--template proxy`\)$/m);
+  assert.doesNotMatch(markdown, /Navigation link/);
+});
+
 test("uses a longer inline fence when inline code contains repeated backticks", () => {
   const markdown = buildMarkdown.buildMarkdownDocument({
     html: [
