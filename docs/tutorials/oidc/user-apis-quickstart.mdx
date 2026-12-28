@@ -117,7 +117,7 @@ Quran Foundation.
 
 ## Handle API Errors
 
-Always check the response status before using the JSON payload. User API errors generally return a JSON body with `message`, `type`, and `success: false`; endpoint reference pages show the exact shape for each operation.
+Always check the response status before using the JSON payload. User API errors generally return a JSON body with `message`, `type`, and `success: false`; endpoint reference pages show the exact shape for each operation. In your code, never compare the text of `message`; [Handle Errors](/docs/quickstart/first-api-call#handle-errors) explains which fields to check.
 
 | Status | What it usually means | What to do |
 | --- | --- | --- |
