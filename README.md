@@ -26,6 +26,8 @@ $ yarn gen-all
 $ yarn build
 ```
 
+`yarn gen-all` first copies the five QuranReflect read endpoints from `openAPI/user-related-apis/v1.json` into `openAPI/content/v4.json`, so do not edit their parameters, responses or schemas in `v4.json` by hand. To keep a better description or example, add it to `scripts/quran-reflect-content-wording.json`. Fields that must stay out are listed in `scripts/sync-quran-reflect-content-openapi.cjs`.
+
 Run `yarn gen-all` before building to ensure the API documentation is up to date. The `yarn build` command then generates static content into the `build` directory which can be served using any static contents hosting service.
 
 ### Deployment

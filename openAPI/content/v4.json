@@ -25092,7 +25092,11 @@
               "type": "array",
               "items": {
                 "type": "number"
-              }
+              },
+              "example": [
+                1,
+                2
+              ]
             }
           },
           {
@@ -25128,7 +25132,11 @@
               "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "example": [
+                "user-1",
+                "user-2"
+              ]
             }
           },
           {
@@ -25137,19 +25145,23 @@
             "in": "query",
             "style": "form",
             "explode": false,
-            "description": "Comma-separated list of Quran Reflect tag values to include in the lessons and reflections feed.",
+            "description": "Comma-separated list of tag values to include. Anonymous requests filter by the first five tags only (at most 64 characters each); additional tags are ignored.",
             "schema": {
               "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "example": [
+                "ramadan",
+                "patience"
+              ]
             }
           },
           {
             "name": "filter[references][0][chapterId]",
             "required": false,
             "in": "query",
-            "description": "Chapter number for Quran reference filter index `0`. Use matching `from` and `to` values to target a specific ayah or passage.",
+            "description": "Chapter number for Quran reference filter index `0`. Use matching `from` and `to` values to target a specific ayah or passage. Use additional indices such as `filter[references][1][chapterId]` for more references.",
             "schema": {
               "type": "number",
               "minimum": 1,
@@ -25189,7 +25201,11 @@
               "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "example": [
+                "my-group",
+                "ramadan-circle"
+              ]
             }
           },
           {
@@ -25203,7 +25219,11 @@
               "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "example": [
+                "quran-reflections",
+                "khutbahapp"
+              ]
             }
           },
           {
@@ -25212,12 +25232,16 @@
             "in": "query",
             "style": "form",
             "explode": false,
-            "description": "Comma-separated Quran Reflect post type IDs. Use `1` to return reflections, `2` to return lessons, or include both values to search both content types. `1` means Reflection, a personal and heart-centered response to an ayah; see https://quranreflect.com/faq. `2` means Lesson, a knowledge-based takeaway from an ayah focused on explaining a benefit or point of understanding.",
+            "description": "Comma-separated Quran Reflect post type IDs. Use `1` to return reflections, `2` to return lessons, or include both values to search both content types. `1` means Reflection, a personal and heart-centered response to an ayah; see https://quranreflect.com/faq. `2` means Lesson, a knowledge-based takeaway from an ayah focused on explaining a benefit or point of understanding. Re-reflect is moderation-only and is excluded; requesting only that type returns an empty feed.",
             "schema": {
               "type": "array",
               "items": {
                 "type": "number"
-              }
+              },
+              "example": [
+                1,
+                2
+              ]
             }
           },
           {
@@ -25250,7 +25274,7 @@
             "name": "filter[verifiedOnly]",
             "required": false,
             "in": "query",
-            "description": "When `true`, return only verified Quran Reflect content in the lessons and reflections feed. Public ayah-by-ayah reads typically combine this with the documented Quran reference filters.",
+            "description": "Whether to limit the feed to verified contributors. Public ayah-by-ayah reads typically combine this with indexed reference filters such as `filter[references][0][chapterId]`, `filter[references][0][from]`, and `filter[references][0][to]`.",
             "schema": {
               "default": false,
               "type": "boolean",
@@ -25266,6 +25290,20 @@
               "default": false,
               "type": "boolean",
               "example": true
+            }
+          },
+          {
+            "name": "sortBy",
+            "required": false,
+            "in": "query",
+            "description": "Sort QDC feed results after language priority and Quran-reference match relevance. `latest` then orders by `publishedAt` descending. `popular` then orders by `likesCount` descending, followed by `publishedAt` descending. Both modes use `id` descending as the final tie-breaker. Use with `tab=qdc`, which returns promoted and moderator-reviewed content.",
+            "schema": {
+              "default": "latest",
+              "enum": [
+                "latest",
+                "popular"
+              ],
+              "type": "string"
             }
           }
         ],
@@ -25338,6 +25376,101 @@
                       "limit": 20,
                       "pages": 0,
                       "data": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Feed query validation failed. Unsupported values are identified by parameter; for example, an unsupported `sortBy` value is reported as `INVALID`. Anonymous tag values over 64 characters are also rejected.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "details": {
+                    "success": false,
+                    "error": {
+                      "code": "ValidationError",
+                      "message": "Validation Error",
+                      "details": {
+                        "sortBy": "INVALID"
+                      }
+                    }
+                  },
+                  "message": "Validation Error",
+                  "type": "unprocessable_entity",
+                  "success": false
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The temporary shared guest tag-feed budget is exhausted; retry after the indicated number of seconds.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the guest tag-feed budget resets."
+              }
+            }
+          },
+          "503": {
+            "description": "Guest tag feeds are unavailable when the Redis writer cannot enforce their limit. PostgreSQL outages can also return this status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "error"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        false
+                      ]
+                    },
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message",
+                        "details"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "redisUnavailable": {
+                    "summary": "Guest tag-feed limit unavailable",
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "code": "GUEST_TAG_FEED_LIMIT_UNAVAILABLE",
+                        "message": "Guest tag feeds are temporarily unavailable",
+                        "details": {}
+                      }
+                    }
+                  },
+                  "tigerGraphUnavailable": {
+                    "summary": "PostgreSQL unavailable (legacy error payload)",
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "code": "TIGERGRAPH_TEMPORARILY_UNAVAILABLE",
+                        "message": "TigerGraph is temporarily unavailable",
+                        "details": {}
+                      }
                     }
                   }
                 }
@@ -25516,7 +25649,8 @@
             "in": "path",
             "description": "UUID of the user whose Quran Reflect lessons and reflections to retrieve.",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "uuid"
             }
           },
           {
@@ -25559,7 +25693,7 @@
             "name": "postTypeIds",
             "required": false,
             "in": "query",
-            "description": "Filter a user's Quran Reflect lessons and reflections by post type. Use `1` to return reflections, `2` to return lessons, or include both values to return both content types.\n\n- `1` = Reflection: A personal, heart-centered response to an ayah, how it affects, reminds, or changes a person; it is broader and can come from any thoughtful contributor. To learn more, please visit [https://quranreflect.com/faq](https://quranreflect.com/faq).\n- `2` = Lesson: A knowledge-based takeaway from an ayah, closer to a scholarly insight, focused more on explaining a benefit or point of understanding.",
+            "description": "Filter a user's Quran Reflect lessons and reflections by post type. Use `1` to return reflections, `2` to return lessons, or include both values to return both content types.\n\n- `1` = Reflection: A personal, heart-centered response to an ayah, how it affects, reminds, or changes a person; it is broader and can come from any thoughtful contributor. To learn more, please visit [https://quranreflect.com/faq](https://quranreflect.com/faq).\n- `2` = Lesson: A knowledge-based takeaway from an ayah, closer to a scholarly insight, focused more on explaining a benefit or point of understanding.\n\nRe-reflect is excluded; requesting only that type returns an empty result.",
             "schema": {
               "type": "array",
               "items": {
@@ -25726,7 +25860,8 @@
                           "isPrivate": false,
                           "body": "Comment text",
                           "createdAt": "2026-04-01T13:00:00.000Z",
-                          "updatedAt": "2026-04-01T13:00:00.000Z"
+                          "updatedAt": "2026-04-01T13:00:00.000Z",
+                          "isEdited": false
                         }
                       ]
                     }
@@ -25747,7 +25882,8 @@
                           "isPrivate": false,
                           "body": "Comment text",
                           "createdAt": "2026-04-01T13:00:00.000Z",
-                          "updatedAt": "2026-04-01T13:00:00.000Z"
+                          "updatedAt": "2026-04-01T13:00:00.000Z",
+                          "isEdited": false
                         }
                       ]
                     }
@@ -25865,7 +26001,8 @@
                           "isPrivate": false,
                           "body": "Comment text",
                           "createdAt": "2026-04-01T13:00:00.000Z",
-                          "updatedAt": "2026-04-01T13:00:00.000Z"
+                          "updatedAt": "2026-04-01T13:00:00.000Z",
+                          "isEdited": false
                         }
                       ]
                     }
@@ -25883,7 +26020,8 @@
                           "isPrivate": false,
                           "body": "Comment text",
                           "createdAt": "2026-04-01T13:00:00.000Z",
-                          "updatedAt": "2026-04-01T13:00:00.000Z"
+                          "updatedAt": "2026-04-01T13:00:00.000Z",
+                          "isEdited": false
                         }
                       ]
                     }
@@ -32489,6 +32627,9 @@
           },
           "memberType": {
             "type": "number"
+          },
+          "fullName": {
+            "type": "string"
           }
         },
         "required": [
@@ -32530,7 +32671,9 @@
             "type": "object"
           },
           "isPublic": {
-            "type": "object"
+            "type": "boolean",
+            "deprecated": true,
+            "description": "Deprecated content-visibility projection. Use privacy instead."
           },
           "id": {
             "type": "number"
@@ -32550,9 +32693,18 @@
           },
           "_group": {
             "type": "string"
+          },
+          "privacy": {
+            "type": "string",
+            "enum": [
+              "public",
+              "closed",
+              "private"
+            ]
           }
         },
         "required": [
+          "privacy",
           "id"
         ]
       },
@@ -32605,6 +32757,9 @@
             "type": "number"
           },
           "displayName": {
+            "type": "string"
+          },
+          "fullName": {
             "type": "string"
           }
         },
@@ -32702,7 +32857,10 @@
             "default": false
           },
           "views": {
-            "type": "number"
+            "type": "number",
+            "default": 0,
+            "deprecated": true,
+            "description": "Deprecated alias of viewsCount. Removal date will be announced before removal."
           },
           "removed": {
             "type": "boolean",
@@ -32738,7 +32896,9 @@
           },
           "viewsCount": {
             "type": "number",
-            "default": 0
+            "default": 0,
+            "minimum": 0,
+            "description": "Public Views: qualifying interactions or detail-page dwell. This never includes parent or child post counts."
           },
           "languageId": {
             "type": "number"
@@ -32781,6 +32941,87 @@
           "postTypeName": {
             "description": "Human-readable Quran Reflect post type name, such as `reflection` or `lesson`.",
             "type": "string"
+          },
+          "idText": {
+            "type": "string",
+            "description": "Exact decimal post ID for URL paths, present when the numeric id exceeds the safe integer range. Prefer idText when present.",
+            "example": "9223372036854774784"
+          },
+          "readsCount": {
+            "type": "number",
+            "default": 0,
+            "minimum": 0,
+            "description": "Strict Reads at 100% estimated reading time, once per logged-in user per rolling 24 hours; guests per accepted request."
+          },
+          "formatting": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "Inline styles or whole-line list ranges over the plain-text body. Multi-line lists are normalized to one annotation per non-empty line in responses. Native validation errors retain details.formatting=INVALID and include details.reason=invalid_range or unsupported_type.",
+              "required": [
+                "type",
+                "start",
+                "end"
+              ],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "BOLD",
+                    "ITALIC",
+                    "UNDERLINE",
+                    "BULLET_LIST",
+                    "NUMBERED_LIST"
+                  ],
+                  "example": "BOLD"
+                },
+                "start": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Inclusive UTF-16 offset in the canonical plain-text body, on a grapheme boundary.",
+                  "example": 0
+                },
+                "end": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Exclusive UTF-16 offset in the canonical body, on a grapheme boundary.",
+                  "example": 5
+                }
+              }
+            },
+            "description": "Formatting annotations over the canonical plain-text body; absent means plain text."
+          },
+          "reactionSummary": {
+            "$ref": "#/components/schemas/PostReactionSummaryDto"
+          },
+          "sourceApp": {
+            "description": "Partner app that created the post through the Quran Foundation API, for display as \"Post from {name}\". Present only when the creating app is explicitly configured for attribution and was verified as a Gateway-authenticated OAuth client when the post was created; omitted (never null) for native, unverified, and unconfigured posts.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PostSourceAppDto"
+              }
+            ]
+          },
+          "sourcePost": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PostSerialized"
+              }
+            ]
+          },
+          "hasSourcePost": {
+            "type": "boolean"
+          },
+          "isSourcePostVisible": {
+            "type": "boolean"
+          },
+          "reReflectsCount": {
+            "type": "number"
+          },
+          "sourcePostId": {
+            "type": "number"
           }
         },
         "required": [
@@ -32817,6 +33058,11 @@
             "items": {
               "$ref": "#/components/schemas/PostSerialized"
             }
+          },
+          "isComplete": {
+            "type": "boolean",
+            "example": true,
+            "description": "Whether the public profile feed query completed successfully. This does not indicate that every page was loaded."
           }
         },
         "required": [
@@ -32868,6 +33114,9 @@
           },
           "memberType": {
             "type": "number"
+          },
+          "fullName": {
+            "type": "string"
           }
         },
         "required": [
@@ -32971,6 +33220,10 @@
             "items": {
               "$ref": "#/components/schemas/CommentTag"
             }
+          },
+          "isEdited": {
+            "type": "boolean",
+            "default": false
           }
         },
         "required": [
@@ -32979,6 +33232,7 @@
           "authorId",
           "parentId",
           "isPrivate",
+          "isEdited",
           "body",
           "createdAt",
           "updatedAt"
@@ -33006,7 +33260,7 @@
           "comments": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/Comment"
+              "$ref": "#/components/schemas/CommentWithReplyPreview"
             }
           }
         },
@@ -35526,6 +35780,200 @@
             "$ref": "#/components/schemas/RelatedVerseSubRelation"
           }
         }
+      },
+      "PostReactionSummaryDto": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number",
+            "description": "Total reactions represented in counts.",
+            "example": 18
+          },
+          "counts": {
+            "description": "Nonzero counts ordered by descending count, then reaction identifier.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostReactionCountDto"
+            }
+          },
+          "currentUserReaction": {
+            "type": "string",
+            "nullable": true,
+            "description": "The authenticated viewer’s reaction, or null for no reaction or an anonymous viewer.",
+            "example": "reaction1"
+          }
+        },
+        "required": [
+          "total",
+          "counts",
+          "currentUserReaction"
+        ]
+      },
+      "PostReactionCountDto": {
+        "type": "object",
+        "properties": {
+          "reactionType": {
+            "type": "string",
+            "example": "reaction1"
+          },
+          "count": {
+            "type": "number",
+            "description": "Number of non-banned reactors using this type.",
+            "example": 12
+          }
+        },
+        "required": [
+          "reactionType",
+          "count"
+        ]
+      },
+      "PostSourceAppDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Display name of the partner app that created the post.",
+            "example": "Example Partner App"
+          },
+          "url": {
+            "type": "string",
+            "description": "Absolute http(s) link to the partner app. When the app is configured with a reference URL template and the post has a Quran reference, this links to that reference in the app.",
+            "example": "https://partner.example.com"
+          }
+        },
+        "required": [
+          "name",
+          "url"
+        ]
+      },
+      "CommentWithReplyPreview": {
+        "type": "object",
+        "properties": {
+          "replyPreview": {
+            "description": "Viewer-specific reply preview. Absent when an older graph query is installed.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CommentReplyPreview"
+              }
+            ]
+          },
+          "id": {
+            "type": "number"
+          },
+          "postId": {
+            "type": "number"
+          },
+          "authorId": {
+            "type": "string"
+          },
+          "parentId": {
+            "type": "number"
+          },
+          "isPrivate": {
+            "type": "boolean",
+            "default": false
+          },
+          "isEdited": {
+            "type": "boolean",
+            "default": false
+          },
+          "body": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "toxicityScore": {
+            "type": "number"
+          },
+          "repliesCount": {
+            "type": "number",
+            "default": 0
+          },
+          "likesCount": {
+            "type": "number",
+            "default": 0
+          },
+          "reported": {
+            "type": "boolean",
+            "default": false
+          },
+          "removed": {
+            "type": "boolean",
+            "default": false
+          },
+          "hidden": {
+            "type": "boolean",
+            "default": false
+          },
+          "languageId": {
+            "type": "number"
+          },
+          "languageName": {
+            "type": "string"
+          },
+          "moderationStatus": {
+            "type": "number"
+          },
+          "author": {
+            "$ref": "#/components/schemas/CommentAuthor"
+          },
+          "mentions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserWithMentionLocations"
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CommentTag"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "postId",
+          "authorId",
+          "parentId",
+          "isPrivate",
+          "isEdited",
+          "body",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "CommentReplyPreview": {
+        "type": "object",
+        "properties": {
+          "replies": {
+            "description": "The oldest visible reply, or an empty array.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Comment"
+            }
+          },
+          "total": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Total replies visible to this viewer."
+          },
+          "viewerId": {
+            "type": "string",
+            "nullable": true,
+            "description": "Viewer ID, or null for a guest."
+          }
+        },
+        "required": [
+          "replies",
+          "total",
+          "viewerId"
+        ]
       }
     },
     "securitySchemes": {

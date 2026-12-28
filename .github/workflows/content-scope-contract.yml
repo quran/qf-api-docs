@@ -23,6 +23,8 @@ on:
       - 'openAPI/**'
       - 'scripts/build-content-scope-contract.cjs'
       - 'scripts/apply-content-scope-openapi-metadata.cjs'
+      - 'scripts/sync-quran-reflect-content-openapi.cjs'
+      - 'scripts/quran-reflect-content-wording.json'
       - 'scripts/lib/json-schema-lite.cjs'
       - 'scripts/run-tests.cjs'
       - 'docs/user_related_apis_versioned/scopes.mdx'
@@ -40,6 +42,8 @@ on:
       - 'openAPI/**'
       - 'scripts/build-content-scope-contract.cjs'
       - 'scripts/apply-content-scope-openapi-metadata.cjs'
+      - 'scripts/sync-quran-reflect-content-openapi.cjs'
+      - 'scripts/quran-reflect-content-wording.json'
       - 'scripts/lib/json-schema-lite.cjs'
       - 'scripts/run-tests.cjs'
       - 'docs/user_related_apis_versioned/scopes.mdx'
@@ -77,3 +81,8 @@ jobs:
 
       - name: Test suite
         run: yarn test
+
+      # The docs build runs the same sync, but its warnings are only in the Cloudflare log. Run it here
+      # so that a kept text that v1.json has overtaken shows up as a warning on this run.
+      - name: Show QuranReflect sync warnings
+        run: node scripts/sync-quran-reflect-content-openapi.cjs
