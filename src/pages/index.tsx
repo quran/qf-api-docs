@@ -305,13 +305,14 @@ function ImplementationChoices() {
               <code>npx @quranjs/create-app@latest apps create</code>
             </p>
             <p className={styles.cardText}>
-              The second command asks for a name, asks you to accept the
-              Developer Terms, and saves your pre-live credentials in{" "}
-              <code>.env</code>. Add{" "}
-              <code className={styles.flag}>--env production</code> to save
-              production credentials instead, and{" "}
-              <code className={styles.flag}>--capability oauth</code> if your
-              users sign in with Quran ID.
+              Sign in, name your app, and accept the Developer Terms. Your
+              pre-live credentials are saved in <code>.env</code>. Keep that
+              file out of Git.
+            </p>
+            <p className={styles.cardText}>
+              For production credentials or Quran ID sign-in, read the guide
+              before you create the app. For the Next.js starter below, run only
+              the first command.
             </p>
             <Link className={styles.cardLink} to={TERMINAL_GUIDE_URL}>
               Read the terminal guide <span aria-hidden="true">→</span>

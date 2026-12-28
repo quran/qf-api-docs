@@ -197,9 +197,6 @@
   color: var(--qf-text-primary);
 }
 
-/* a command-line flag stays on one line: "--" never splits from its name */
-.flag { white-space: nowrap; }
-
 /* the one step back */
 .cardSupporting {
   margin: 0;

@@ -72,10 +72,10 @@ export default function StarterCommandCard({
         <Link to="/docs/tutorials/oidc/starter-with-npx/#cli-provisioning">
           sign in from your terminal
         </Link>
-        , then add <code>--provision-app</code> and, if you accept the{" "}
-        <Link to="/legal/developer-terms/">Developer Terms</Link>,{" "}
-        <code>--accept-terms</code>. The starter’s search feature needs separate
-        pre-live permission.
+        , replace <code>my-quran-app</code> with your app’s name, and, if you
+        accept the <Link to="/legal/developer-terms/">Developer Terms</Link>,
+        add <code>--provision-app</code> and <code>--accept-terms</code>. The
+        starter’s search feature needs separate pre-live permission.
       </p>
       <div className={styles.commandRow}>
         <code className={styles.command}>{NEXT_JS_STARTER_COMMAND}</code>

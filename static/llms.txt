@@ -8,13 +8,15 @@ Quran Foundation API requests need credentials from an app. Create the app in De
 
 - **Developer Console:** [create the app in a browser](https://dev-console.quran.foundation/projects/new).
 - **Terminal:** use `@quranjs/create-app` 0.4.0 or later, in this order:
-  1. Sign in with `npx @quranjs/create-app@latest login`, which opens a browser for the developer. An agent without a browser needs a Personal CLI Key instead: the developer creates it on the Developer Console Account page and sets it as `QF_CLI_TOKEN`. Never commit that key or write it to the app's `.env`.
+  1. Sign in with `npx @quranjs/create-app@latest login`, which opens a browser for the developer. An agent without a browser needs a Personal CLI Key instead: the developer creates it on the Developer Console Account page and sets it as `QF_CLI_TOKEN`. Never commit that key or write it to the app's env file.
   2. Ask the developer to read the Developer Terms (linked under Policies and Rendering below). Pass `--accept-terms` only after they confirm that they accept them.
-  3. Create the app with the command that fits:
-     - Quran content only: `npx @quranjs/create-app@latest apps create --name my-quran-app --capability api-access --env production --accept-terms --yes`
-     - Quran ID sign-in and User APIs: `npx @quranjs/create-app@latest apps create --name my-quran-app --capability oauth --redirect-uri http://localhost:3000/callback --env prelive --accept-terms --yes`
+  3. Create one app, with the command that fits. Every run creates a new app and replaces the credentials already in `.env`.
+     - Quran content only: `npx @quranjs/create-app@latest apps create --name "YOUR_APP_NAME" --capability api-access --env production --accept-terms --yes`
+     - Quran ID sign-in and User APIs (this app can read Quran content too): `npx @quranjs/create-app@latest apps create --name "YOUR_APP_NAME" --capability oauth --redirect-uri http://localhost:3000/callback --post-logout-redirect-uri http://localhost:3000/callback --env prelive --accept-terms --yes`. Sign-in works right away in pre-live. In production, the developer first requests the `openid` scope in Developer Console under Permissions.
+     - Quran ID sign-in for a mobile or browser-only app without a backend: the same command as above plus `--client-type public`. That app has no Client Secret and cannot call the Content APIs.
+  4. Make sure `.gitignore` lists `.env`. Never commit that file.
 
-`apps create` saves `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, and `QF_ENV` in `.env` and does not print the secret. It saves one environment: `--env production`, or `--env prelive` (the default). To get the other environment's secret later, the developer opens the app's Credentials page in Developer Console, switches to that environment, and rotates its Client Secret. The Starter With NPX page (linked under Agent Prompts and Starters below) has more options.
+`apps create` saves `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, and `QF_ENV` in `.env` and does not print the secret. It saves one environment: `--env production`, or `--env prelive` (the default). Each environment has its own Client ID, Client Secret, and hosts. To get the other pair later, the developer opens the app's Credentials page in Developer Console, chooses that environment, copies its Client ID, and rotates its Client Secret. The Starter With NPX page (linked under Agent Prompts and Starters below) has more options.
 
 ## Environment limitations
 

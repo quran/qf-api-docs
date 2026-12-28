@@ -96,7 +96,7 @@ Create an app and write `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, and `QF_ENV` strictl
 
 ```bash
 npx @quranjs/create-app@latest apps create \
-  --name my-quran-app \
+  --name "YOUR_APP_NAME" \
   --capability api-access \
   --platform server \
   --env production \
@@ -104,13 +104,32 @@ npx @quranjs/create-app@latest apps create \
   --yes
 ```
 
-This app reads Quran content and has no Quran ID sign-in. Its production credentials read all 114 surahs; pre-live credentials (`--env prelive`, the default) read Surahs 1 and 2 only.
+This app reads Quran content and has no Quran ID sign-in. Its production credentials read all 114 surahs; pre-live credentials (`--env prelive`, the default) read Surahs 1 and 2 only. Production credentials work only with the production hosts. The SDK uses those by default, so leave out the pre-live `services` block that some examples show.
+
+For an app with Quran ID sign-in, use `--capability oauth` and start in pre-live:
+
+```bash
+npx @quranjs/create-app@latest apps create \
+  --name "YOUR_APP_NAME" \
+  --capability oauth \
+  --redirect-uri http://localhost:3000/callback \
+  --post-logout-redirect-uri http://localhost:3000/callback \
+  --env prelive \
+  --accept-terms \
+  --yes
+```
+
+Sign-in works right away in pre-live. In production, first request the `openid` scope in Developer Console under **Permissions**. For a mobile or browser-only app without a backend, add `--client-type public`: that app has no Client Secret and cannot call the Content APIs.
+
+:::caution Each run creates a new app
+Choose the options before you run `apps create`. Every run creates a new app and replaces the credentials already in the env file. Make sure `.gitignore` lists that file, and never commit it.
+:::
 
 Key `apps create` and `apps list` flags:
 
 | Flag | Values / purpose |
 | --- | --- |
-| `--name <name>` | Display name for the app (required on `apps create`). |
+| `--name <name>` | Display name for the app. Required with `--yes`; otherwise the command asks for it. |
 | `--capability <cap>` | `api-access` (default) or `oauth`. |
 | `--platform <target>` | `server` (default), `web`, `ios`, `android`, or `desktop`. |
 | `--client-type <type>` | `confidential` or `public`. |

@@ -24,29 +24,6 @@ Use this quickstart after choosing Content APIs from the [Developer Journey](/do
 A browser or mobile app must not embed a Content API `client_secret`. If it needs Content API data, call your own backend, which holds the secret and makes the Content API request.
 :::
 
-## Create Your App
-
-Create a **Backend/server app** in Developer Console or from your terminal. Both ways create the app in pre-live and production.
-
-### In Developer Console
-
-[Create your app](https://dev-console.quran.foundation/projects/new) in the browser, then copy its pre-live Client ID and Client Secret. The secret is shown only once.
-
-### From Your Terminal
-
-With Node.js installed, run:
-
-```bash
-npx @quranjs/create-app@latest login
-npx @quranjs/create-app@latest apps create
-```
-
-The first command opens your browser to sign in. The second asks for a name, asks you to accept the [Developer Terms](/legal/developer-terms), and saves `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, and `QF_ENV` in `.env`.
-
-These are your pre-live credentials, which the examples below use. To save your production credentials instead, add `--env production` to the second command. To get the other environment's secret later, open your app in Developer Console, go to **Credentials**, switch to that environment, and rotate its Client Secret.
-
-For more options, and for AI agents and CI, see [Starter With NPX](/docs/tutorials/oidc/starter-with-npx#cli-provisioning).
-
 :::note Which Content scope to request
 Request the Content scopes listed in your app's approved permissions in [Developer Console](https://dev-console.quran.foundation/projects):
 
@@ -75,6 +52,31 @@ The prelive environment is for testing and development only. Its Quran content d
 :::info Naming convention used in this quickstart
 The manual examples in this section use `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, and `QF_ENV` as the canonical environment variable names. If your project already uses `QURAN_CLIENT_ID` and `QURAN_CLIENT_SECRET`, keep one naming scheme consistently across your codebase.
 :::
+
+## Create Your App
+
+Create your app in Developer Console or from your terminal. Either way, you get pre-live and production credentials. The examples below use the pre-live ones.
+
+### In Developer Console
+
+[Create your app](https://dev-console.quran.foundation/projects/new) in the browser, then copy its pre-live Client ID and Client Secret.
+
+### From Your Terminal
+
+With Node.js 18 or later, run these commands one at a time:
+
+```bash
+npx @quranjs/create-app@latest login
+npx @quranjs/create-app@latest apps create
+```
+
+The first command opens your browser to sign in. The second asks for a name, asks you to accept the [Developer Terms](/legal/developer-terms), and saves your pre-live credentials in `.env` as `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, and `QF_ENV`. Make sure `.gitignore` lists `.env`, and never commit that file.
+
+This app reads Quran content and has no Quran ID sign-in. If you need sign-in or want production credentials saved instead, see [Starter With NPX](/docs/tutorials/oidc/starter-with-npx#cli-provisioning) before you run the second command: each run creates a new app and replaces the credentials in `.env`. That page also covers AI agents and CI.
+
+### Get Your Production Credentials
+
+Production has its own Client ID and Client Secret. Open your app in Developer Console, go to **Credentials**, and choose **Production**. Copy the Client ID. If the Client Secret is hidden, rotate it to get a new one, and replace the old one wherever you use it. Use both with the production [environment URLs](#environment-urls).
 
 ## Recommended Architecture
 
@@ -113,6 +115,8 @@ const client = createServerClient({
 
 const chapters = await client.content.v4.chapters.list();
 ```
+
+The example reads your credentials from environment variables. Node.js does not load `.env` by itself, so run your file with `node --env-file=.env` (Node.js 20.6 or later).
 
 This example is for backend/server code because it uses `client_secret`, and it explicitly overrides the SDK's production defaults to point at pre-live for safe testing and development (Surahs 1–2 only). `contentScopeMode: "granular"` needs `@quranjs/api` 3.17.0 or later and makes each call request the granular scope it needs, which is what a new Backend/server app holds. Default Production Content read permissions are granted immediately with no manual approval wait — when you are ready for the full 114-surah dataset, switch the credentials, `gatewayUrl`, and `oauth2BaseUrl` to production together (or omit `services` to use the SDK's production defaults). Manual Quran Foundation approval is only required for additional Production permissions such as Search, Analytics events, App State, or User APIs that access user data.
 
