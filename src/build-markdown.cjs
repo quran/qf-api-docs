@@ -33,7 +33,8 @@ const SKIPPED_CLASS_PATTERNS = [
   /copyButton/i,
   /DocSearch/i,
   /hash-link/i,
-  /navbar/i,
+  // \b keeps section headings, which have the class "anchorWithStickyNavbar".
+  /\bnavbar/i,
   /pagination-nav/i,
   /tableOfContents/i,
   /theme-back-to-top-button/i,
