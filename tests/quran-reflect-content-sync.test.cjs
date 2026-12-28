@@ -1,10 +1,10 @@
 'use strict';
 
 /**
- * Tests for scripts/sync-quran-reflect-content-openapi.cjs, on small documents only.
+ * Tests for scripts/sync-quran-reflect-content-openapi.cjs, on small documents.
  *
- * Nothing here compares the real v1.json and v4.json: the backend may publish v1.json first, and
- * that must not fail unrelated pull requests.
+ * Only the last test reads the real files. It checks that the sync can run on them, not that v4.json
+ * is up to date: the backend publishes v1.json by itself, and that must not fail other pull requests.
  */
 
 const test = require('node:test');
@@ -429,4 +429,13 @@ test('unchanged text is reused when a document is written', () => {
     render({ ...value, b: { c: 2 } }, value, text),
     '{\n  "a": [1, 2],\n  "b": {\n    "c": 2\n  }\n}',
   );
+});
+
+test('the sync runs on the real files', () => {
+  const read = (...parts) => JSON.parse(fs.readFileSync(path.join(repoRoot, ...parts), 'utf8'));
+  const v1 = read('openAPI', 'user-related-apis', 'v1.json');
+  const v4 = read('openAPI', 'content', 'v4.json');
+  const wording = read('scripts', 'quran-reflect-content-wording.json');
+
+  assert.doesNotThrow(() => syncWith(v1, v4, wording));
 });

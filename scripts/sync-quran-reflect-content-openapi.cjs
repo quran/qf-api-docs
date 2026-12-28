@@ -24,8 +24,9 @@
  *
  * Fields in SKIPPED_FIELDS are never copied, at any depth.
  *
- * The backend's docs workflow runs this file from a checkout without node_modules, so it must not
- * need any package.
+ * `yarn gen-all` runs this first, so every build of the docs site shows the current v1.json, even
+ * when the committed v4.json is older. If it fails, the build goes on with the committed v4.json,
+ * and the test for the real files fails in CI.
  *
  * Run:
  *   node scripts/sync-quran-reflect-content-openapi.cjs

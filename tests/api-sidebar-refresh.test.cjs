@@ -15,10 +15,11 @@ const {
   'clear-generated-api-sidebars.js',
 ));
 
-test('refreshes generated sidebars before generating API docs', () => {
+test('syncs QuranReflect and refreshes generated sidebars before generating API docs', () => {
+  // A failed sync must not stop the build, so only that step has a fallback.
   assert.match(
     packageJson.scripts['gen-all'],
-    /^node scripts\/clear-generated-api-sidebars\.js && /,
+    /^\(node scripts\/sync-quran-reflect-content-openapi\.cjs \|\| echo '[^']+'\) && node scripts\/clear-generated-api-sidebars\.js && npx docusaurus gen-api-docs all && /,
   );
 });
 
