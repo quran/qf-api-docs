@@ -54,6 +54,11 @@
   line-height: 1.5;
 }
 
+/* a command-line flag stays on one line: "--" never splits from its name */
+.prerequisite code {
+  white-space: nowrap;
+}
+
 .commandRow {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
