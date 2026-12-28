@@ -7,6 +7,15 @@ displayed_sidebar: APIsSidebar
 
 # 📢 Recent API Updates
 
+## Upcoming QuranReflect reactions
+
+These changes to the QuranReflect post APIs are not available on Production or Pre-live yet.
+
+- **Post reads** will return `reactionsCount`, `reactions` and `myReaction`. `reactions` lists only the types that have at least one reaction. `likesCount` stays and equals `reactionsCount`. `myReaction` is `null` for app credentials, and `isLiked` will be returned only for user tokens.
+- **`GET /quran-reflect/v1/posts/reaction-types`** will return the six types in the order to show them: `reaction1` Moved (default), `reaction2` Grateful, `reaction3` Amazed, `reaction4` Thinking, `reaction5` Responding and `reaction6` Praying.
+- **`POST /quran-reflect/v1/posts/{id}/reactions`** is already available and does not change. It needs a user token with `post.like`, and sending the same reaction again removes it. Once `myReaction` is available, read it before you retry a request that timed out.
+- **`GET /quran-reflect/v1/posts/{id}/reactions`** will require a user token and return at most 20 people per page.
+
 ## 2026-12-21: Rate Limit on Production APIs
 
 Our production APIs now refuse requests above a rate limit with HTTP `429 Too Many Requests`. Stay below 300 requests per minute from each IP address, across all our APIs together, and spread them evenly. A backend shares this limit across all its users. See [Rate Limits](/docs/quickstart/rate-limits) for what is counted, how to retry, and how to stay under the limit.
