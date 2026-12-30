@@ -19,6 +19,7 @@ For example:
 - Full copy of `tafsirs:151` returns all current tafsir rows for tafsir resource `151`. One tafsir row can cover several verses. See [Tafsir Records](#tafsir-records).
 - A full copy of `chapter_infos:58` returns the chapter introductions available in edition `58`. See [Chapter Info Records](#chapter-info-records).
 - A full copy of `related_verses:1` returns every approved group of related verses from source `1`. See [Related Verses Records](#related-verses-records).
+- A full copy of `mutashabihat:1` returns the phrases that are word for word the same in two or more verses, for the whole Quran. See [Mutashabihat Records](#mutashabihat-records).
 - Full copy of `recitations:10` returns ayah audio file rows plus compatible chapter audio file and timing segment rows for legacy ayah recitation `10`.
 - Full copy of `chapter_recitations:159` returns chapter audio file rows and associated verse and word timing segment rows for `Audio::Recitation.id` `159`.
 - Full copy of `articles:123` returns visible article localization rows for article `123`.
@@ -388,6 +389,124 @@ verse list of a group. A relation or sub relation is created before its first gr
 and deleted after its last one. If the source is renamed, a relation moves to
 another source, or groups are imported in bulk, you receive one
 `RESOURCE_INVALIDATE` and replace the whole copy.
+
+### Mutashabihat Records
+
+Verses with the same wording are easy to mix up when memorising the Quran. The
+`mutashabihat:1` snapshot has the phrases that are word for word the same in two or
+more verses, for the whole Quran. Here, "mutashabihat" means similar wording between
+verses. It is not the "mutashabihat" that verse 3:7 speaks of.
+
+There is one resource, with the ID `1`, and `resource_content_id` is `null`. The
+snapshot holds about 5,500 phrases: 3.8 MB, or 0.3 MB with gzip. Records are ordered
+by `id`.
+
+Example row from `records`. Verses 2:3 and 8:3 share a phrase of five words:
+
+```json
+[
+  {
+    "record_type": "mutashabihat_group",
+    "id": 2883,
+    "resource_id": 1,
+    "kind": "same_wording",
+    "phrase": {
+      "verse_id": 1163,
+      "verse_key": "8:3",
+      "word_from": 2,
+      "word_to": 6
+    },
+    "first_word_varies": true,
+    "level": 1,
+    "verse_count": 2,
+    "occurrence_count": 2,
+    "source_count": 8,
+    "books": [
+      "Zawawi",
+      "al-Ashri",
+      "Idrees al-Asim",
+      "al-Zahrawan",
+      "Mushaf al-Tibyan",
+      "al-Iqd al-Jamil",
+      "Dalil al-Mutashabihat",
+      "Shamsi Pasha"
+    ],
+    "members": [
+      {
+        "verse_id": 10,
+        "verse_key": "2:3",
+        "phrase_ranges": [
+          {
+            "word_from": 4,
+            "word_to": 8
+          }
+        ]
+      },
+      {
+        "verse_id": 1163,
+        "verse_key": "8:3",
+        "phrase_ranges": [
+          {
+            "word_from": 2,
+            "word_to": 6
+          }
+        ]
+      }
+    ],
+    "updated_at": "2026-12-30T16:00:15.201Z"
+  }
+]
+```
+
+| Field | What it is |
+| --- | --- |
+| `kind` | `same_wording` for now. More kinds can follow, so skip a record with a `kind` that you do not know. |
+| `phrase` | The place whose words to show as the phrase. It is also one of the places in `members`. |
+| `first_word_varies` | `true` when the first word has a leading "and" or "so" in some of the verses only, as in this example. All other words are the same. |
+| `level` | How common the phrase is: `1` for 2 to 5 verses, `2` for 6 to 20, and `3` for more than 20. |
+| `verse_count`, `occurrence_count` | How many verses have the phrase, and how many times it occurs in them together. A verse can have it more than once. |
+| `source_count`, `books` | How many authors list the phrase, and the names of their books. They are `0` and `[]` when no book lists it. |
+| `members` | Every verse that has the phrase, ordered by `verse_id`. `phrase_ranges` has every place of the phrase in that verse. |
+
+- **Words:** the records have no Quran text. `word_from` and `word_to` are positions
+  in the verse, both included. They count from 1 and match the `position` of the
+  `word` records in `quran_core:1`. The ayah-end marker is never part of a phrase.
+- **Levels:** the snapshot has all three levels. A level 3 phrase is in so many verses
+  that it tells a reader little, so leave level 3 out unless the reader asks for it.
+- **Keys:** mutations use the `record_type` `mutashabihat_group`, with the row's `id`
+  as a string in `record_key`.
+
+To show a phrase, take its words from your own copy. `wordsByVerse` holds the `word`
+records of `quran_core:1` by `verse_id`, ordered by `position`:
+
+```js
+function textOf({ verse_id, word_from, word_to }) {
+  return wordsByVerse
+    .get(verse_id)
+    .filter(({ position }) => position >= word_from && position <= word_to)
+    .map(word => word.text_qpc_hafs)
+    .join(" ");
+}
+
+// The phrases of a verse, the phrase in the fewest verses first
+function phrasesOf(verseId, records) {
+  return records
+    .filter(group => group.kind === "same_wording" && group.level < 3)
+    .filter(group => group.members.some(member => member.verse_id === verseId))
+    .sort((a, b) => a.verse_count - b.verse_count);
+}
+
+for (const group of phrasesOf(10, records)) {
+  console.log(textOf(group.phrase), group.members.map(member => member.verse_key));
+}
+```
+
+To highlight the phrase inside a verse, mark the words from `word_from` to `word_to`
+of each range in that member's `phrase_ranges`.
+
+`ROW_CREATE` and `ROW_UPDATE` carry the complete phrase in `data`, with all its
+verses. `ROW_DELETE` removes a phrase that is no longer published. When many phrases
+change at once, you receive one `RESOURCE_INVALIDATE` and replace the whole copy.
 
 ### Ayah Recitation Records
 
