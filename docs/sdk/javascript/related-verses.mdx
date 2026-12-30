@@ -77,6 +77,10 @@ const creationOfAdam = await client.relatedVerses.findSubRelationById(
 
 A missing verse, relation or sub relation returns `404`.
 
+## Offline Copy
+
+These methods are for online reads. To keep related verses offline, use Content Sync: see [Related Verses](/docs/sdk/javascript/resources#related-verses) on the Resources page.
+
 ## Common Mistake
 
 Do not call Related Verses from `@quranjs/api/public`. These are Content API reads and require the server SDK entrypoint.

@@ -53,7 +53,7 @@ When `next_page_url` or `snapshot_url` is present and non-null, we return a rela
 
 ## Content Available for Offline Sync
 
-Content Sync supports these resource groups: `quran_core`, `mushafs`, `translations`, `word_by_word_translations`, `word_by_word_transliterations`, `tafsirs`, `chapter_infos`, `recitations`, `chapter_recitations`, and `articles`.
+Content Sync supports these resource groups: `quran_core`, `mushafs`, `translations`, `word_by_word_translations`, `word_by_word_transliterations`, `tafsirs`, `chapter_infos`, `recitations`, `chapter_recitations`, `related_verses`, and `articles`.
 
 If a content resource is available through Content Sync, **Content Sync is the only permitted path for obtaining and maintaining an offline copy** of that resource; do not build an offline copy from regular API responses. Perform a [next sync](#next-sync) at least every 7 days when connectivity to Quran Foundation permits and apply all available changes. Previously synced content may remain available during connectivity outages; sync promptly when connectivity returns. See the [Developer Terms](/legal/developer-terms/) for the full storage conditions.
 
@@ -68,6 +68,7 @@ If a content resource is available through Content Sync, **Content Sync is the o
 | `chapter_infos`                | Chapter introductions from one edition. Coverage varies by edition; see [Chapter Info Records](/docs/tutorials/content-sync/full-copies-and-recovery#chapter-info-records). | Introduction row changes. |
 | `recitations`                  | Ayah audio files plus compatible chapter audio files and timing segments for the legacy ayah recitation. | Ayah audio file and compatible chapter audio file and segment changes.              |
 | `chapter_recitations`          | Chapter audio file rows and associated verse and word timing segment rows.             | Chapter audio file and segment changes.                                             |
+| `related_verses`               | Approved groups of related verses from one source, with their relations and sub relations and the names in every language. See [Related Verses Records](/docs/tutorials/content-sync/full-copies-and-recovery#related-verses-records). | Relation, sub relation, and group row changes. A renamed source or a bulk import replaces the whole resource. |
 | `articles`                     | Visible article localizations.                                                        | Article localization changes and resource-level refresh, delete, or restore events. |
 
 :::note Supported groups only
@@ -87,6 +88,10 @@ and use `author_name` and `name` for credits. The catalog also returns
 `language_name`, plus `language_code` and `direction` (both nullable).
 The edition ID is not a chapter number. Bootstrap returns the public editions
 that match your filter, even if they cover only some chapters.
+
+Use `related_verses:*` for the related verses of every source, or
+`related_verses:1` for one source. The ID is the source's `id`, listed in
+`sources` by [`GET /related_verses/relations`](/docs/content_apis_versioned/4.0.0/list-related-verse-relations).
 
 ### Canonical Quran Core and Mushaf Layout
 

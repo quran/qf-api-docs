@@ -18,6 +18,7 @@ For example:
 - Full copy of `word_by_word_transliterations:60` returns all current word transliteration rows for production word-by-word transliteration resource `60`.
 - Full copy of `tafsirs:151` returns all current tafsir rows for tafsir resource `151`. One tafsir row can cover several verses. See [Tafsir Records](#tafsir-records).
 - A full copy of `chapter_infos:58` returns the chapter introductions available in edition `58`. See [Chapter Info Records](#chapter-info-records).
+- A full copy of `related_verses:1` returns every approved group of related verses from source `1`. See [Related Verses Records](#related-verses-records).
 - Full copy of `recitations:10` returns ayah audio file rows plus compatible chapter audio file and timing segment rows for legacy ayah recitation `10`.
 - Full copy of `chapter_recitations:159` returns chapter audio file rows and associated verse and word timing segment rows for `Audio::Recitation.id` `159`.
 - Full copy of `articles:123` returns visible article localization rows for article `123`.
@@ -302,6 +303,91 @@ Snapshot rows have no `record_type`. For this row, mutations use
 string, not the chapter or edition ID). `ROW_CREATE` and `ROW_UPDATE` carry
 the complete row in `data`. On `ROW_DELETE`, remove it by key and recompute
 coverage from the remaining rows.
+
+### Related Verses Records
+
+A `related_verses` snapshot contains every approved group of related verses from
+one source. The groups, relations, sub relations, ranges, and names are the same
+as on the [related verses endpoints](/docs/content_apis_versioned/4.0.0/list-related-verse-relations).
+
+Besides `records`, the snapshot has a top-level `source` with the `id`, `name`,
+and nullable `url` of the book or source. Credit it wherever you show the groups.
+`resource_id` is the source's `id`, and `resource_content_id` is `null`.
+
+Example rows from `records`, with the names shortened to three languages:
+
+```json
+[
+  {
+    "record_type": "relation",
+    "id": 41,
+    "resource_id": 1,
+    "slug": "parables",
+    "names": {
+      "ar": "الأمثال",
+      "en": "Parables",
+      "ur": "مثالیں"
+    },
+    "updated_at": "2026-12-14T16:49:24.347Z"
+  },
+  {
+    "record_type": "sub_relation",
+    "id": 131,
+    "resource_id": 1,
+    "relation_id": 41,
+    "slug": "parable-of-the-idols-helplessness",
+    "names": {
+      "ar": "مثل الأصنام في عجزها",
+      "en": "Parable of the Idols' Helplessness",
+      "ur": "بتوں کی بے بسی کی مثال"
+    },
+    "updated_at": "2026-12-14T16:49:21.649Z"
+  },
+  {
+    "record_type": "related_verse_group",
+    "id": 131,
+    "resource_id": 1,
+    "relation_id": 41,
+    "sub_relation_id": 131,
+    "verses": [
+      {
+        "verse_key_from": "16:75",
+        "verse_key_to": "16:76",
+        "verse_id_from": 1976,
+        "verse_id_to": 1977
+      },
+      {
+        "verse_key_from": "22:73",
+        "verse_key_to": "22:73",
+        "verse_id_from": 2668,
+        "verse_id_to": 2668
+      }
+    ],
+    "updated_at": "2026-12-14T16:43:35.723Z"
+  }
+]
+```
+
+| `record_type` | What it is |
+| --- | --- |
+| `relation` | What a group shares, such as a topic. |
+| `sub_relation` | A heading of its `relation_id`. |
+| `related_verse_group` | The verses of one group. `sub_relation_id` is `null` when the group has no heading. |
+
+- **Names:** `names` holds one name per language, by ISO code. `ar` is always
+  present. A language without a translation has no key: show `en`, then `ar`.
+- **Verses:** consecutive verses of the same chapter are merged into one range.
+  Every verse of a group is related to every other verse of it. To find the groups
+  for a verse, use the ranges that contain the verse's ID, from `verse_id_from` to
+  `verse_id_to`.
+- **Keys:** an `id` is unique only within its `record_type`. Mutations use the same
+  `record_type`, with the row's `id` as a string in `record_key`.
+
+`ROW_CREATE` and `ROW_UPDATE` carry the complete row in `data`, including the full
+verse list of a group. A relation or sub relation is created before its first group
+and deleted after its last one. If the source is renamed, a relation moves to
+another source, or groups are imported in bulk, you receive one
+`RESOURCE_INVALIDATE` and replace the whole copy.
 
 ### Ayah Recitation Records
 

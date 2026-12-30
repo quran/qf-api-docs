@@ -444,6 +444,7 @@ test('synchronizes the exact Content Sync groups', () => {
     'chapter_infos',
     'recitations',
     'chapter_recitations',
+    'related_verses',
     'articles',
   ];
   const sourceSupportStatement = contentSync.match(

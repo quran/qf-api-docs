@@ -62,7 +62,7 @@ const verseMedia = await client.content.v4.resources.verseMedia.list();
 
 ## Content Resource Sync
 
-Use content resource sync when your app keeps a local copy of public Mushafs, tafsirs, chapter introductions, translations, word-by-word translations, word-by-word transliterations, ayah recitations, chapter recitations, or articles and needs to update it without downloading every row again.
+Use content resource sync when your app keeps a local copy of public Mushafs, tafsirs, chapter introductions, translations, word-by-word translations, word-by-word transliterations, ayah recitations, chapter recitations, related verses, or articles and needs to update it without downloading every row again.
 
 The flow is:
 
@@ -72,7 +72,7 @@ The flow is:
 4. Apply row mutations directly.
 5. When a mutation has a non-null `snapshot_url`, fetch the snapshot for that `resource_group` and `resource_id` and replace that local resource.
 
-The `resources` filter accepts the singleton `quran_core` and plural group names (`articles`, `chapter_infos`, `chapter_recitations`, `mushafs`, `recitations`, `tafsirs`, `translations`, `word_by_word_translations`, `word_by_word_transliterations`). Use `*` for all public resources in a group or comma-separated IDs for specific resources, for example `chapter_recitations:159;mushafs:1;translations:19,20;word_by_word_transliterations:60`. Sync tokens are bound to the canonical resource filter, so use the same `resources` value for bootstrap and incremental requests.
+The `resources` filter accepts the singleton `quran_core` and plural group names (`articles`, `chapter_infos`, `chapter_recitations`, `mushafs`, `recitations`, `related_verses`, `tafsirs`, `translations`, `word_by_word_translations`, `word_by_word_transliterations`). Use `*` for all public resources in a group or comma-separated IDs for specific resources, for example `chapter_recitations:159;mushafs:1;translations:19,20;word_by_word_transliterations:60`. Sync tokens are bound to the canonical resource filter, so use the same `resources` value for bootstrap and incremental requests.
 
 `chapter_recitations` is keyed by `Audio::Recitation.id`. Its snapshots contain
 `chapter_audio_file` records and the associated `audio_segment` verse and word
@@ -146,6 +146,35 @@ has `resourceId === resourceContentId`. Preserve the HTML in `text` and any
 `null` values in `shortText`, `source`, or `languageName`. Snapshot rows have
 no `recordType`. Match row mutations by `recordType: "chapter_info"` and
 `recordKey: String(row.id)` within the edition.
+
+### Related Verses
+
+Sync `related_verses:*` for every source, or one source by its ID. This example
+builds a list of the groups that contain a verse:
+
+```ts
+const changes = await client.content.v4.resources.sync({
+  bootstrap: true,
+  resources: "related_verses:1",
+});
+const related = await client.resources.findSnapshot("related_verses", 1);
+const verseId = 1976; // 16:75
+const groups = related.records.filter(
+  record =>
+    record.recordType === "related_verse_group" &&
+    record.verses.some(
+      range => range.verseIdFrom <= verseId && verseId <= range.verseIdTo,
+    ),
+);
+console.log(related.source?.name, groups);
+```
+
+Records are a `relation`, a `sub_relation`, or a `related_verse_group`; an `id` is
+unique only within its `recordType`. `names` holds one name per language, by ISO
+code, and always has `ar`. `resourceContentId` is `null`. Credit `source` where you
+show the groups. See [Related Verses Records](/docs/tutorials/content-sync/full-copies-and-recovery#related-verses-records).
+
+The typed records need `@quranjs/api` 4.7.0 or later.
 
 ### Skip Unchanged Snapshots
 
