@@ -25,11 +25,23 @@ issuance and enforcement, apart from the allowlisted internal test identities de
 The approval applies to the policy and contract hashes in the tables below. If `policy.json` or the
 snapshot changes, the hashes change and the affected decisions must be re-confirmed.
 
-The hashes in the tables were last updated when five supplemental operations were added for the
+The hashes in the tables were last updated when three supplemental operations were added for the
+mutashabihat routes (`/api/v4/mutashabihat/by_key/:verse_key`, `/api/v4/mutashabihat/groups` and
+`/api/v4/mutashabihat/groups/:id`), which the Content API v4 now serves as aliases of the QDC
+mutashabihat routes. An owner instruction dated 2026-12-30 assigned them `content.quran.read`, like
+the related verses routes (route-reconciliation.md section 3f), and each one links to its newly
+published OpenAPI operation. Like every other supplemental operation, they keep the legacy
+alternatives `content.read` and `content`, and their quota buckets stay the pre-migration set. No
+existing operation's scope, legacy alternative, quota bucket, environment or client rule changes.
+The approved hashes this replaced were policy
+`6ff0a3cafe5db5ca502342777ae367be04a49b5936d8dd2e60d1d38619ab9c3d` and contract
+`eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e`.
+
+Before that, they were updated when five supplemental operations were added for the
 related verses routes (`/api/v4/related_verses/by_key/:verse_key`,
 `/api/v4/related_verses/by_key/:verse_key/grouped`, `/api/v4/related_verses/relations`,
 `/api/v4/related_verses/relations/:id` and `/api/v4/related_verses/relations/:id/:sub_relation_id`),
-which the Content API v4 now serves as aliases of the QDC related verses routes. An owner
+which the Content API v4 serves as aliases of the QDC related verses routes. An owner
 instruction dated 2026-12-11 assigned them `content.quran.read`, read the same way as
 `/api/v4/verses/filter` (route-reconciliation.md section 3e), and each one links to its newly
 published OpenAPI operation. Like every other supplemental operation, they keep the legacy
@@ -112,7 +124,7 @@ carrying them is issued to an integrator*, and approves the app-token rule as pr
 
 | Owner role | Decision | Rationale | Date | Policy sha256 | Contract sha256 |
 | --- | --- | --- | --- | --- | --- |
-| API/security | **approved**, on merge of this PR | Nine flat read scopes with permanent machine names; granular scopes authorize application tokens only | 2026-11-04 | `6ff0a3cafe5db5ca502342777ae367be04a49b5936d8dd2e60d1d38619ab9c3d` | `eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e` |
+| API/security | **approved**, on merge of this PR | Nine flat read scopes with permanent machine names; granular scopes authorize application tokens only | 2026-11-04 | `51113cb6699ee2134caa8b71924d0b8c270ceee5a59fe6945fea0e410e8de405` | `c5161ad5de07a768fab5c80b81acc46226005b9274b3dfc7488c672ff9f4ebbb` |
 
 ## D2 — Sheet rows 47 and 48
 
@@ -131,7 +143,7 @@ activation.
 
 | Owner role | Decision | Rationale | Date | Policy sha256 | Contract sha256 |
 | --- | --- | --- | --- | --- | --- |
-| Sheet/API | **approved**, on merge of this PR | Rows 47 and 48 return translation and tafsir text, not Quran script | 2026-11-04 | `6ff0a3cafe5db5ca502342777ae367be04a49b5936d8dd2e60d1d38619ab9c3d` | `eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e` |
+| Sheet/API | **approved**, on merge of this PR | Rows 47 and 48 return translation and tafsir text, not Quran script | 2026-11-04 | `51113cb6699ee2134caa8b71924d0b8c270ceee5a59fe6945fea0e410e8de405` | `c5161ad5de07a768fab5c80b81acc46226005b9274b3dfc7488c672ff9f4ebbb` |
 
 ## D3 — Combined public-reflections successor
 
@@ -171,7 +183,7 @@ public-only behavior.
 
 | Owner role | Decision | Rationale | Date | Policy sha256 | Contract sha256 |
 | --- | --- | --- | --- | --- | --- |
-| QuranReflect/security | **approved**, on merge of this PR | Successor only where all five public routes are already covered; public reads only | 2026-11-04 | `6ff0a3cafe5db5ca502342777ae367be04a49b5936d8dd2e60d1d38619ab9c3d` | `eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e` |
+| QuranReflect/security | **approved**, on merge of this PR | Successor only where all five public routes are already covered; public reads only | 2026-11-04 | `51113cb6699ee2134caa8b71924d0b8c270ceee5a59fe6945fea0e410e8de405` | `c5161ad5de07a768fab5c80b81acc46226005b9274b3dfc7488c672ff9f4ebbb` |
 
 ## D4 — Endpoint family, not data isolation
 
@@ -192,7 +204,7 @@ strategy. Do not claim isolation from path checks, and do not strip fields from 
 
 | Owner role | Decision | Rationale | Date | Policy sha256 | Contract sha256 |
 | --- | --- | --- | --- | --- | --- |
-| API/product | **approved**, on merge of this PR | Endpoint-family permissions; existing response shapes, including cross-family embeds and snapshots, are preserved | 2026-11-04 | `6ff0a3cafe5db5ca502342777ae367be04a49b5936d8dd2e60d1d38619ab9c3d` | `eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e` |
+| API/product | **approved**, on merge of this PR | Endpoint-family permissions; existing response shapes, including cross-family embeds and snapshots, are preserved | 2026-11-04 | `51113cb6699ee2134caa8b71924d0b8c270ceee5a59fe6945fea0e410e8de405` | `c5161ad5de07a768fab5c80b81acc46226005b9274b3dfc7488c672ff9f4ebbb` |
 
 ## D5 — New-client baseline
 
@@ -237,7 +249,7 @@ environment, the public-client exclusion, and any optional subset policy.
 
 | Owner role | Decision | Rationale | Date | Policy sha256 | Contract sha256 |
 | --- | --- | --- | --- | --- | --- |
-| Provisioning/security | **approved**, on merge of this PR | Confidential clients with `client_credentials` get C8 in place of `content`; every other new client gets no Content scope | 2026-11-04 | `6ff0a3cafe5db5ca502342777ae367be04a49b5936d8dd2e60d1d38619ab9c3d` | `eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e` |
+| Provisioning/security | **approved**, on merge of this PR | Confidential clients with `client_credentials` get C8 in place of `content`; every other new client gets no Content scope | 2026-11-04 | `51113cb6699ee2134caa8b71924d0b8c270ceee5a59fe6945fea0e410e8de405` | `c5161ad5de07a768fab5c80b81acc46226005b9274b3dfc7488c672ff9f4ebbb` |
 
 ## D6 — SDK release semantics
 
@@ -252,7 +264,7 @@ granular-only credentials. Say so plainly in the docs rather than implying it wo
 
 | Owner role | Decision | Rationale | Date | Policy sha256 | Contract sha256 |
 | --- | --- | --- | --- | --- | --- |
-| SDK | **approved**, on merge of this PR | Existing behavior preserved; granular mode is opt-in, and a default changes only in a versioned release | 2026-11-04 | `6ff0a3cafe5db5ca502342777ae367be04a49b5936d8dd2e60d1d38619ab9c3d` | `eb8af78d9acb424923913d3024d38ade8d4648aaa84d1999585bf96cb34f4c4e` |
+| SDK | **approved**, on merge of this PR | Existing behavior preserved; granular mode is opt-in, and a default changes only in a versioned release | 2026-11-04 | `51113cb6699ee2134caa8b71924d0b8c270ceee5a59fe6945fea0e410e8de405` | `c5161ad5de07a768fab5c80b81acc46226005b9274b3dfc7488c672ff9f4ebbb` |
 
 ## Out of scope: Qira'at operations
 
