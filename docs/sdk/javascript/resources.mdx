@@ -197,8 +197,8 @@ const phrases = similar.records.filter(
 console.log(phrases.map(({ phrase, members }) => ({ phrase, members })));
 ```
 
-The records have no Quran text: `wordFrom` and `wordTo` are positions in your own copy
-of the words, both included. Skip a `kind` that you do not know. `level` 3 marks the
+The records have no Quran text: `wordFrom` and `wordTo` are the `position` of the `word`
+records in `quran_core:1`, both included. Skip a `kind` that you do not know. `level` 3 marks the
 most common phrases, in more than 20 verses. See
 [Mutashabihat Records](/docs/tutorials/content-sync/full-copies-and-recovery#mutashabihat-records).
 

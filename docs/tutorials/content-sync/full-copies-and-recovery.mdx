@@ -462,22 +462,26 @@ Example row from `records`. Verses 2:3 and 8:3 share a phrase of five words:
 | --- | --- |
 | `kind` | `same_wording` for now. More kinds can follow, so skip a record with a `kind` that you do not know. |
 | `phrase` | The place whose words to show as the phrase. It is also one of the places in `members`. |
-| `first_word_varies` | `true` when the first word has a leading "and" or "so" in some of the verses only, as in this example. All other words are the same. |
+| `first_word_varies` | `true` when the first word has a leading "and" or "so" in some of the verses only, as in this example. |
 | `level` | How common the phrase is: `1` for 2 to 5 verses, `2` for 6 to 20, and `3` for more than 20. |
 | `verse_count`, `occurrence_count` | How many verses have the phrase, and how many times it occurs in them together. A verse can have it more than once. |
 | `source_count`, `books` | How many authors list the phrase, and the names of their books. They are `0` and `[]` when no book lists it. |
 | `members` | Every verse that has the phrase, ordered by `verse_id`. `phrase_ranges` has every place of the phrase in that verse. |
 
-- **Words:** the records have no Quran text. `word_from` and `word_to` are positions
-  in the verse, both included. They count from 1 and match the `position` of the
-  `word` records in `quran_core:1`. The ayah-end marker is never part of a phrase.
+- **Words:** the records have no Quran text. `word_from` and `word_to` are the
+  `position` of the `word` records in `quran_core:1`, both included. Do not split
+  verse text on spaces to find them, because that gives other positions. The ayah-end
+  marker is never part of a phrase.
+- **Endings and spelling:** the words are the same, but the vowel at the end of a word
+  and the spelling can differ from verse to verse. So show each verse's own words, from
+  its `phrase_ranges`, and never the text of `phrase` in their place.
 - **Levels:** the snapshot has all three levels. A level 3 phrase is in so many verses
   that it tells a reader little, so leave level 3 out unless the reader asks for it.
 - **Keys:** mutations use the `record_type` `mutashabihat_group`, with the row's `id`
   as a string in `record_key`.
 
-To show a phrase, take its words from your own copy. `wordsByVerse` holds the `word`
-records of `quran_core:1` by `verse_id`, ordered by `position`:
+To show a phrase, take its words from your copy of `quran_core:1`. `wordsByVerse`
+holds its `word` records by `verse_id`, ordered by `position`:
 
 ```js
 function textOf({ verse_id, word_from, word_to }) {

@@ -138,8 +138,8 @@ for group in phrases:
     print(group["phrase"], [member["verse_key"] for member in group["members"]])
 ```
 
-The records have no Quran text: `word_from` and `word_to` are positions in your own
-copy of the words, both included. Skip a `kind` that you do not know. `level` 3 marks
+The records have no Quran text: `word_from` and `word_to` are the `position` of the
+`word` records in `quran_core:1`, both included. Skip a `kind` that you do not know. `level` 3 marks
 the most common phrases, in more than 20 verses. See
 [Mutashabihat Records](/docs/tutorials/content-sync/full-copies-and-recovery#mutashabihat-records).
 The SDK exports `MutashabihatGroupSnapshotRecord` for these rows (`quran-foundation-api`
