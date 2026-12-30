@@ -93,6 +93,31 @@ has `resource_id == resource_content_id`. Preserve the HTML in `text` and any
 no `record_type`. Within the edition, match mutations with `record_type` set to
 `"chapter_info"` and `record_key` equal to `str(row["id"])`.
 
+### Related Verses
+
+Use `related_verses:*` for every source, or one source by its ID. This example
+finds the groups that contain a verse:
+
+```python
+changes = client.sync_resources(params={"bootstrap": True, "resources": "related_verses:1"})
+related = client.get_resource_snapshot("related_verses", 1)
+verse_id = 1976  # 16:75
+groups = [
+    record
+    for record in related["records"]
+    if record["record_type"] == "related_verse_group"
+    and any(r["verse_id_from"] <= verse_id <= r["verse_id_to"] for r in record["verses"])
+]
+print(related["source"]["name"], groups)
+```
+
+Records are a `relation`, a `sub_relation`, or a `related_verse_group`; an `id` is
+unique only within its `record_type`. `names` holds one name per language, by ISO
+code, and always has `ar`. `resource_content_id` is `None`. Credit `source` where
+you show the groups. See [Related Verses Records](/docs/tutorials/content-sync/full-copies-and-recovery#related-verses-records).
+The SDK exports `RelatedVersesSnapshotRecord` for these rows (`quran-foundation-api`
+0.23.0 or later).
+
 ### Skip Unchanged Snapshots
 
 Snapshots can be large. To skip downloading one that has not changed, use

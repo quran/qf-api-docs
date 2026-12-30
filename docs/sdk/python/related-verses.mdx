@@ -33,6 +33,8 @@ For `5:90`, the related verses come from the relations "Intoxicants and Gambling
 
 The helpers raise `ValueError` before sending a request for a `verse_key` that is not `chapter:verse`, an empty, `"."` or `".."` relation or sub relation ID, and a `page`, `per_page` or `source_id` keyword argument that is not a positive integer. They raise `TypeError` for a `verse_key` that is not a string, or a relation or sub relation ID that is neither a string nor an integer. Only those keyword arguments are checked: values passed in `params` are sent as given. A missing verse, relation or sub relation raises `QuranHttpError` with status 404.
 
+These helpers are for online reads. To keep related verses offline, use Content Sync: see [Related Verses](/docs/sdk/python/resources#related-verses) on the Resources page.
+
 Read next:
 
 - [List related verses by verse key](/docs/content_apis_versioned/4.0.0/list-related-verses-by-key)
