@@ -578,6 +578,13 @@ test('the CSV parser handles quoted fields containing commas and quotes', () => 
   assert.deepEqual(rows, [{ a: 'x,1', b: 'he said "hi"' }]);
 });
 
+// Routes that a later owner instruction assigned, by the date of that instruction.
+const laterAssignmentDate = (gatewayPath) => {
+  if (gatewayPath.startsWith('/api/v4/related_verses/')) return '2026-12-11';
+  if (gatewayPath.startsWith('/api/v4/mutashabihat/')) return '2026-12-30';
+  return undefined;
+};
+
 test('owner-assigned operations are recorded with their rule and OpenAPI linkage to the same route', () => {
   const supplemental = contract.operations.filter((op) => op.origin === 'owner-assignment');
 
@@ -601,10 +608,9 @@ test('owner-assigned operations are recorded with their rule and OpenAPI linkage
     // rather than take it on trust.
     assert.ok(op.assignmentRule, `${op.routeId} has no assignment rule`);
     // The original instruction's date, unless the route was assigned by a later instruction.
-    const laterAssignment = op.gatewayPath.startsWith('/api/v4/related_verses/');
     assert.equal(
       op.assignmentDate,
-      laterAssignment ? '2026-12-11' : contract.supplementalOperations.assignmentDate,
+      laterAssignmentDate(op.gatewayPath) ?? contract.supplementalOperations.assignmentDate,
       op.routeId,
     );
     assert.equal(op.assignmentSource, 'owner instruction', op.routeId);
@@ -614,8 +620,9 @@ test('owner-assigned operations are recorded with their rule and OpenAPI linkage
   // The summary shows the later instruction's date on the routes it assigned, and leaves every
   // other entry on the block-level date.
   for (const entry of contract.supplementalOperations.assigned) {
-    if (entry.gatewayPath.startsWith('/api/v4/related_verses/')) {
-      assert.equal(entry.assignmentDate, '2026-12-11', entry.gatewayPath);
+    const laterDate = laterAssignmentDate(entry.gatewayPath);
+    if (laterDate) {
+      assert.equal(entry.assignmentDate, laterDate, entry.gatewayPath);
       assert.equal(entry.assignmentSource, 'owner instruction', entry.gatewayPath);
     } else {
       assert.equal('assignmentDate' in entry, false, entry.gatewayPath);
@@ -657,6 +664,9 @@ test('the owner assignment rules produced the expected scopes', () => {
       ['/api/v4/audio/surahs/:id', 'content.audio.read'],
       ['/api/v4/hadith_references/by_urn/:urn', 'content.hadith.read'],
       ['/api/v4/mushafs', 'content.quran.read'],
+      ['/api/v4/mutashabihat/by_key/:verse_key', 'content.quran.read'],
+      ['/api/v4/mutashabihat/groups', 'content.quran.read'],
+      ['/api/v4/mutashabihat/groups/:id', 'content.quran.read'],
       ['/api/v4/related_verses/by_key/:verse_key', 'content.quran.read'],
       ['/api/v4/related_verses/by_key/:verse_key/grouped', 'content.quran.read'],
       ['/api/v4/related_verses/relations', 'content.quran.read'],

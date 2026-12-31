@@ -1,11 +1,11 @@
 # Route reconciliation — Content API v4 vs contract v1
 
 Disposition for every difference between the live Rails v4 route surface and the original
-90 spreadsheet-derived content operations. The current `v1.json` contains **111 operations**:
-**106 content-service operations** (90 spreadsheet-derived plus 16 owner-assigned) and five
+90 spreadsheet-derived content operations. The current `v1.json` contains **114 operations**:
+**109 content-service operations** (90 spreadsheet-derived plus 19 owner-assigned) and five
 public QuranReflect operations. The historical comparison below explains the assignments and
-leaves **16 Rails routes outside the current contract**, not 27. Five routes added to Rails after
-that comparison, the related verses aliases, are recorded in section 3e. Required by [Appendix A3](https://app.notion.com/p/3d6ffb02507a81b2b0abf6a252383ce5)
+leaves **16 Rails routes outside the current contract**, not 27. Eight routes added to Rails after
+that comparison are recorded in sections 3e (related verses) and 3f (mutashabihat). Required by [Appendix A3](https://app.notion.com/p/3d6ffb02507a81b2b0abf6a252383ce5)
 and work packages T00, T01 and T04.
 
 **Sources**
@@ -200,6 +200,30 @@ block-level date is that of the 10 September instruction), and the `openApiPath`
 `operationId` of its operation in `openAPI/content/v4.json`. They behave like every other
 owner-assigned operation: the legacy alternatives stay accepted and the quota buckets stay frozen
 to the pre-migration set.
+
+### 3f. Mutashabihat, added after the comparison (3 routes)
+
+| Route | Served by |
+| --- | --- |
+| `/api/v4/mutashabihat/by_key/:verse_key` | `Api::Qdc::MutashabihatController#by_key` |
+| `/api/v4/mutashabihat/groups` | `#groups` |
+| `/api/v4/mutashabihat/groups/:id` | `#group` |
+
+These are v4 aliases of the QDC mutashabihat routes (`/api/qdc/mutashabihat/...`), added to
+`config/routes/api/v4.rb` in `quran/quran.com-api` by its pull request 1272. They return phrases
+that are word for word the same in two or more verses. Like the section 3e routes, they are
+content-service GETs that no spreadsheet row covers.
+
+**Disposition: RESOLVED. All three reconciled into the contract as `content.quran.read`.**
+
+Owner instruction, 30 December 2026: the same scope as the related verses routes. No word in the
+path names a scope, so the assignment rests on what the routes return: verse keys, verse IDs, word
+positions and Quran text, with no translation, tafsir or audio content. Quran Scope is the one
+covering "chapters, structure, pages, verses and scripts".
+
+Each entry in `policy.json` records the rule, its own `assignmentDate` and `assignmentSource`, and
+the `openApiPath` and `operationId` of its operation in `openAPI/content/v4.json`. The legacy
+alternatives stay accepted and the quota buckets stay frozen to the pre-migration set.
 
 ## 4. Response boundaries (D4)
 

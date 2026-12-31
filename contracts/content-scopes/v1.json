@@ -11,7 +11,7 @@
     },
     "policy": {
       "path": "contracts/content-scopes/policy.json",
-      "sha256": "6ff0a3cafe5db5ca502342777ae367be04a49b5936d8dd2e60d1d38619ab9c3d"
+      "sha256": "51113cb6699ee2134caa8b71924d0b8c270ceee5a59fe6945fea0e410e8de405"
     }
   },
   "responseBoundary": {
@@ -55,7 +55,7 @@
       "description": "Chapters, structure, pages, verses and scripts.",
       "grantType": "read",
       "operationCount": 37,
-      "supplementalOperationCount": 7,
+      "supplementalOperationCount": 10,
       "sourceRows": [
         18,
         19,
@@ -925,6 +925,33 @@
         "rule": "/mushafs assigned Quran Scope"
       },
       {
+        "gatewayPath": "/api/v4/mutashabihat/by_key/:verse_key",
+        "granularAnyOf": [
+          "content.quran.read"
+        ],
+        "rule": "the same assignment as the related verses routes: the response names verses and shows Quran text; Quran Scope is the scope covering verses and scripts",
+        "assignmentDate": "2026-12-30",
+        "assignmentSource": "owner instruction"
+      },
+      {
+        "gatewayPath": "/api/v4/mutashabihat/groups",
+        "granularAnyOf": [
+          "content.quran.read"
+        ],
+        "rule": "the same assignment as the related verses routes: the response names verses and shows Quran text; Quran Scope is the scope covering verses and scripts",
+        "assignmentDate": "2026-12-30",
+        "assignmentSource": "owner instruction"
+      },
+      {
+        "gatewayPath": "/api/v4/mutashabihat/groups/:id",
+        "granularAnyOf": [
+          "content.quran.read"
+        ],
+        "rule": "the same assignment as the related verses routes: the response names verses and shows Quran text; Quran Scope is the scope covering verses and scripts",
+        "assignmentDate": "2026-12-30",
+        "assignmentSource": "owner instruction"
+      },
+      {
         "gatewayPath": "/api/v4/related_verses/by_key/:verse_key",
         "granularAnyOf": [
           "content.quran.read"
@@ -1002,9 +1029,9 @@
   "counts": {
     "sheetRowsTotal": 208,
     "contentRowsMapped": 95,
-    "supplementalOperationsAssigned": 16,
+    "supplementalOperationsAssigned": 19,
     "supplementalOperationsUnassigned": 3,
-    "operationsTotal": 111,
+    "operationsTotal": 114,
     "outOfScopeOperations": 11,
     "regressionInventoryRows": 113,
     "byScope": {
@@ -5847,6 +5874,148 @@
       "sourceRows": [],
       "assignmentRule": "/mushafs assigned Quran Scope",
       "assignmentDate": "2026-09-10",
+      "assignmentSource": "owner instruction",
+      "sheetLabel": "Quran Scope",
+      "sheetLabelOriginal": null,
+      "labelOverride": null,
+      "environments": [
+        "production"
+      ],
+      "authContext": "app-compatible-public-read",
+      "legacyAnyOf": [
+        "content.read",
+        "content"
+      ],
+      "legacyMatchSource": "src/utils/scopes/index.ts :: Oauth2WildcardScopes['GET /content/*']",
+      "legacyRuleId": "gateway-wildcard-content-get",
+      "granularAnyOf": [
+        "content.quran.read"
+      ],
+      "quotaBuckets": [
+        "content.read",
+        "content"
+      ],
+      "rateLimitPolicyId": "preserve-existing-content-read-policy",
+      "responseBoundary": "endpoint-family-not-data-isolation",
+      "appCredentialsOnlyScopes": [
+        "content.quran.read"
+      ],
+      "deprecatedForNewClients": [
+        "content.read",
+        "content"
+      ]
+    },
+    {
+      "routeId": "content.v4.supplemental.mutashabihat.by_key.verse_key",
+      "origin": "owner-assignment",
+      "service": "content",
+      "gatewayService": "content",
+      "method": "GET",
+      "gatewayPath": "/api/v4/mutashabihat/by_key/:verse_key",
+      "upstreamPath": "/api/v4/mutashabihat/by_key/:verse_key",
+      "openApiPath": "/mutashabihat/by_key/{verse_key}",
+      "openApiDocument": "openAPI/content/v4.json",
+      "operationId": "list-mutashabihat-by-key",
+      "pathParams": [
+        "verse_key"
+      ],
+      "sourceRows": [],
+      "assignmentRule": "the same assignment as the related verses routes: the response names verses and shows Quran text; Quran Scope is the scope covering verses and scripts",
+      "assignmentDate": "2026-12-30",
+      "assignmentSource": "owner instruction",
+      "sheetLabel": "Quran Scope",
+      "sheetLabelOriginal": null,
+      "labelOverride": null,
+      "environments": [
+        "production"
+      ],
+      "authContext": "app-compatible-public-read",
+      "legacyAnyOf": [
+        "content.read",
+        "content"
+      ],
+      "legacyMatchSource": "src/utils/scopes/index.ts :: Oauth2WildcardScopes['GET /content/*']",
+      "legacyRuleId": "gateway-wildcard-content-get",
+      "granularAnyOf": [
+        "content.quran.read"
+      ],
+      "quotaBuckets": [
+        "content.read",
+        "content"
+      ],
+      "rateLimitPolicyId": "preserve-existing-content-read-policy",
+      "responseBoundary": "endpoint-family-not-data-isolation",
+      "appCredentialsOnlyScopes": [
+        "content.quran.read"
+      ],
+      "deprecatedForNewClients": [
+        "content.read",
+        "content"
+      ]
+    },
+    {
+      "routeId": "content.v4.supplemental.mutashabihat.groups",
+      "origin": "owner-assignment",
+      "service": "content",
+      "gatewayService": "content",
+      "method": "GET",
+      "gatewayPath": "/api/v4/mutashabihat/groups",
+      "upstreamPath": "/api/v4/mutashabihat/groups",
+      "openApiPath": "/mutashabihat/groups",
+      "openApiDocument": "openAPI/content/v4.json",
+      "operationId": "list-mutashabihat-groups",
+      "pathParams": [],
+      "sourceRows": [],
+      "assignmentRule": "the same assignment as the related verses routes: the response names verses and shows Quran text; Quran Scope is the scope covering verses and scripts",
+      "assignmentDate": "2026-12-30",
+      "assignmentSource": "owner instruction",
+      "sheetLabel": "Quran Scope",
+      "sheetLabelOriginal": null,
+      "labelOverride": null,
+      "environments": [
+        "production"
+      ],
+      "authContext": "app-compatible-public-read",
+      "legacyAnyOf": [
+        "content.read",
+        "content"
+      ],
+      "legacyMatchSource": "src/utils/scopes/index.ts :: Oauth2WildcardScopes['GET /content/*']",
+      "legacyRuleId": "gateway-wildcard-content-get",
+      "granularAnyOf": [
+        "content.quran.read"
+      ],
+      "quotaBuckets": [
+        "content.read",
+        "content"
+      ],
+      "rateLimitPolicyId": "preserve-existing-content-read-policy",
+      "responseBoundary": "endpoint-family-not-data-isolation",
+      "appCredentialsOnlyScopes": [
+        "content.quran.read"
+      ],
+      "deprecatedForNewClients": [
+        "content.read",
+        "content"
+      ]
+    },
+    {
+      "routeId": "content.v4.supplemental.mutashabihat.groups.id",
+      "origin": "owner-assignment",
+      "service": "content",
+      "gatewayService": "content",
+      "method": "GET",
+      "gatewayPath": "/api/v4/mutashabihat/groups/:id",
+      "upstreamPath": "/api/v4/mutashabihat/groups/:id",
+      "openApiPath": "/mutashabihat/groups/{id}",
+      "openApiDocument": "openAPI/content/v4.json",
+      "operationId": "get-mutashabihat-group",
+      "pathParams": [
+        "id"
+      ],
+      "sourceRows": [],
+      "assignmentRule": "the same assignment as the related verses routes: the response names verses and shows Quran text; Quran Scope is the scope covering verses and scripts",
+      "assignmentDate": "2026-12-30",
       "assignmentSource": "owner instruction",
       "sheetLabel": "Quran Scope",
       "sheetLabelOriginal": null,
