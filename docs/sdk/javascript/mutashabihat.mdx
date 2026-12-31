@@ -1,0 +1,92 @@
+---
+title: "Mutashabihat API"
+description: "Read phrases that are word for word the same in two or more verses, with the server SDK entrypoint."
+slug: /sdk/javascript/mutashabihat
+sidebar_position: 12
+---
+
+# Mutashabihat API
+
+Purpose: Read the phrases that are word for word the same in two or more verses, with their place in every verse.  
+Use this when: You have a backend and need to show which verses are easy to mix up with an ayah when memorising the Quran.  
+Do not use this when: You only have frontend or mobile code with no backend.  
+Backend required: Yes.  
+Allowed runtimes: Node.js, serverless functions, workers.  
+Required credentials: `client_id`, `client_secret`, Content API access (`content.quran.read`, or `content` / `content.read` for credentials that hold them).  
+Minimal import: `@quranjs/api/server`.
+
+Here, "mutashabihat" means similar wording between verses. It is not the "mutashabihat" that verse 3:7 speaks of.
+
+Use `@quranjs/api/server` (`@quranjs/api` 4.9.0 or later).
+
+```ts
+import { createServerClient } from "@quranjs/api/server";
+
+const client = createServerClient({
+  clientId: process.env.QF_CLIENT_ID!,
+  clientSecret: process.env.QF_CLIENT_SECRET!,
+  // New Backend/server apps hold granular Content scopes. Remove this line
+  // for credentials that hold `content`.
+  contentScopeMode: "granular",
+});
+
+const shared = await client.content.v4.mutashabihat.byKey("2:3", {
+  fields: { textUthmani: true },
+});
+const inChapter = await client.content.v4.mutashabihat.groups.list({
+  chapterNumber: 2,
+  perPage: 50,
+});
+const { group } = await client.content.v4.mutashabihat.groups.get(2883);
+```
+
+The same methods are also available from the root content client:
+
+```ts
+const shared = await client.mutashabihat.findByKey("2:3", { levels: [1] });
+const inChapter = await client.mutashabihat.findAllGroups({
+  chapterNumber: 2,
+  perPage: 50,
+});
+const { group } = await client.mutashabihat.findGroupById(2883, {
+  words: true,
+  wordFields: { textUthmani: true, location: true },
+});
+```
+
+## Options
+
+- `levels` takes the levels to include: `1` for a phrase in 2 to 5 verses, `2` for 6 to 20, and `3` for more than 20. It defaults to `[1, 2]`, which leaves out very common phrases.
+- `minSourceCount` keeps only phrases that at least this many books list.
+- `fields` adds scripts, such as `textUthmani`, to each phrase, verse and word range.
+- `words: true` adds the words of each verse, with the fields that `wordFields` asks for.
+- `page` is a page of the results, and `perPage` is `10` by default and `50` at most.
+- `findAllGroups` / `groups.list` also takes `chapterNumber`, `juzNumber` and `pageNumber`, a page of the mushaf. `mushaf` is the ID of the mushaf that `juzNumber` and `pageNumber` refer to.
+
+`findGroupById` / `groups.get` takes only `fields`, `words` and `wordFields`. The SDK throws before sending a request for a verse key that is not `chapter:verse`, and for a group ID that is not a positive integer.
+
+## Response Shape
+
+- `findByKey` / `byKey` returns `verseId`, `verseKey`, `groups` and `pagination`. The phrase in the fewest verses comes first.
+- `findAllGroups` / `groups.list` returns `groups` in the order of the mushaf, and `pagination`.
+- `findGroupById` / `groups.get` returns one `group` of any level.
+
+Each group is one phrase. `phrase` is the text to show as its title, and `members` lists the verses that have it, with every place of the phrase in `phraseRanges`. A list shows at most 20 verses of a phrase, so when `verseCount` is higher than `members.length`, call `findGroupById` for all of them. `kind` is `same_wording` today, so skip a `kind` that you do not know.
+
+The vowel at the end of a word and the spelling can differ from verse to verse. So show each verse's own words, from its `phraseRanges`, and never the text of `phrase` in their place. `wordFrom` and `wordTo` are word positions, both included. Do not split verse text on spaces to find them.
+
+A missing verse or group returns `404`.
+
+## Offline Copy
+
+These methods are for online reads. To keep all the phrases offline, use Content Sync: see [Mutashabihat](/docs/sdk/javascript/resources#mutashabihat) on the Resources page.
+
+## Common Mistake
+
+Do not call Mutashabihat from `@quranjs/api/public`. These are Content API reads and require the server SDK entrypoint.
+
+Read next:
+
+- [List mutashabihat by verse key](/docs/content_apis_versioned/4.0.0/list-mutashabihat-by-key)
+- [List mutashabihat groups](/docs/content_apis_versioned/4.0.0/list-mutashabihat-groups)
+- [Get a mutashabihat group](/docs/content_apis_versioned/4.0.0/get-mutashabihat-group)
