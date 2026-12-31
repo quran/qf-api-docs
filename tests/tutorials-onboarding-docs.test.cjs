@@ -214,6 +214,28 @@ test('React Native confidential-client guidance keeps User API tokens behind the
   assert.doesNotMatch(reactNative, /oauth2-react-native-client-example/);
 });
 
+test('mobile OAuth docs require shared system browser sessions and warn against ephemeral mode and WebViews', () => {
+  const intro = readDoc('tutorials/oidc/mobile-apps/_intro.mdx');
+  const ios = readDoc('tutorials/oidc/mobile-apps/iOS.mdx');
+  const android = readDoc('tutorials/oidc/mobile-apps/android.mdx');
+  const reactNative = readDoc('tutorials/oidc/mobile-apps/react-native.mdx');
+
+  assert.match(intro, /ASWebAuthenticationSession/);
+  assert.match(intro, /Chrome Custom Tabs/);
+  assert.match(intro, /non-ephemeral/i);
+  assert.match(intro, /embedded WebView/i);
+  assert.match(intro, /Single Sign-On/i);
+
+  assert.match(ios, /prefersEphemeralWebBrowserSession/);
+  assert.match(ios, /WKWebView/);
+
+  assert.match(android, /setEphemeralBrowsingEnabled\(true\)/);
+  assert.match(android, /WebView/);
+
+  assert.match(reactNative, /preferEphemeralSession:\s*true/);
+  assert.match(reactNative, /react-native-webview/);
+});
+
 test('new Console app SDK examples default every server client to pre-live', () => {
   const onboardingPages = [
     'quickstart/index.md',

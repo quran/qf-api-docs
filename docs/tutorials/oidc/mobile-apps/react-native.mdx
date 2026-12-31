@@ -26,6 +26,10 @@ The example below demonstrates the **Backend/server app** flow. Public clients s
 npx expo install expo-auth-session expo-web-browser expo-crypto
 ```
 
+:::note Keep the Default Shared Browser Session
+`expo-auth-session` uses `ASWebAuthenticationSession` (iOS) and Chrome Custom Tabs (Android) with a shared system browser session by default. Call `promptAsync()` without `{ preferEphemeralSession: true }` and do not open Quran ID inside `react-native-webview` — otherwise Safari/Chrome social sessions and cross-app Quran ID Single Sign-On will not carry over.
+:::
+
 ## 🚀 Confidential Backend Example
 
 Pair this `App.js` client with your backend exchange, refresh, logout, and User API proxy routes:
@@ -153,6 +157,8 @@ export default function App() {
         <Button
           disabled={!request}
           title="Login with Quran.com"
+          // Keep the default non-ephemeral system browser session (do not pass
+          // { preferEphemeralSession: true }) so Quran ID SSO and browser sessions carry over.
           onPress={() => promptAsync()}
         />
       </View>

@@ -14,4 +14,8 @@ import PartialIntro from './_intro.mdx';
 
 There are a few client SDKs out there for an Android native app to authenticate and authorize end-users using OAuth 2.0 and OpenID Connect. One of the most recommended ones is [AppAuth](https://github.com/openid/AppAuth-Android). Below is a demo of an AppAuth client that was used to connect to Quran Foundation Authorization server and authenticate a user.
 
+:::note Use Standard Chrome Custom Tabs
+`AppAuth-Android` opens sign-in in standard Chrome Custom Tabs by default. Do not enable ephemeral browsing (`CustomTabsIntent.Builder.setEphemeralBrowsingEnabled(true)`) and do not open Quran ID inside an embedded Android `WebView`. Ephemeral Custom Tabs and WebViews isolate cookies from the user's browser, which breaks Chrome social-login carryover (and Google OAuth inside WebViews) as well as cross-app Quran ID Single Sign-On.
+:::
+
 <img alt="Android client connecting to Quran Foundation OAuth2 server" src="/img/mobile-auth/Android.gif" />
