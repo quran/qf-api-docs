@@ -520,8 +520,8 @@ change at once, you receive one `RESOURCE_INVALIDATE` and replace the whole copy
 ### Similar Wording Records
 
 Two verses can have almost the same words, with a small difference: another word, another
-order, or a word more. For example, 7:122 has "رَبِّ مُوسَىٰ وَهَـٰرُونَ" and 20:70 has
-"بِرَبِّ هَـٰرُونَ وَمُوسَىٰ". The `similar_wording:1` snapshot has these pairs of verses
+order, or a word more. For example, 7:122 has "رَبِّ مُوسَىٰ وَهَـٰرُونَ" and 20:70 has
+"بِرَبِّ هَـٰرُونَ وَمُوسَىٰ". The `similar_wording:1` snapshot has these pairs of verses
 for the whole Quran, and says which words differ.
 
 It is a resource of its own. `mutashabihat:1` has only the phrases that are word for word
@@ -532,7 +532,7 @@ filter with a new bootstrap.
 The pairs are the same as on the
 [mutashabihat endpoints](/docs/content_apis_versioned/4.0.0/list-mutashabihat-by-key) with
 `kinds=similar_wording`. The resource has the ID `1`, and `resource_content_id` is `null`.
-The snapshot holds about 2,700 pairs: 2.3 MB, or 0.1 MB with gzip. Records are ordered by `id`.
+The snapshot holds about 2,700 pairs: 2.2 MB, or 0.1 MB with gzip. Records are ordered by `id`.
 
 A record has the same fields and the same `record_type` as in
 [Mutashabihat Records](#mutashabihat-records), and also `differences`. No `id` is in both
@@ -544,7 +544,7 @@ Example row from `records`:
 [
   {
     "record_type": "mutashabihat_group",
-    "id": 6001,
+    "id": 6700,
     "resource_id": 1,
     "kind": "similar_wording",
     "phrase": { "verse_id": 1076, "verse_key": "7:122", "word_from": 1, "word_to": 3 },
@@ -589,7 +589,7 @@ Example row from `records`:
         "phrase_ranges": [{ "word_from": 6, "word_to": 8 }]
       }
     ],
-    "updated_at": "2026-12-31T10:00:00.000Z"
+    "updated_at": "2026-12-31T05:41:42.490Z"
   }
 ]
 ```
