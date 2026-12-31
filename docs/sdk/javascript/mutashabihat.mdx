@@ -63,7 +63,7 @@ const { group } = await client.mutashabihat.findGroupById(2883, {
 - `page` is a page of the results, and `perPage` is `10` by default and `50` at most.
 - `findAllGroups` / `groups.list` also takes `chapterNumber`, `juzNumber` and `pageNumber`, a page of the mushaf. `mushaf` is the ID of the mushaf that `juzNumber` and `pageNumber` refer to.
 
-`findGroupById` / `groups.get` takes only `fields`, `words` and `wordFields`. The SDK throws before sending a request for a verse key that is not `chapter:verse`, and for a group ID that is not a positive integer.
+`findGroupById` / `groups.get` takes only `fields`, `words` and `wordFields`. The SDK throws an `Error` before sending a request for a verse key that is not `chapter:verse` or names a verse that does not exist, such as `2:287`, and for a group ID that is not a positive integer.
 
 ## Response Shape
 
@@ -73,9 +73,9 @@ const { group } = await client.mutashabihat.findGroupById(2883, {
 
 Each group is one phrase. `phrase` is the text to show as its title, and `members` lists the verses that have it, with every place of the phrase in `phraseRanges`. A list shows at most 20 verses of a phrase, so when `verseCount` is higher than `members.length`, call `findGroupById` for all of them. `kind` is `same_wording` today, so skip a `kind` that you do not know.
 
-The vowel at the end of a word and the spelling can differ from verse to verse. So show each verse's own words, from its `phraseRanges`, and never the text of `phrase` in their place. `wordFrom` and `wordTo` are word positions, both included. Do not split verse text on spaces to find them.
+The first word can have a leading "and" or "so" in some of the verses only. `firstWordVaries` is `true` then, as for group `2883`: "وَيُقِيمُونَ" in 2:3 and "يُقِيمُونَ" in 8:3. The vowel at the end of a word and the spelling can differ from verse to verse too. So show each verse's own words, from its `phraseRanges`, and never the text of `phrase` in their place. `wordFrom` and `wordTo` are word positions, both included. Do not split verse text on spaces to find them.
 
-A missing verse or group returns `404`.
+A missing group, chapter, juz or mushaf page throws a `QuranHttpError` with status `404`.
 
 ## Offline Copy
 

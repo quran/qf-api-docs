@@ -36,9 +36,9 @@ Every argument after `verse_key` and `group_id` is keyword-only, and all argumen
 
 Each group is one phrase. `phrase` is the text to show as its title, and `members` lists the verses that have it, with every place of the phrase in `phrase_ranges`. A list shows at most 20 verses of a phrase, so when `verse_count` is higher than the number of `members`, call `get_mutashabihat_group` for all of them. `kind` is `same_wording` today, so skip a `kind` that you do not know.
 
-The vowel at the end of a word and the spelling can differ from verse to verse. So show each verse's own words, from its `phrase_ranges`, and never the text of `phrase` in their place. `word_from` and `word_to` are word positions, both included. Do not split verse text on spaces to find them.
+The first word can have a leading "and" or "so" in some of the verses only. `first_word_varies` is `True` then, as for group `2883`: "وَيُقِيمُونَ" in 2:3 and "يُقِيمُونَ" in 8:3. The vowel at the end of a word and the spelling can differ from verse to verse too. So show each verse's own words, from its `phrase_ranges`, and never the text of `phrase` in their place. `word_from` and `word_to` are word positions, both included. Do not split verse text on spaces to find them.
 
-The helpers raise `ValueError` before sending a request for a `verse_key` that is not `chapter:verse`, for a `page`, `per_page`, `chapter_number`, `juz_number`, `page_number`, `mushaf` or `group_id` that is not a positive integer, and for a `per_page` above 50. They raise `TypeError` for a `verse_key` that is not a string. Values passed in `params` are sent as given. A missing verse or group raises `QuranHttpError` with status 404.
+The helpers raise `ValueError` before sending a request for a `verse_key` that is not `chapter:verse`, for a `page`, `per_page`, `chapter_number`, `juz_number`, `page_number`, `mushaf` or `group_id` that is not a positive integer, and for a `per_page` above 50. They raise `TypeError` for a `verse_key` that is not a string. Values passed in `params` are sent as given. A missing verse, group, chapter, juz or mushaf page raises `QuranHttpError` with status 404.
 
 These helpers are for online reads. To keep all the phrases offline, use Content Sync: see [Mutashabihat](/docs/sdk/python/resources#mutashabihat) on the Resources page.
 
