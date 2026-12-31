@@ -8,4 +8,13 @@
 [Learn more about Quran ID →](/docs/quran-id)
 :::
 
+:::caution Keep Shared System Browser Sessions Enabled
+Always open Quran ID sign-in in the platform's standard system browser session (**ASWebAuthenticationSession** on iOS, **Chrome Custom Tabs** on Android) with **non-ephemeral (shared) cookies** — never inside an embedded WebView (`WKWebView`, Android `WebView`, or `react-native-webview`) and never in private/ephemeral mode.
+
+Isolating the sign-in session breaks:
+- **Quran ID Single Sign-On across apps** — users who already signed in on Quran.com or another connected app will not see the 1-tap **"Continue"** screen and will be forced to sign in from scratch.
+- **Browser social-login carryover** — existing Google and other social sessions in Safari or Chrome will not carry over, and Google OAuth blocks sign-in inside embedded WebViews.
+- **Native autofill and passkeys** — system browser sessions follow [RFC 8252](https://datatracker.ietf.org/doc/html/rfc8252) (OAuth 2.0 for Native Apps) and preserve OS password manager and passkey support.
+:::
+
 Please make sure you read our [User Related APIs Quickstart Guide](/docs/tutorials/oidc/user-apis-quickstart) or the [full integration guide](/docs/tutorials/oidc/getting-started-with-oauth2).

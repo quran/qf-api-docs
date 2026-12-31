@@ -14,4 +14,8 @@ import PartialIntro from './_intro.mdx';
 
 There are a few client SDKs out there for an iOS native app to authenticate and authorize end-users using OAuth 2.0 and OpenID Connect. One of the most recommended ones is [AppAuth](https://github.com/openid/AppAuth-iOS). Below is a demo of an AppAuth client that was used to connect to Quran Foundation Authorization server and authenticate a user.
 
+:::note Keep `prefersEphemeralWebBrowserSession` Disabled
+`AppAuth-iOS` uses `ASWebAuthenticationSession` with `prefersEphemeralWebBrowserSession = false` by default. Keep it `false` (do not enable ephemeral mode in a custom `OIDExternalUserAgent` or wrapper, and do not load Quran ID inside a `WKWebView`). Enabling ephemeral mode isolates the session from Safari cookies, which breaks both Safari social-login carryover and cross-app Quran ID Single Sign-On.
+:::
+
 <img alt="iOS client connecting to Quran Foundation OAuth2 server" src="/img/mobile-auth/iOS.gif" />
