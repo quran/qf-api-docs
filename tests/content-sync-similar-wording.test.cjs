@@ -24,6 +24,29 @@ test('the group is documented where the groups are listed', () => {
   assert.match(param('/resources/sync', 'resources').example, /mutashabihat:1;.*similar_wording:1/);
 });
 
+test('snapshots and mutations of the group have the typed record', () => {
+  const variants = name => {
+    const { oneOf, anyOf } = schemas[name];
+    return oneOf ?? anyOf;
+  };
+  const typed = variant => variant.properties?.resource_group.enum?.includes('similar_wording');
+  const record = '#/components/schemas/ContentSyncMutashabihatGroupRecord';
+
+  const [snapshotVariant, ...others] = variants('ContentResourceSnapshot').filter(typed);
+  assert.equal(others.length, 0);
+  assert.equal(snapshotVariant.properties.records.items.$ref, record);
+  const [change, deletion] = variants('ContentSyncMutation').filter(typed);
+  assert.equal(change.properties.data.$ref, record);
+  assert.deepEqual(deletion.properties.type.enum, ['ROW_DELETE']);
+
+  for (const name of ['ContentResourceSnapshot', 'ContentSyncMutation']) {
+    const other = variants(name).at(-1);
+    const excluded = other.not?.properties.resource_group.enum
+      ?? other.properties.resource_group.not.enum;
+    assert.ok(excluded.includes('similar_wording'), name);
+  }
+});
+
 test('both lists give the same wording only, unless `kinds` asks for more', () => {
   for (const route of ['/mutashabihat/by_key/{verse_key}', '/mutashabihat/groups']) {
     const kinds = operation(route).parameters.find(item => item.name === 'kinds');

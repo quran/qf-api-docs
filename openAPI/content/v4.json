@@ -35652,10 +35652,10 @@
             }
           },
           {
-            "title": "Mutashabihat create or update",
+            "title": "Mutashabihat and similar wording create or update",
             "required": ["record_type", "record_key", "data"],
             "properties": {
-              "resource_group": { "enum": ["mutashabihat"] },
+              "resource_group": { "enum": ["mutashabihat", "similar_wording"] },
               "type": { "enum": ["ROW_CREATE", "ROW_UPDATE"] },
               "record_type": { "enum": ["mutashabihat_group"] },
               "record_key": { "type": "string" },
@@ -35663,10 +35663,10 @@
             }
           },
           {
-            "title": "Mutashabihat deletion",
+            "title": "Mutashabihat and similar wording deletion",
             "required": ["record_type", "record_key"],
             "properties": {
-              "resource_group": { "enum": ["mutashabihat"] },
+              "resource_group": { "enum": ["mutashabihat", "similar_wording"] },
               "type": { "enum": ["ROW_DELETE"] },
               "record_type": { "enum": ["mutashabihat_group"] },
               "record_key": { "type": "string" },
@@ -35677,7 +35677,7 @@
             "title": "Other mutations",
             "not": {
               "properties": {
-                "resource_group": { "enum": ["chapter_infos", "related_verses", "mutashabihat"] },
+                "resource_group": { "enum": ["chapter_infos", "related_verses", "mutashabihat", "similar_wording"] },
                 "type": { "enum": ["ROW_CREATE", "ROW_UPDATE", "ROW_DELETE"] }
               }
             }
@@ -35840,10 +35840,10 @@
             }
           },
           {
-            "title": "Mutashabihat",
+            "title": "Mutashabihat and similar wording",
             "required": ["resource_group", "records"],
             "properties": {
-              "resource_group": { "type": "string", "enum": ["mutashabihat"] },
+              "resource_group": { "type": "string", "enum": ["mutashabihat", "similar_wording"] },
               "records": {
                 "type": "array",
                 "items": { "$ref": "#/components/schemas/ContentSyncMutashabihatGroupRecord" }
@@ -35856,7 +35856,7 @@
             "properties": {
               "resource_group": {
                 "type": "string",
-                "not": { "enum": ["chapter_infos", "related_verses", "mutashabihat"] },
+                "not": { "enum": ["chapter_infos", "related_verses", "mutashabihat", "similar_wording"] },
                 "description": "For other groups, see the corresponding snapshot examples."
               }
             }
