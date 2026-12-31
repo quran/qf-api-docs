@@ -109,6 +109,7 @@ interface LocalContentRow {
     | "recitations"
     | "chapter_recitations"
     | "related_verses"
+    | "similar_wording"
     | "tafsirs"
     | "translations"
     | "word_by_word_translations"
@@ -120,7 +121,7 @@ interface LocalContentRow {
 }
 ```
 
-The sync contract accepts the singleton `quran_core:1` alongside `articles`, `chapter_infos`, `chapter_recitations`, `mushafs`, `mutashabihat`, `recitations`, `related_verses`, `tafsirs`, `translations`, `word_by_word_translations`, and `word_by_word_transliterations`.
+The sync contract accepts the singleton `quran_core:1` alongside `articles`, `chapter_infos`, `chapter_recitations`, `mushafs`, `mutashabihat`, `recitations`, `related_verses`, `similar_wording`, `tafsirs`, `translations`, `word_by_word_translations`, and `word_by_word_transliterations`.
 
 When importing a `chapter_infos` snapshot, set `recordType` to `"chapter_info"`
 and `recordKey` to `String(row.id)` in your local store. The snapshot rows have
@@ -131,9 +132,10 @@ when `data` is null. Use `chapter_id` to look up introductions, not as the row k
 or `related_verse_group`. An `id` is unique only within its `record_type`, so relation
 `1` and group `1` are different rows. Keep `record_type` in the row key.
 
-`mutashabihat:1` rows also have a `record_type`, always `mutashabihat_group`. Their
-`kind` is `same_wording` for now. Skip a row with a `kind` that you do not know, so
-that kinds added later do not break your client.
+`mutashabihat:1` and `similar_wording:1` rows also have a `record_type`, always
+`mutashabihat_group`. Their `kind` is `same_wording` in the first and `similar_wording` in
+the second. No `id` is in both, so one table can hold them. Skip a row with a `kind` that
+you do not know, so that kinds added later do not break your client.
 
 `word_by_word_transliterations:60` uses `word_transliteration` rows. Each row
 contains `id`, `resource_content_id`, `resource_id`, `word_id`,

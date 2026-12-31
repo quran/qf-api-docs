@@ -20,6 +20,7 @@ For example:
 - A full copy of `chapter_infos:58` returns the chapter introductions available in edition `58`. See [Chapter Info Records](#chapter-info-records).
 - A full copy of `related_verses:1` returns every approved group of related verses from source `1`. See [Related Verses Records](#related-verses-records).
 - A full copy of `mutashabihat:1` returns the phrases that are word for word the same in two or more verses, for the whole Quran. See [Mutashabihat Records](#mutashabihat-records).
+- A full copy of `similar_wording:1` returns pairs of verses with almost the same words, and which words differ. See [Similar Wording Records](#similar-wording-records).
 - Full copy of `recitations:10` returns ayah audio file rows plus compatible chapter audio file and timing segment rows for legacy ayah recitation `10`.
 - Full copy of `chapter_recitations:159` returns chapter audio file rows and associated verse and word timing segment rows for `Audio::Recitation.id` `159`.
 - Full copy of `articles:123` returns visible article localization rows for article `123`.
@@ -394,8 +395,10 @@ another source, or groups are imported in bulk, you receive one
 
 Verses with the same wording are easy to mix up when memorising the Quran. The
 `mutashabihat:1` snapshot has the phrases that are word for word the same in two or
-more verses, for the whole Quran. Here, "mutashabihat" means similar wording between
-verses. It is not the "mutashabihat" that verse 3:7 speaks of.
+more verses, for the whole Quran. Here, "mutashabihat" means verses with the same or
+similar wording. It is not the "mutashabihat" that verse 3:7 speaks of. Verses with almost
+the same words are in a resource of their own: see
+[Similar Wording Records](#similar-wording-records).
 
 The phrases are the same as on the
 [mutashabihat endpoints](/docs/content_apis_versioned/4.0.0/list-mutashabihat-by-key).
@@ -462,7 +465,7 @@ Example row from `records`. Verses 2:3 and 8:3 share a phrase of five words:
 
 | Field | What it is |
 | --- | --- |
-| `kind` | `same_wording` for now. More kinds can follow, so skip a record with a `kind` that you do not know. |
+| `kind` | `same_wording`. Skip a record with a `kind` that you do not know. |
 | `phrase` | The place whose words to show as the phrase. It is also one of the places in `members`. |
 | `first_word_varies` | `true` when the first word has a leading "and" or "so" in some of the verses only, as in this example. |
 | `level` | How common the phrase is: `1` for 2 to 5 verses, `2` for 6 to 20, and `3` for more than 20. |
@@ -513,6 +516,136 @@ of each range in that member's `phrase_ranges`.
 `ROW_CREATE` and `ROW_UPDATE` carry the complete phrase in `data`, with all its
 verses. `ROW_DELETE` removes a phrase that is no longer published. When many phrases
 change at once, you receive one `RESOURCE_INVALIDATE` and replace the whole copy.
+
+### Similar Wording Records
+
+Two verses can have almost the same words, with a small difference: another word, another
+order, or a word more. For example, 7:122 has "رَبِّ مُوسَىٰ وَهَـٰرُونَ" and 20:70 has
+"بِرَبِّ هَـٰرُونَ وَمُوسَىٰ". The `similar_wording:1` snapshot has these pairs of verses
+for the whole Quran, and says which words differ.
+
+It is a resource of its own. `mutashabihat:1` has only the phrases that are word for word
+the same, so you get similar wording only when you ask for it. To sync both, use the filter
+`mutashabihat:1;similar_wording:1`. If you sync `mutashabihat:1` today, start the new
+filter with a new bootstrap.
+
+The pairs are the same as on the
+[mutashabihat endpoints](/docs/content_apis_versioned/4.0.0/list-mutashabihat-by-key) with
+`kinds=similar_wording`. The resource has the ID `1`, and `resource_content_id` is `null`.
+The snapshot holds about 2,700 pairs: 2.3 MB, or 0.1 MB with gzip. Records are ordered by `id`.
+
+A record has the same fields and the same `record_type` as in
+[Mutashabihat Records](#mutashabihat-records), and also `differences`. No `id` is in both
+resources, so one table can hold both.
+
+Example row from `records`:
+
+```json
+[
+  {
+    "record_type": "mutashabihat_group",
+    "id": 6001,
+    "resource_id": 1,
+    "kind": "similar_wording",
+    "phrase": { "verse_id": 1076, "verse_key": "7:122", "word_from": 1, "word_to": 3 },
+    "first_word_varies": false,
+    "level": 1,
+    "verse_count": 2,
+    "occurrence_count": 2,
+    "source_count": 5,
+    "books": ["Rawiya Salama", "al-Karmani", "Ibn al-Zubayr", "al-Iskafi", "Idrees al-Asim"],
+    "differences": [
+      {
+        "kind": "prefix",
+        "words": [
+          { "verse_id": 1076, "verse_key": "7:122", "positions": [1] },
+          { "verse_id": 2418, "verse_key": "20:70", "positions": [6] }
+        ]
+      },
+      {
+        "kind": "order",
+        "words": [
+          { "verse_id": 1076, "verse_key": "7:122", "positions": [2] },
+          { "verse_id": 2418, "verse_key": "20:70", "positions": [8] }
+        ]
+      },
+      {
+        "kind": "prefix",
+        "words": [
+          { "verse_id": 1076, "verse_key": "7:122", "positions": [3] },
+          { "verse_id": 2418, "verse_key": "20:70", "positions": [7] }
+        ]
+      }
+    ],
+    "members": [
+      {
+        "verse_id": 1076,
+        "verse_key": "7:122",
+        "phrase_ranges": [{ "word_from": 1, "word_to": 3 }]
+      },
+      {
+        "verse_id": 2418,
+        "verse_key": "20:70",
+        "phrase_ranges": [{ "word_from": 6, "word_to": 8 }]
+      }
+    ],
+    "updated_at": "2026-12-31T10:00:00.000Z"
+  }
+]
+```
+
+| Field | What it is |
+| --- | --- |
+| `kind` | `similar_wording`. |
+| `phrase` | The words of the first of the two verses, good as a title. The other verse has other words: its place is in `members`. |
+| `members` | The two verses, ordered by `verse_id`. `phrase_ranges` has one range for each: the part that is like the other verse, with the differing words. |
+| `differences` | The words that differ, in reading order. There is at least one. |
+| `differences[].kind` | How they differ. See the table below. |
+| `differences[].words` | Always two entries, in the order of `members`. `positions` are the differing words of that verse, inside its `phrase_ranges`. They can have gaps. |
+| `level`, `verse_count`, `occurrence_count`, `first_word_varies` | Always `1`, `2`, `2` and `false`. |
+| `source_count`, `books` | How many authors list the pair, and the names of their books. They are `0` and `[]` when no book lists it. |
+
+| `differences[].kind` | What it means |
+| --- | --- |
+| `replaced` | One verse has another word. |
+| `added_or_missing` | Only one of the verses has the words. `positions` is empty for the other one. |
+| `order` | The same word is at another place. |
+| `form_or_vowel` | The same word has another form, vowel or ending. |
+| `prefix` | The same word is with or without a small part before it, such as "and", "with" or "the". |
+
+More values can follow. For one that you do not know, just mark the words.
+
+- **Words:** as in `mutashabihat:1`, the records have no Quran text, and positions are
+  those of the `word` records in `quran_core:1`.
+- **No differing word in a verse:** when only the other verse has more words, a verse has
+  nothing to mark in its own part.
+
+To show a pair, take the part of each verse from your copy of `quran_core:1` and mark the
+words that differ. `wordsByVerse` holds its `word` records by `verse_id`, ordered by
+`position`:
+
+```js
+// The part of a verse that is like the other verse, with [ ] around the differing words
+function partOf({ verse_id, phrase_ranges: [{ word_from, word_to }] }, pair) {
+  const differing = pair.differences
+    .flatMap(({ words }) => words)
+    .filter(entry => entry.verse_id === verse_id)
+    .flatMap(({ positions }) => positions);
+  return wordsByVerse
+    .get(verse_id)
+    .filter(({ position }) => position >= word_from && position <= word_to)
+    .map(word => (differing.includes(word.position) ? `[${word.text_qpc_hafs}]` : word.text_qpc_hafs))
+    .join(" ");
+}
+
+for (const pair of records.filter(({ kind }) => kind === "similar_wording")) {
+  for (const member of pair.members) console.log(member.verse_key, partOf(member, pair));
+}
+```
+
+Changes come as for `mutashabihat:1`: `ROW_CREATE` and `ROW_UPDATE` carry the complete pair
+in `data`, `ROW_DELETE` removes one, and many changes at once are one
+`RESOURCE_INVALIDATE`. A change to a pair is never a change to `mutashabihat:1`.
 
 ### Ayah Recitation Records
 

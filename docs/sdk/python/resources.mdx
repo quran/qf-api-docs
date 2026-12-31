@@ -121,7 +121,7 @@ The SDK exports `RelatedVersesSnapshotRecord` for these rows (`quran-foundation-
 ### Mutashabihat
 
 Use `mutashabihat:1` for the phrases that are word for word the same in two or more
-verses, across the whole Quran. This is similar wording between verses, not the
+verses, across the whole Quran. This is about wording that verses share, not the
 "mutashabihat" that verse 3:7 speaks of. This example finds the phrases of a verse:
 
 ```python
@@ -144,6 +144,33 @@ the most common phrases, in more than 20 verses. See
 [Mutashabihat Records](/docs/tutorials/content-sync/full-copies-and-recovery#mutashabihat-records).
 The SDK exports `MutashabihatGroupSnapshotRecord` for these rows (`quran-foundation-api`
 0.24.0 or later).
+
+### Similar Wording
+
+Use `similar_wording:1` for pairs of verses with almost the same words, such as 7:122 and
+20:70. It is a resource of its own: `mutashabihat:1` does not have these pairs, so name both
+to get both. This example finds the pairs of a verse:
+
+```python
+changes = client.sync_resources(
+    params={"bootstrap": True, "resources": "mutashabihat:1;similar_wording:1"}
+)
+similar = client.get_resource_snapshot("similar_wording", 1)
+pairs = [
+    pair
+    for pair in similar["records"]
+    if pair["kind"] == "similar_wording"
+    and any(member["verse_key"] == "7:122" for member in pair["members"])
+]
+for pair in pairs:
+    print([member["verse_key"] for member in pair["members"]], pair["differences"])
+```
+
+The rows have the same type as those of `mutashabihat:1`, `MutashabihatGroupSnapshotRecord`,
+and also `differences`: the `positions` of the words that differ, for each of the two verses.
+No `id` is in both resources. See
+[Similar Wording Records](/docs/tutorials/content-sync/full-copies-and-recovery#similar-wording-records).
+The types have the new group name and `differences` in `quran-foundation-api` 0.26.0 or later.
 
 ### Skip Unchanged Snapshots
 

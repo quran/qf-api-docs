@@ -35,7 +35,11 @@ test('the snapshot example matches the schema and its own counts', () => {
   assert.equal(copy.resource_id, 1);
   assert.equal(copy.resource_content_id, null);
   assert.deepEqual(Object.keys(withoutType(phrase)).sort(), [...schema.required].sort());
-  assert.deepEqual(Object.keys(phrase).sort(), Object.keys(schema.properties).sort());
+  // Only the pairs of similar_wording:1 have differences.
+  assert.deepEqual(
+    [...Object.keys(phrase), 'differences'].sort(),
+    Object.keys(schema.properties).sort(),
+  );
   assert.equal(phrase.verse_count, phrase.members.length);
   assert.equal(
     phrase.occurrence_count,
