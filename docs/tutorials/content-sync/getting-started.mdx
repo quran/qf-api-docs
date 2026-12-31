@@ -53,7 +53,7 @@ When `next_page_url` or `snapshot_url` is present and non-null, we return a rela
 
 ## Content Available for Offline Sync
 
-Content Sync supports these resource groups: `quran_core`, `mushafs`, `translations`, `word_by_word_translations`, `word_by_word_transliterations`, `tafsirs`, `chapter_infos`, `recitations`, `chapter_recitations`, `related_verses`, `mutashabihat`, and `articles`.
+Content Sync supports these resource groups: `quran_core`, `mushafs`, `translations`, `word_by_word_translations`, `word_by_word_transliterations`, `tafsirs`, `chapter_infos`, `recitations`, `chapter_recitations`, `related_verses`, `mutashabihat`, `similar_wording`, and `articles`.
 
 If a content resource is available through Content Sync, **Content Sync is the only permitted path for obtaining and maintaining an offline copy** of that resource; do not build an offline copy from regular API responses. Perform a [next sync](#next-sync) at least every 7 days when connectivity to Quran Foundation permits and apply all available changes. Previously synced content may remain available during connectivity outages; sync promptly when connectivity returns. See the [Developer Terms](/legal/developer-terms/) for the full storage conditions.
 
@@ -70,6 +70,7 @@ If a content resource is available through Content Sync, **Content Sync is the o
 | `chapter_recitations`          | Chapter audio file rows and associated verse and word timing segment rows.             | Chapter audio file and segment changes.                                             |
 | `related_verses`               | Approved groups of related verses from one source, with their relations and sub relations and the names in every language. See [Related Verses Records](/docs/tutorials/content-sync/full-copies-and-recovery#related-verses-records). | Relation, sub relation, and group row changes. A renamed source or a bulk import replaces the whole resource. |
 | `mutashabihat`                 | Phrases that are word for word the same in two or more verses, for the whole Quran, with the verses and word positions. See [Mutashabihat Records](/docs/tutorials/content-sync/full-copies-and-recovery#mutashabihat-records). | Phrase row changes. A bulk change replaces the whole resource. |
+| `similar_wording`              | Pairs of verses with almost the same words, for the whole Quran, with the words that differ. See [Similar Wording Records](/docs/tutorials/content-sync/full-copies-and-recovery#similar-wording-records). | Pair row changes. A bulk change replaces the whole resource. |
 | `articles`                     | Visible article localizations.                                                        | Article localization changes and resource-level refresh, delete, or restore events. |
 
 :::note Supported groups only
@@ -94,9 +95,16 @@ Use `related_verses:*` for the related verses of every source, or
 `related_verses:1` for one source. The ID is the source's `id`, listed in
 `sources` by [`GET /related_verses/relations`](/docs/content_apis_versioned/4.0.0/list-related-verse-relations).
 
-Use `mutashabihat:1` for similar wording between verses, which is easy to mix up
-when memorising the Quran. One resource covers the whole Quran. Its records have no
-Quran text, only word positions in `quran_core:1`, so sync that resource as well.
+Two groups help people who memorise the Quran with verses that are easy to mix up:
+
+- `mutashabihat:1` has the **same wording**: phrases that are word for word the same in two
+  or more verses.
+- `similar_wording:1` has **similar wording**: two verses with almost the same words. For
+  example, 7:122 has "رَبِّ مُوسَىٰ وَهَـٰرُونَ" and 20:70 has "بِرَبِّ هَـٰرُونَ وَمُوسَىٰ".
+
+`mutashabihat:1` has no similar wording, so name both groups if you want both. Each covers
+the whole Quran in one resource. The records have no Quran text, only word positions in
+`quran_core:1`, so sync that resource as well.
 
 ### Canonical Quran Core and Mushaf Layout
 

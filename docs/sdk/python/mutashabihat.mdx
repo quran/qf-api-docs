@@ -1,13 +1,13 @@
 ---
 title: "Mutashabihat API"
-description: "Read phrases that are word for word the same in two or more verses, with the Python SDK."
+description: "Read verses with the same or similar wording, with the Python SDK."
 ---
 
 # Mutashabihat API
 
-These helpers return phrases that are word for word the same in two or more verses, with their place in every verse. Such verses are easy to mix up when memorising the Quran. Here, "mutashabihat" means similar wording between verses. It is not the "mutashabihat" that verse 3:7 speaks of.
+These helpers return phrases that are word for word the same in two or more verses, and pairs of verses with almost the same words, with their place in every verse. Such verses are easy to mix up when memorising the Quran. Here, "mutashabihat" means verses with the same or similar wording. It is not the "mutashabihat" that verse 3:7 speaks of.
 
-The helpers (`quran-foundation-api` 0.25.0 or later) use the `content.quran.read` scope, like the verse helpers; credentials that hold `content` or `content.read` can call them too.
+The helpers (`quran-foundation-api` 0.25.0 or later, and 0.26.0 or later for similar wording) use the `content.quran.read` scope, like the verse helpers; credentials that hold `content` or `content.read` can call them too.
 
 ```python
 from quran_foundation import QuranClient
@@ -19,28 +19,64 @@ in_chapter = client.list_mutashabihat_groups(chapter_number=2, levels=[1], per_p
 phrase = client.get_mutashabihat_group(2883, words=True, word_fields=["text_uthmani", "location"])
 ```
 
+## Same Wording and Similar Wording
+
+There are two kinds of groups:
+
+- `same_wording`: a phrase that is word for word the same in two or more verses.
+- `similar_wording`: two verses with almost the same words, and a small difference such as another word or another order. For example, 7:122 has "رَبِّ مُوسَىٰ وَهَـٰرُونَ" and 20:70 has "بِرَبِّ هَـٰرُونَ وَمُوسَىٰ".
+
+You get the same wording only, unless `kinds` asks for similar wording:
+
+```python
+similar = client.get_mutashabihat_by_key(
+    "7:122", kinds=["similar_wording"], fields=["text_uthmani"]
+)
+for group in similar["groups"]:
+    print([member["verse_key"] for member in group["members"]])
+    for difference in group["differences"]:
+        print(difference["kind"], [entry["text_uthmani"] for entry in difference["words"]])
+```
+
+With `kinds=["same_wording", "similar_wording"]` you get both, mixed, and one `pagination` counts them together. For two separate lists, make two calls. `get_mutashabihat_group` returns a group of either kind.
+
+## Helpers
+
 Supported helpers:
 
-- `get_mutashabihat_by_key(verse_key, levels=None, min_source_count=None, fields=None, words=None, word_fields=None, page=None, per_page=None, params=None)`
-- `list_mutashabihat_groups(chapter_number=None, juz_number=None, page_number=None, mushaf=None, levels=None, min_source_count=None, fields=None, words=None, word_fields=None, page=None, per_page=None, params=None)`
+- `get_mutashabihat_by_key(verse_key, kinds=None, levels=None, min_source_count=None, fields=None, words=None, word_fields=None, page=None, per_page=None, params=None)`
+- `list_mutashabihat_groups(chapter_number=None, juz_number=None, page_number=None, mushaf=None, kinds=None, levels=None, min_source_count=None, fields=None, words=None, word_fields=None, page=None, per_page=None, params=None)`
 - `get_mutashabihat_group(group_id, fields=None, words=None, word_fields=None, params=None)`
 
-Every argument after `verse_key` and `group_id` is keyword-only, and all arguments of `list_mutashabihat_groups` are. `levels`, `fields` and `word_fields` take a list or a comma-separated string.
+Every argument after `verse_key` and `group_id` is keyword-only, and all arguments of `list_mutashabihat_groups` are. `kinds`, `levels`, `fields` and `word_fields` take a list or a comma-separated string.
 
-- `levels` takes the levels to include: `1` for a phrase in 2 to 5 verses, `2` for 6 to 20, and `3` for more than 20. Without it you get levels 1 and 2, which leaves out very common phrases.
-- `min_source_count` keeps only phrases that at least this many books list.
+- `kinds` takes the kinds to include, `same_wording` and `similar_wording`. Without it you get `same_wording` only.
+- `levels` takes the levels to include: `1` for a phrase in 2 to 5 verses, `2` for 6 to 20, and `3` for more than 20. Without it you get levels 1 and 2, which leaves out very common phrases. Similar wording always has level 1.
+- `min_source_count` keeps only groups that at least this many books list.
 - `fields` adds scripts to each phrase, verse and word range. `words=True` adds the words of each verse, with the fields that `word_fields` asks for.
 - `page` is a page of the results, and `per_page` is 10 by default and 50 at most. `page_number` is a page of the mushaf. `mushaf` is the ID of the mushaf that `juz_number` and `page_number` refer to.
 
-`get_mutashabihat_by_key` returns the phrases in `groups`, the phrase in the fewest verses first. `list_mutashabihat_groups` returns them in the order of the mushaf. Both have `pagination`. `get_mutashabihat_group` returns one `group` of any level.
+`get_mutashabihat_by_key` returns `groups`, the group with the fewest verses first. `list_mutashabihat_groups` returns them in the order of the mushaf. Both have `pagination`. `get_mutashabihat_group` returns one `group` of any level.
 
-Each group is one phrase. `phrase` is the text to show as its title, and `members` lists the verses that have it, with every place of the phrase in `phrase_ranges`. A list shows at most 20 verses of a phrase, so when `verse_count` is higher than the number of `members`, call `get_mutashabihat_group` for all of them. `kind` is `same_wording` today, so skip a `kind` that you do not know.
+A group of the same wording is one phrase. `phrase` is the text to show as its title, and `members` lists the verses that have it, with every place of the phrase in `phrase_ranges`. A list shows at most 20 verses of a phrase, so when `verse_count` is higher than the number of `members`, call `get_mutashabihat_group` for all of them. Skip a group with a `kind` that you do not know.
 
 The first word can have a leading "and" or "so" in some of the verses only. `first_word_varies` is `True` then, as for group `2883`: "وَيُقِيمُونَ" in 2:3 and "يُقِيمُونَ" in 8:3. The vowel at the end of a word and the spelling can differ from verse to verse too. So show each verse's own words, from its `phrase_ranges`, and never the text of `phrase` in their place. `word_from` and `word_to` are word positions, both included. Do not split verse text on spaces to find them.
 
+A group of similar wording is always two verses. `phrase` has the words of the first one, so take the words of each verse from its own `phrase_ranges`: the part that is like the other verse. `differences` lists the words that differ. Each difference has a `kind` and `words`, with one entry for each verse, in the order of `members`:
+
+- `replaced`: one verse has another word.
+- `added_or_missing`: only one of the verses has the words. `positions` is empty for the other one.
+- `order`: the same word is at another place.
+- `form_or_vowel`: the same word has another form, vowel or ending.
+- `prefix`: the same word is with or without a small part before it, such as "and", "with" or "the".
+
+More values can follow. For one that you do not know, just mark the words. `positions` count like `word_from` and `word_to`. With `fields`, each entry of `words` also has the text of these words.
+
+Only groups of similar wording have the key `differences`. For both kinds together, use `group.get("differences", [])`.
+
 The helpers raise `ValueError` before sending a request for a `verse_key` that is not `chapter:verse`, for a `page`, `per_page`, `chapter_number`, `juz_number`, `page_number`, `mushaf` or `group_id` that is not a positive integer, and for a `per_page` above 50. They raise `TypeError` for a `verse_key` that is not a string. Values passed in `params` are sent as given. A missing verse, group, chapter, juz or mushaf page raises `QuranHttpError` with status 404.
 
-These helpers are for online reads. To keep all the phrases offline, use Content Sync: see [Mutashabihat](/docs/sdk/python/resources#mutashabihat) on the Resources page.
+These helpers are for online reads. To keep all the phrases or pairs offline, use Content Sync: see [Mutashabihat](/docs/sdk/python/resources#mutashabihat) and [Similar Wording](/docs/sdk/python/resources#similar-wording) on the Resources page.
 
 Read next:
 

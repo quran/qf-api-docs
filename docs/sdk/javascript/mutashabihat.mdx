@@ -1,13 +1,13 @@
 ---
 title: "Mutashabihat API"
-description: "Read phrases that are word for word the same in two or more verses, with the server SDK entrypoint."
+description: "Read verses with the same or similar wording, with the server SDK entrypoint."
 slug: /sdk/javascript/mutashabihat
 sidebar_position: 12
 ---
 
 # Mutashabihat API
 
-Purpose: Read the phrases that are word for word the same in two or more verses, with their place in every verse.  
+Purpose: Read the phrases that are word for word the same in two or more verses, and the pairs of verses with almost the same words, with their place in every verse.  
 Use this when: You have a backend and need to show which verses are easy to mix up with an ayah when memorising the Quran.  
 Do not use this when: You only have frontend or mobile code with no backend.  
 Backend required: Yes.  
@@ -15,9 +15,9 @@ Allowed runtimes: Node.js, serverless functions, workers.
 Required credentials: `client_id`, `client_secret`, Content API access (`content.quran.read`, or `content` / `content.read` for credentials that hold them).  
 Minimal import: `@quranjs/api/server`.
 
-Here, "mutashabihat" means similar wording between verses. It is not the "mutashabihat" that verse 3:7 speaks of.
+Here, "mutashabihat" means verses with the same or similar wording. It is not the "mutashabihat" that verse 3:7 speaks of.
 
-Use `@quranjs/api/server` (`@quranjs/api` 4.9.0 or later).
+Use `@quranjs/api/server` (`@quranjs/api` 4.9.0 or later, and 4.10.0 or later for similar wording).
 
 ```ts
 import { createServerClient } from "@quranjs/api/server";
@@ -54,10 +54,36 @@ const { group } = await client.mutashabihat.findGroupById(2883, {
 });
 ```
 
+## Same Wording and Similar Wording
+
+There are two kinds of groups:
+
+- `same_wording`: a phrase that is word for word the same in two or more verses.
+- `similar_wording`: two verses with almost the same words, and a small difference such as another word or another order. For example, 7:122 has "رَبِّ مُوسَىٰ وَهَـٰرُونَ" and 20:70 has "بِرَبِّ هَـٰرُونَ وَمُوسَىٰ".
+
+You get the same wording only, unless `kinds` asks for similar wording:
+
+```ts
+const { groups } = await client.mutashabihat.findByKey("7:122", {
+  kinds: ["similar_wording"],
+  fields: { textUthmani: true },
+});
+for (const { members, differences = [] } of groups) {
+  console.log(members.map(member => member.verseKey));
+  for (const { kind, words } of differences) {
+    console.log(kind, words.map(entry => entry.textUthmani));
+  }
+}
+```
+
+With `kinds: ["same_wording", "similar_wording"]` you get both, mixed, and one `pagination` counts them together. For two separate lists, make two calls. `findGroupById` / `groups.get` returns a group of either kind.
+
 ## Options
 
-- `levels` takes the levels to include: `1` for a phrase in 2 to 5 verses, `2` for 6 to 20, and `3` for more than 20. It defaults to `[1, 2]`, which leaves out very common phrases.
-- `minSourceCount` keeps only phrases that at least this many books list.
+- `kinds` takes the kinds to include, `same_wording` and `similar_wording`. It defaults to `["same_wording"]`.
+
+- `levels` takes the levels to include: `1` for a phrase in 2 to 5 verses, `2` for 6 to 20, and `3` for more than 20. It defaults to `[1, 2]`, which leaves out very common phrases. Similar wording always has level `1`.
+- `minSourceCount` keeps only groups that at least this many books list.
 - `fields` adds scripts, such as `textUthmani`, to each phrase, verse and word range.
 - `words: true` adds the words of each verse, with the fields that `wordFields` asks for.
 - `page` is a page of the results, and `perPage` is `10` by default and `50` at most.
@@ -67,19 +93,29 @@ const { group } = await client.mutashabihat.findGroupById(2883, {
 
 ## Response Shape
 
-- `findByKey` / `byKey` returns `verseId`, `verseKey`, `groups` and `pagination`. The phrase in the fewest verses comes first.
+- `findByKey` / `byKey` returns `verseId`, `verseKey`, `groups` and `pagination`. The group with the fewest verses comes first.
 - `findAllGroups` / `groups.list` returns `groups` in the order of the mushaf, and `pagination`.
 - `findGroupById` / `groups.get` returns one `group` of any level.
 
-Each group is one phrase. `phrase` is the text to show as its title, and `members` lists the verses that have it, with every place of the phrase in `phraseRanges`. A list shows at most 20 verses of a phrase, so when `verseCount` is higher than `members.length`, call `findGroupById` for all of them. `kind` is `same_wording` today, so skip a `kind` that you do not know.
+A group of the same wording is one phrase. `phrase` is the text to show as its title, and `members` lists the verses that have it, with every place of the phrase in `phraseRanges`. A list shows at most 20 verses of a phrase, so when `verseCount` is higher than `members.length`, call `findGroupById` for all of them. Skip a group with a `kind` that you do not know.
 
 The first word can have a leading "and" or "so" in some of the verses only. `firstWordVaries` is `true` then, as for group `2883`: "وَيُقِيمُونَ" in 2:3 and "يُقِيمُونَ" in 8:3. The vowel at the end of a word and the spelling can differ from verse to verse too. So show each verse's own words, from its `phraseRanges`, and never the text of `phrase` in their place. `wordFrom` and `wordTo` are word positions, both included. Do not split verse text on spaces to find them.
+
+A group of similar wording is always two verses. `phrase` has the words of the first one, so take the words of each verse from its own `phraseRanges`: the part that is like the other verse. `differences` lists the words that differ. Each difference has a `kind` and `words`, with one entry for each verse, in the order of `members`:
+
+- `replaced`: one verse has another word.
+- `added_or_missing`: only one of the verses has the words. `positions` is empty for the other one.
+- `order`: the same word is at another place.
+- `form_or_vowel`: the same word has another form, vowel or ending.
+- `prefix`: the same word is with or without a small part before it, such as "and", "with" or "the".
+
+More values can follow. For one that you do not know, just mark the words. `positions` count like `wordFrom` and `wordTo`. With `fields`, each entry of `words` also has the text of these words.
 
 A missing group, chapter, juz or mushaf page throws a `QuranHttpError` with status `404`.
 
 ## Offline Copy
 
-These methods are for online reads. To keep all the phrases offline, use Content Sync: see [Mutashabihat](/docs/sdk/javascript/resources#mutashabihat) on the Resources page.
+These methods are for online reads. To keep all the phrases or pairs offline, use Content Sync: see [Mutashabihat](/docs/sdk/javascript/resources#mutashabihat) and [Similar Wording](/docs/sdk/javascript/resources#similar-wording) on the Resources page.
 
 ## Common Mistake
 

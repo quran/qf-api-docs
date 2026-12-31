@@ -62,7 +62,7 @@ const verseMedia = await client.content.v4.resources.verseMedia.list();
 
 ## Content Resource Sync
 
-Use content resource sync when your app keeps a local copy of public Mushafs, tafsirs, chapter introductions, translations, word-by-word translations, word-by-word transliterations, ayah recitations, chapter recitations, related verses, similar wording between verses (mutashabihat), or articles and needs to update it without downloading every row again.
+Use content resource sync when your app keeps a local copy of public Mushafs, tafsirs, chapter introductions, translations, word-by-word translations, word-by-word transliterations, ayah recitations, chapter recitations, related verses, verses with the same or similar wording (mutashabihat), or articles and needs to update it without downloading every row again.
 
 The flow is:
 
@@ -72,7 +72,7 @@ The flow is:
 4. Apply row mutations directly.
 5. When a mutation has a non-null `snapshot_url`, fetch the snapshot for that `resource_group` and `resource_id` and replace that local resource.
 
-The `resources` filter accepts the singletons `quran_core` and `mutashabihat` and plural group names (`articles`, `chapter_infos`, `chapter_recitations`, `mushafs`, `recitations`, `related_verses`, `tafsirs`, `translations`, `word_by_word_translations`, `word_by_word_transliterations`). Use `*` for all public resources in a group or comma-separated IDs for specific resources, for example `chapter_recitations:159;mushafs:1;translations:19,20;word_by_word_transliterations:60`. Sync tokens are bound to the canonical resource filter, so use the same `resources` value for bootstrap and incremental requests.
+The `resources` filter accepts the singletons `quran_core`, `mutashabihat` and `similar_wording` and plural group names (`articles`, `chapter_infos`, `chapter_recitations`, `mushafs`, `recitations`, `related_verses`, `tafsirs`, `translations`, `word_by_word_translations`, `word_by_word_transliterations`). Use `*` for all public resources in a group or comma-separated IDs for specific resources, for example `chapter_recitations:159;mushafs:1;translations:19,20;word_by_word_transliterations:60`. Sync tokens are bound to the canonical resource filter, so use the same `resources` value for bootstrap and incremental requests.
 
 `chapter_recitations` is keyed by `Audio::Recitation.id`. Its snapshots contain
 `chapter_audio_file` records and the associated `audio_segment` verse and word
@@ -179,7 +179,7 @@ The typed records need `@quranjs/api` 4.7.0 or later.
 ### Mutashabihat
 
 Sync `mutashabihat:1` for the phrases that are word for word the same in two or more
-verses, across the whole Quran. This is similar wording between verses, not the
+verses, across the whole Quran. This is about wording that verses share, not the
 "mutashabihat" that verse 3:7 speaks of. This example finds the phrases of a verse:
 
 ```ts
@@ -203,6 +203,33 @@ most common phrases, in more than 20 verses. See
 [Mutashabihat Records](/docs/tutorials/content-sync/full-copies-and-recovery#mutashabihat-records).
 
 The typed records need `@quranjs/api` 4.8.0 or later.
+
+### Similar Wording
+
+Sync `similar_wording:1` for pairs of verses with almost the same words, such as 7:122 and
+20:70. It is a resource of its own: `mutashabihat:1` does not have these pairs, so name both
+to get both. This example finds the pairs of a verse:
+
+```ts
+const changes = await client.content.v4.resources.sync({
+  bootstrap: true,
+  resources: "mutashabihat:1;similar_wording:1",
+});
+const similar = await client.resources.findSnapshot("similar_wording", 1);
+const pairs = similar.records.filter(
+  pair =>
+    pair.kind === "similar_wording" &&
+    pair.members.some(member => member.verseKey === "7:122"),
+);
+console.log(pairs.map(({ members, differences }) => ({ members, differences })));
+```
+
+The records have the same type as those of `mutashabihat:1`, and also `differences`: the
+`positions` of the words that differ, for each of the two verses. No `id` is in both
+resources. See
+[Similar Wording Records](/docs/tutorials/content-sync/full-copies-and-recovery#similar-wording-records).
+
+The group name and `differences` need `@quranjs/api` 4.10.0 or later.
 
 ### Skip Unchanged Snapshots
 

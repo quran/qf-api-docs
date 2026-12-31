@@ -10739,7 +10739,7 @@
           "Mutashabihat"
         ],
         "summary": "List mutashabihat by verse key",
-        "description": "Get the phrases of a verse that other verses have too, with those verses. Verses with the same wording are easy to mix up when memorising the Quran. A mutashabihat group is a phrase that is word for word the same in two or more verses. Here, \"mutashabihat\" means similar wording between verses. It is not the \"mutashabihat\" that verse 3:7 speaks of. Only the first word can differ, by a leading \"and\" or \"so\" (`first_word_varies`). The vowel at the end of a word and the spelling can differ between the verses of a group, so take each verse's words from its own `phrase_ranges`. The phrase in the fewest verses comes first. A verse without such a phrase has an empty `groups`. A list shows at most 20 verses of a group. When `verse_count` is higher, use [/mutashabihat/groups/{id}](/docs/content_apis_versioned/get-mutashabihat-group) to get all of them. The requested verse is always one of the 20. To keep an offline copy, use [Content Sync](/docs/content_apis_versioned/resources-sync) with `mutashabihat:1`.",
+        "description": "Get the wording that a verse shares with other verses, with those verses. Verses with the same or similar wording are easy to mix up when memorising the Quran. Here, \"mutashabihat\" means such verses. It is not the \"mutashabihat\" that verse 3:7 speaks of.\n\nThere are two kinds of groups:\n\n- **Same wording** (`same_wording`): a phrase that is word for word the same in two or more verses. Only the first word can differ, by a leading \"and\" or \"so\" (`first_word_varies`). The vowel at the end of a word and the spelling can differ between the verses, so take each verse's words from its own `phrase_ranges`.\n- **Similar wording** (`similar_wording`): two verses with almost the same words, and a small difference such as another word or another order. For example, 7:122 has \"رَبِّ مُوسَىٰ وَهَـٰرُونَ\" and 20:70 has \"بِرَبِّ هَـٰرُونَ وَمُوسَىٰ\". `differences` says which words differ, and how.\n\nYou get the same wording only, unless `kinds` asks for similar wording.\n\nThe group with the fewest verses comes first. A verse without a group has an empty `groups`. A list shows at most 20 verses of a group. When `verse_count` is higher, use [/mutashabihat/groups/{id}](/docs/content_apis_versioned/get-mutashabihat-group) to get all of them. The requested verse is always one of the 20.\n\nTo keep an offline copy, use [Content Sync](/docs/content_apis_versioned/resources-sync) with `mutashabihat:1` for the same wording and `similar_wording:1` for similar wording.",
         "operationId": "list-mutashabihat-by-key",
         "parameters": [
           {
@@ -10753,9 +10753,19 @@
             }
           },
           {
+            "name": "kinds",
+            "in": "query",
+            "description": "Comma-separated kinds of groups to include: `same_wording` (a phrase that is word for word the same) and `similar_wording` (two verses with almost the same words). Defaults to `same_wording`, so you get similar wording only when you ask for it. With both, the groups are mixed and `pagination` counts them together. For two separate lists, make two calls.",
+            "schema": {
+              "type": "string",
+              "default": "same_wording",
+              "example": "same_wording,similar_wording"
+            }
+          },
+          {
             "name": "levels",
             "in": "query",
-            "description": "Comma-separated levels to include: `1` (a phrase in 2 to 5 verses), `2` (6 to 20 verses) and `3` (more than 20 verses). Defaults to `1,2`, which leaves out very common phrases.",
+            "description": "Comma-separated levels to include: `1` (a phrase in 2 to 5 verses), `2` (6 to 20 verses) and `3` (more than 20 verses). Defaults to `1,2`, which leaves out very common phrases. A `similar_wording` group always has level `1`.",
             "schema": {
               "type": "string",
               "default": "1,2",
@@ -10953,6 +10963,126 @@
                         "per_page": 10
                       }
                     }
+                  },
+                  "similar_wording": {
+                    "summary": "Similar wording: verse 7:122 with kinds=similar_wording",
+                    "value": {
+                      "verse_id": 1076,
+                      "verse_key": "7:122",
+                      "groups": [
+                        {
+                          "id": 6700,
+                          "kind": "similar_wording",
+                          "phrase": {
+                            "verse_id": 1076,
+                            "verse_key": "7:122",
+                            "word_from": 1,
+                            "word_to": 3,
+                            "text_uthmani": "رَبِّ مُوسَىٰ وَهَـٰرُونَ"
+                          },
+                          "first_word_varies": false,
+                          "level": 1,
+                          "verse_count": 2,
+                          "occurrence_count": 2,
+                          "source_count": 5,
+                          "books": [
+                            "Rawiya Salama",
+                            "al-Karmani",
+                            "Ibn al-Zubayr",
+                            "al-Iskafi",
+                            "Idrees al-Asim"
+                          ],
+                          "differences": [
+                            {
+                              "kind": "prefix",
+                              "words": [
+                                {
+                                  "verse_id": 1076,
+                                  "verse_key": "7:122",
+                                  "positions": [
+                                    1
+                                  ]
+                                },
+                                {
+                                  "verse_id": 2418,
+                                  "verse_key": "20:70",
+                                  "positions": [
+                                    6
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "order",
+                              "words": [
+                                {
+                                  "verse_id": 1076,
+                                  "verse_key": "7:122",
+                                  "positions": [
+                                    2
+                                  ]
+                                },
+                                {
+                                  "verse_id": 2418,
+                                  "verse_key": "20:70",
+                                  "positions": [
+                                    8
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "prefix",
+                              "words": [
+                                {
+                                  "verse_id": 1076,
+                                  "verse_key": "7:122",
+                                  "positions": [
+                                    3
+                                  ]
+                                },
+                                {
+                                  "verse_id": 2418,
+                                  "verse_key": "20:70",
+                                  "positions": [
+                                    7
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "members": [
+                            {
+                              "verse_id": 1076,
+                              "verse_key": "7:122",
+                              "phrase_ranges": [
+                                {
+                                  "word_from": 1,
+                                  "word_to": 3
+                                }
+                              ]
+                            },
+                            {
+                              "verse_id": 2418,
+                              "verse_key": "20:70",
+                              "phrase_ranges": [
+                                {
+                                  "word_from": 6,
+                                  "word_to": 8
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "pagination": {
+                        "current_page": 1,
+                        "next_page": null,
+                        "total_pages": 1,
+                        "total_records": 1,
+                        "per_page": 10
+                      }
+                    }
                   }
                 }
               }
@@ -11004,7 +11134,7 @@
           {
             "lang": "python",
             "label": "Python",
-            "source": "# List mutashabihat by verse key\nimport requests\n\nAPI_BASE_URL = 'https://apis.quran.foundation/content/api/v4'\nACCESS_TOKEN = '<YOUR_ACCESS_TOKEN>'\nCLIENT_ID = '<YOUR_CLIENT_ID>'\n\ndef call_api(verse_key, levels=None, min_source_count=None, fields=None, words=None, word_fields=None, page=None, per_page=None):\n    params = {k: v for k, v in {'levels': levels, 'min_source_count': min_source_count, 'fields': fields, 'words': words, 'word_fields': word_fields, 'page': page, 'per_page': per_page}.items() if v is not None}\n    \n    response = requests.get(\n        f'{API_BASE_URL}/mutashabihat/by_key/{verse_key}',\n        headers={\n            'x-auth-token': ACCESS_TOKEN,\n            'x-client-id': CLIENT_ID\n        },\n        params=params\n    )\n    response.raise_for_status()\n    return response.json()\n\n# Example usage\ntry:\n    data = call_api(\"2:3\", levels=\"1\", per_page=\"10\")\n    print(data)\nexcept requests.HTTPError as e:\n    print(f'Error {e.response.status_code}: {e}')"
+            "source": "# List mutashabihat by verse key\nimport requests\n\nAPI_BASE_URL = 'https://apis.quran.foundation/content/api/v4'\nACCESS_TOKEN = '<YOUR_ACCESS_TOKEN>'\nCLIENT_ID = '<YOUR_CLIENT_ID>'\n\ndef call_api(verse_key, kinds=None, levels=None, min_source_count=None, fields=None, words=None, word_fields=None, page=None, per_page=None):\n    params = {k: v for k, v in {'kinds': kinds, 'levels': levels, 'min_source_count': min_source_count, 'fields': fields, 'words': words, 'word_fields': word_fields, 'page': page, 'per_page': per_page}.items() if v is not None}\n    \n    response = requests.get(\n        f'{API_BASE_URL}/mutashabihat/by_key/{verse_key}',\n        headers={\n            'x-auth-token': ACCESS_TOKEN,\n            'x-client-id': CLIENT_ID\n        },\n        params=params\n    )\n    response.raise_for_status()\n    return response.json()\n\n# Example usage\ntry:\n    data = call_api(\"2:3\", levels=\"1\", per_page=\"10\")\n    print(data)\nexcept requests.HTTPError as e:\n    print(f'Error {e.response.status_code}: {e}')"
           },
           {
             "lang": "go",
@@ -11044,7 +11174,7 @@
           {
             "lang": "text",
             "label": "🤖 AI Prompt",
-            "source": "Implement a function to list mutashabihat by verse key using the Quran Foundation API.\n\nEndpoint: GET /mutashabihat/by_key/{verse_key}\nBase URL: https://apis.quran.foundation/content/api/v4\n\nRequired Headers (copy exactly):\n  x-auth-token: <YOUR_ACCESS_TOKEN>\n  x-client-id: <YOUR_CLIENT_ID>\nPath Parameters:\n  verse_key: Verse key in chapter:verse form (e.g., \"2:3\")\nOptional Query Parameters:\n  levels: Comma-separated levels to include: `1` (a phrase in 2 to 5 verses), `2` (6 to 20 verses) and `3` (more than 20 verses). Defaults to `1,2`, which leaves out very common phrases.\n  min_source_count: Only groups that at least this many books list. Defaults to `0`, which includes the groups that no book lists.\n  fields: Comma-separated text fields to add to each phrase, verse and word range. Supported values: `text_uthmani`, `text_uthmani_simple`, `text_imlaei`, `text_imlaei_simple`, `text_indopak`, `text_indopak_nastaleeq`, `text_qpc_hafs`, `text_qpc_nastaleeq`, `text_qpc_nastaleeq_hafs`. The phrase always has `text_uthmani`.\n  words: Set to `true` to add the words of each verse. Defaults to `false`.\n  word_fields: Comma-separated word fields to include when `words` is `true`. Supported values: `text_uthmani`, `text_uthmani_simple`, `text_imlaei`, `text_imlaei_simple`, `text_indopak`, `text_indopak_nastaleeq`, `text_qpc_hafs`, `text_qpc_nastaleeq`, `text_qpc_nastaleeq_hafs`, `code_v1`, `code_v2`, `page_number`, `v2_page`, `line_number`, `line_v2`, `location`, `verse_key`. Defaults to `text_uthmani`.\n  page: 1-based page number. Defaults to `1`.\n  per_page: Number of groups per page. Defaults to `10`. The maximum is `50`.\n\nImplementation Requirements:\n1. Build the request URL: {baseUrl}/mutashabihat/by_key/{verse_key}?{queryParams}\n2. Inject both required headers on every request\n3. Handle errors safely:\n   - 401: Token expired → re-request token and retry once\n   - 403: Access denied → check client credentials\n   - 429: Rate limited → implement exponential backoff\n\nAcceptance Checklist:\n- [ ] Function accepts verse_key and optional parameters\n- [ ] Headers x-auth-token and x-client-id are sent\n- [ ] 401/403/429 errors are handled gracefully"
+            "source": "Implement a function to list mutashabihat by verse key using the Quran Foundation API.\n\nEndpoint: GET /mutashabihat/by_key/{verse_key}\nBase URL: https://apis.quran.foundation/content/api/v4\n\nRequired Headers (copy exactly):\n  x-auth-token: <YOUR_ACCESS_TOKEN>\n  x-client-id: <YOUR_CLIENT_ID>\nPath Parameters:\n  verse_key: Verse key in chapter:verse form (e.g., \"2:3\")\nOptional Query Parameters:\n  kinds: Comma-separated kinds of groups to include: `same_wording` (a phrase that is word for word the same) and `similar_wording` (two verses with almost the same words). Defaults to `same_wording`, so you get similar wording only when you ask for it. With both, the groups are mixed and `pagination` counts them together. For two separate lists, make two calls.\n  levels: Comma-separated levels to include: `1` (a phrase in 2 to 5 verses), `2` (6 to 20 verses) and `3` (more than 20 verses). Defaults to `1,2`, which leaves out very common phrases. A `similar_wording` group always has level `1`.\n  min_source_count: Only groups that at least this many books list. Defaults to `0`, which includes the groups that no book lists.\n  fields: Comma-separated text fields to add to each phrase, verse and word range. Supported values: `text_uthmani`, `text_uthmani_simple`, `text_imlaei`, `text_imlaei_simple`, `text_indopak`, `text_indopak_nastaleeq`, `text_qpc_hafs`, `text_qpc_nastaleeq`, `text_qpc_nastaleeq_hafs`. The phrase always has `text_uthmani`.\n  words: Set to `true` to add the words of each verse. Defaults to `false`.\n  word_fields: Comma-separated word fields to include when `words` is `true`. Supported values: `text_uthmani`, `text_uthmani_simple`, `text_imlaei`, `text_imlaei_simple`, `text_indopak`, `text_indopak_nastaleeq`, `text_qpc_hafs`, `text_qpc_nastaleeq`, `text_qpc_nastaleeq_hafs`, `code_v1`, `code_v2`, `page_number`, `v2_page`, `line_number`, `line_v2`, `location`, `verse_key`. Defaults to `text_uthmani`.\n  page: 1-based page number. Defaults to `1`.\n  per_page: Number of groups per page. Defaults to `10`. The maximum is `50`.\n\nImplementation Requirements:\n1. Build the request URL: {baseUrl}/mutashabihat/by_key/{verse_key}?{queryParams}\n2. Inject both required headers on every request\n3. Handle errors safely:\n   - 401: Token expired → re-request token and retry once\n   - 403: Access denied → check client credentials\n   - 429: Rate limited → implement exponential backoff\n\nAcceptance Checklist:\n- [ ] Function accepts verse_key and optional parameters\n- [ ] Headers x-auth-token and x-client-id are sent\n- [ ] 401/403/429 errors are handled gracefully"
           }
         ],
         "x-qf-scopes": {
@@ -11091,7 +11221,7 @@
           "Mutashabihat"
         ],
         "summary": "List mutashabihat groups",
-        "description": "List the phrases that two or more verses share, in the order of the mushaf. Verses with the same wording are easy to mix up when memorising the Quran. A mutashabihat group is a phrase that is word for word the same in two or more verses. Here, \"mutashabihat\" means similar wording between verses. It is not the \"mutashabihat\" that verse 3:7 speaks of. Only the first word can differ, by a leading \"and\" or \"so\" (`first_word_varies`). The vowel at the end of a word and the spelling can differ between the verses of a group, so take each verse's words from its own `phrase_ranges`. Filter by `chapter_number`, `juz_number` or `page_number`: a group is listed when one of its verses matches every given filter. A list shows at most 20 verses of a group. When `verse_count` is higher, use [/mutashabihat/groups/{id}](/docs/content_apis_versioned/get-mutashabihat-group) to get all of them. The matching verses are chosen first for these 20, and `members` is always in the order of `verse_id`. To keep an offline copy, use [Content Sync](/docs/content_apis_versioned/resources-sync) with `mutashabihat:1`.",
+        "description": "List the wording that two or more verses share, in the order of the mushaf. Verses with the same or similar wording are easy to mix up when memorising the Quran. Here, \"mutashabihat\" means such verses. It is not the \"mutashabihat\" that verse 3:7 speaks of.\n\nThere are two kinds of groups:\n\n- **Same wording** (`same_wording`): a phrase that is word for word the same in two or more verses. Only the first word can differ, by a leading \"and\" or \"so\" (`first_word_varies`). The vowel at the end of a word and the spelling can differ between the verses, so take each verse's words from its own `phrase_ranges`.\n- **Similar wording** (`similar_wording`): two verses with almost the same words, and a small difference such as another word or another order. For example, 7:122 has \"رَبِّ مُوسَىٰ وَهَـٰرُونَ\" and 20:70 has \"بِرَبِّ هَـٰرُونَ وَمُوسَىٰ\". `differences` says which words differ, and how.\n\nYou get the same wording only, unless `kinds` asks for similar wording.\n\nFilter by `chapter_number`, `juz_number` or `page_number`: a group is listed when one of its verses matches every given filter. A list shows at most 20 verses of a group. When `verse_count` is higher, use [/mutashabihat/groups/{id}](/docs/content_apis_versioned/get-mutashabihat-group) to get all of them. The matching verses are chosen first for these 20, and `members` is always in the order of `verse_id`.\n\nTo keep an offline copy, use [Content Sync](/docs/content_apis_versioned/resources-sync) with `mutashabihat:1` for the same wording and `similar_wording:1` for similar wording.",
         "operationId": "list-mutashabihat-groups",
         "parameters": [
           {
@@ -11133,9 +11263,19 @@
             }
           },
           {
+            "name": "kinds",
+            "in": "query",
+            "description": "Comma-separated kinds of groups to include: `same_wording` (a phrase that is word for word the same) and `similar_wording` (two verses with almost the same words). Defaults to `same_wording`, so you get similar wording only when you ask for it. With both, the groups are mixed and `pagination` counts them together. For two separate lists, make two calls.",
+            "schema": {
+              "type": "string",
+              "default": "same_wording",
+              "example": "same_wording,similar_wording"
+            }
+          },
+          {
             "name": "levels",
             "in": "query",
-            "description": "Comma-separated levels to include: `1` (a phrase in 2 to 5 verses), `2` (6 to 20 verses) and `3` (more than 20 verses). Defaults to `1,2`, which leaves out very common phrases.",
+            "description": "Comma-separated levels to include: `1` (a phrase in 2 to 5 verses), `2` (6 to 20 verses) and `3` (more than 20 verses). Defaults to `1,2`, which leaves out very common phrases. A `similar_wording` group always has level `1`.",
             "schema": {
               "type": "string",
               "default": "1,2",
@@ -11371,7 +11511,7 @@
           {
             "lang": "python",
             "label": "Python",
-            "source": "# List mutashabihat groups\nimport requests\n\nAPI_BASE_URL = 'https://apis.quran.foundation/content/api/v4'\nACCESS_TOKEN = '<YOUR_ACCESS_TOKEN>'\nCLIENT_ID = '<YOUR_CLIENT_ID>'\n\ndef call_api(chapter_number=None, juz_number=None, page_number=None, mushaf=None, levels=None, min_source_count=None, fields=None, words=None, word_fields=None, page=None, per_page=None):\n    params = {k: v for k, v in {'chapter_number': chapter_number, 'juz_number': juz_number, 'page_number': page_number, 'mushaf': mushaf, 'levels': levels, 'min_source_count': min_source_count, 'fields': fields, 'words': words, 'word_fields': word_fields, 'page': page, 'per_page': per_page}.items() if v is not None}\n    \n    response = requests.get(\n        f'{API_BASE_URL}/mutashabihat/groups',\n        headers={\n            'x-auth-token': ACCESS_TOKEN,\n            'x-client-id': CLIENT_ID\n        },\n        params=params\n    )\n    response.raise_for_status()\n    return response.json()\n\n# Example usage\ntry:\n    data = call_api(chapter_number=\"1\", per_page=\"2\")\n    print(data)\nexcept requests.HTTPError as e:\n    print(f'Error {e.response.status_code}: {e}')"
+            "source": "# List mutashabihat groups\nimport requests\n\nAPI_BASE_URL = 'https://apis.quran.foundation/content/api/v4'\nACCESS_TOKEN = '<YOUR_ACCESS_TOKEN>'\nCLIENT_ID = '<YOUR_CLIENT_ID>'\n\ndef call_api(chapter_number=None, juz_number=None, page_number=None, mushaf=None, kinds=None, levels=None, min_source_count=None, fields=None, words=None, word_fields=None, page=None, per_page=None):\n    params = {k: v for k, v in {'chapter_number': chapter_number, 'juz_number': juz_number, 'page_number': page_number, 'mushaf': mushaf, 'kinds': kinds, 'levels': levels, 'min_source_count': min_source_count, 'fields': fields, 'words': words, 'word_fields': word_fields, 'page': page, 'per_page': per_page}.items() if v is not None}\n    \n    response = requests.get(\n        f'{API_BASE_URL}/mutashabihat/groups',\n        headers={\n            'x-auth-token': ACCESS_TOKEN,\n            'x-client-id': CLIENT_ID\n        },\n        params=params\n    )\n    response.raise_for_status()\n    return response.json()\n\n# Example usage\ntry:\n    data = call_api(chapter_number=\"1\", per_page=\"2\")\n    print(data)\nexcept requests.HTTPError as e:\n    print(f'Error {e.response.status_code}: {e}')"
           },
           {
             "lang": "go",
@@ -11411,7 +11551,7 @@
           {
             "lang": "text",
             "label": "🤖 AI Prompt",
-            "source": "Implement a function to list mutashabihat groups using the Quran Foundation API.\n\nEndpoint: GET /mutashabihat/groups\nBase URL: https://apis.quran.foundation/content/api/v4\n\nRequired Headers (copy exactly):\n  x-auth-token: <YOUR_ACCESS_TOKEN>\n  x-client-id: <YOUR_CLIENT_ID>\nOptional Query Parameters:\n  chapter_number: Only groups with a verse in this chapter.\n  juz_number: Only groups with a verse in this juz.\n  page_number: Only groups with a verse on this page of the mushaf.\n  mushaf: ID of the mushaf that `page_number` and `juz_number` refer to. The default mushaf is used when this is left out or matches no mushaf.\n  levels: Comma-separated levels to include: `1` (a phrase in 2 to 5 verses), `2` (6 to 20 verses) and `3` (more than 20 verses). Defaults to `1,2`, which leaves out very common phrases.\n  min_source_count: Only groups that at least this many books list. Defaults to `0`, which includes the groups that no book lists.\n  fields: Comma-separated text fields to add to each phrase, verse and word range. Supported values: `text_uthmani`, `text_uthmani_simple`, `text_imlaei`, `text_imlaei_simple`, `text_indopak`, `text_indopak_nastaleeq`, `text_qpc_hafs`, `text_qpc_nastaleeq`, `text_qpc_nastaleeq_hafs`. The phrase always has `text_uthmani`.\n  words: Set to `true` to add the words of each verse. Defaults to `false`.\n  word_fields: Comma-separated word fields to include when `words` is `true`. Supported values: `text_uthmani`, `text_uthmani_simple`, `text_imlaei`, `text_imlaei_simple`, `text_indopak`, `text_indopak_nastaleeq`, `text_qpc_hafs`, `text_qpc_nastaleeq`, `text_qpc_nastaleeq_hafs`, `code_v1`, `code_v2`, `page_number`, `v2_page`, `line_number`, `line_v2`, `location`, `verse_key`. Defaults to `text_uthmani`.\n  page: 1-based page number. Defaults to `1`.\n  per_page: Number of groups per page. Defaults to `10`. The maximum is `50`.\n\nImplementation Requirements:\n1. Build the request URL: {baseUrl}/mutashabihat/groups?{queryParams}\n2. Inject both required headers on every request\n3. Handle errors safely:\n   - 401: Token expired → re-request token and retry once\n   - 403: Access denied → check client credentials\n   - 429: Rate limited → implement exponential backoff\n\nAcceptance Checklist:\n- [ ] Function accepts optional parameters\n- [ ] Headers x-auth-token and x-client-id are sent\n- [ ] 401/403/429 errors are handled gracefully"
+            "source": "Implement a function to list mutashabihat groups using the Quran Foundation API.\n\nEndpoint: GET /mutashabihat/groups\nBase URL: https://apis.quran.foundation/content/api/v4\n\nRequired Headers (copy exactly):\n  x-auth-token: <YOUR_ACCESS_TOKEN>\n  x-client-id: <YOUR_CLIENT_ID>\nOptional Query Parameters:\n  chapter_number: Only groups with a verse in this chapter.\n  juz_number: Only groups with a verse in this juz.\n  page_number: Only groups with a verse on this page of the mushaf.\n  mushaf: ID of the mushaf that `page_number` and `juz_number` refer to. The default mushaf is used when this is left out or matches no mushaf.\n  kinds: Comma-separated kinds of groups to include: `same_wording` (a phrase that is word for word the same) and `similar_wording` (two verses with almost the same words). Defaults to `same_wording`, so you get similar wording only when you ask for it. With both, the groups are mixed and `pagination` counts them together. For two separate lists, make two calls.\n  levels: Comma-separated levels to include: `1` (a phrase in 2 to 5 verses), `2` (6 to 20 verses) and `3` (more than 20 verses). Defaults to `1,2`, which leaves out very common phrases. A `similar_wording` group always has level `1`.\n  min_source_count: Only groups that at least this many books list. Defaults to `0`, which includes the groups that no book lists.\n  fields: Comma-separated text fields to add to each phrase, verse and word range. Supported values: `text_uthmani`, `text_uthmani_simple`, `text_imlaei`, `text_imlaei_simple`, `text_indopak`, `text_indopak_nastaleeq`, `text_qpc_hafs`, `text_qpc_nastaleeq`, `text_qpc_nastaleeq_hafs`. The phrase always has `text_uthmani`.\n  words: Set to `true` to add the words of each verse. Defaults to `false`.\n  word_fields: Comma-separated word fields to include when `words` is `true`. Supported values: `text_uthmani`, `text_uthmani_simple`, `text_imlaei`, `text_imlaei_simple`, `text_indopak`, `text_indopak_nastaleeq`, `text_qpc_hafs`, `text_qpc_nastaleeq`, `text_qpc_nastaleeq_hafs`, `code_v1`, `code_v2`, `page_number`, `v2_page`, `line_number`, `line_v2`, `location`, `verse_key`. Defaults to `text_uthmani`.\n  page: 1-based page number. Defaults to `1`.\n  per_page: Number of groups per page. Defaults to `10`. The maximum is `50`.\n\nImplementation Requirements:\n1. Build the request URL: {baseUrl}/mutashabihat/groups?{queryParams}\n2. Inject both required headers on every request\n3. Handle errors safely:\n   - 401: Token expired → re-request token and retry once\n   - 403: Access denied → check client credentials\n   - 429: Rate limited → implement exponential backoff\n\nAcceptance Checklist:\n- [ ] Function accepts optional parameters\n- [ ] Headers x-auth-token and x-client-id are sent\n- [ ] 401/403/429 errors are handled gracefully"
           }
         ],
         "x-qf-scopes": {
@@ -11458,7 +11598,7 @@
           "Mutashabihat"
         ],
         "summary": "Get a mutashabihat group",
-        "description": "Get one phrase with every verse that has it, whatever its level. Verses with the same wording are easy to mix up when memorising the Quran. A mutashabihat group is a phrase that is word for word the same in two or more verses. Here, \"mutashabihat\" means similar wording between verses. It is not the \"mutashabihat\" that verse 3:7 speaks of. Only the first word can differ, by a leading \"and\" or \"so\" (`first_word_varies`). The vowel at the end of a word and the spelling can differ between the verses of a group, so take each verse's words from its own `phrase_ranges`. Returns `404` when there is no published group with this ID.",
+        "description": "Get one group of either kind with all of its verses, whatever its level. Verses with the same or similar wording are easy to mix up when memorising the Quran. Here, \"mutashabihat\" means such verses. It is not the \"mutashabihat\" that verse 3:7 speaks of.\n\nThere are two kinds of groups:\n\n- **Same wording** (`same_wording`): a phrase that is word for word the same in two or more verses. Only the first word can differ, by a leading \"and\" or \"so\" (`first_word_varies`). The vowel at the end of a word and the spelling can differ between the verses, so take each verse's words from its own `phrase_ranges`.\n- **Similar wording** (`similar_wording`): two verses with almost the same words, and a small difference such as another word or another order. For example, 7:122 has \"رَبِّ مُوسَىٰ وَهَـٰرُونَ\" and 20:70 has \"بِرَبِّ هَـٰرُونَ وَمُوسَىٰ\". `differences` says which words differ, and how.\n\nReturns `404` when there is no published group with this ID.",
         "operationId": "get-mutashabihat-group",
         "parameters": [
           {
@@ -11562,6 +11702,125 @@
                                 "word_from": 2,
                                 "word_to": 6,
                                 "text_uthmani": "يُقِيمُونَ ٱلصَّلَوٰةَ وَمِمَّا رَزَقْنَـٰهُمْ يُنفِقُونَ"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "similar_wording": {
+                    "summary": "A group of similar wording",
+                    "value": {
+                      "group": {
+                        "id": 6700,
+                        "kind": "similar_wording",
+                        "phrase": {
+                          "verse_id": 1076,
+                          "verse_key": "7:122",
+                          "word_from": 1,
+                          "word_to": 3,
+                          "text_uthmani": "رَبِّ مُوسَىٰ وَهَـٰرُونَ"
+                        },
+                        "first_word_varies": false,
+                        "level": 1,
+                        "verse_count": 2,
+                        "occurrence_count": 2,
+                        "source_count": 5,
+                        "books": [
+                          "Rawiya Salama",
+                          "al-Karmani",
+                          "Ibn al-Zubayr",
+                          "al-Iskafi",
+                          "Idrees al-Asim"
+                        ],
+                        "differences": [
+                          {
+                            "kind": "prefix",
+                            "words": [
+                              {
+                                "verse_id": 1076,
+                                "verse_key": "7:122",
+                                "positions": [
+                                  1
+                                ],
+                                "text_uthmani": "رَبِّ"
+                              },
+                              {
+                                "verse_id": 2418,
+                                "verse_key": "20:70",
+                                "positions": [
+                                  6
+                                ],
+                                "text_uthmani": "بِرَبِّ"
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "order",
+                            "words": [
+                              {
+                                "verse_id": 1076,
+                                "verse_key": "7:122",
+                                "positions": [
+                                  2
+                                ],
+                                "text_uthmani": "مُوسَىٰ"
+                              },
+                              {
+                                "verse_id": 2418,
+                                "verse_key": "20:70",
+                                "positions": [
+                                  8
+                                ],
+                                "text_uthmani": "وَمُوسَىٰ"
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "prefix",
+                            "words": [
+                              {
+                                "verse_id": 1076,
+                                "verse_key": "7:122",
+                                "positions": [
+                                  3
+                                ],
+                                "text_uthmani": "وَهَـٰرُونَ"
+                              },
+                              {
+                                "verse_id": 2418,
+                                "verse_key": "20:70",
+                                "positions": [
+                                  7
+                                ],
+                                "text_uthmani": "هَـٰرُونَ"
+                              }
+                            ]
+                          }
+                        ],
+                        "members": [
+                          {
+                            "verse_id": 1076,
+                            "verse_key": "7:122",
+                            "text_uthmani": "رَبِّ مُوسَىٰ وَهَـٰرُونَ",
+                            "phrase_ranges": [
+                              {
+                                "word_from": 1,
+                                "word_to": 3,
+                                "text_uthmani": "رَبِّ مُوسَىٰ وَهَـٰرُونَ"
+                              }
+                            ]
+                          },
+                          {
+                            "verse_id": 2418,
+                            "verse_key": "20:70",
+                            "text_uthmani": "فَأُلْقِىَ ٱلسَّحَرَةُ سُجَّدًا قَالُوٓا۟ ءَامَنَّا بِرَبِّ هَـٰرُونَ وَمُوسَىٰ",
+                            "phrase_ranges": [
+                              {
+                                "word_from": 6,
+                                "word_to": 8,
+                                "text_uthmani": "بِرَبِّ هَـٰرُونَ وَمُوسَىٰ"
                               }
                             ]
                           }
@@ -29003,7 +29262,7 @@
           "Resources"
         ],
         "summary": "Sync public content resources",
-        "description": "Use this endpoint when your app keeps a local copy of public Quran Foundation content and needs to know what changed without downloading everything again.\n\nA resource is one public content item, such as `quran_core:1`, `mushafs:1`, `translations:19`, `tafsirs:151`, `recitations:10`, `chapter_recitations:159`, `word_by_word_transliterations:60`, `related_verses:1`, `mutashabihat:1`, or `articles:123`. Chapter-recitation resources are keyed by `Audio::Recitation.id`; their snapshots contain `chapter_audio_file` records and `audio_segment` verse and word timing records. Segment corrections are delivered as row mutations. The legacy `recitations` group remains keyed by ayah-recitation IDs. A full copy, called a snapshot in the API, is the complete current row list for one resource. Mushaf snapshots include metadata, page mappings, positioned words, and line types. Font files and images are not included. The singleton `quran_core:1` contains QPC Hafs text on both verse and word records (`text_qpc_hafs`), canonical Uthmani verse text, word-level IndoPak, Uthmani Tajweed, and Imla'i text, Surah metadata, and Juz/Hizb/Rub-el-Hizb boundaries; Mushaf-specific pages and glyphs remain in `mushafs:<id>`.\n\nUse `chapter_infos:*` for all public editions of chapter introductions or `chapter_infos:58` for one edition. Choose the edition ID from [`/resources/chapter_infos`](/docs/content_apis_versioned/chapter-info), not a chapter number. Row mutations use `record_type: \"chapter_info\"` and the row's `id` as a string in `record_key`.\n\nUse `related_verses:*` for every source of related verses or `related_verses:1` for one source. The ID is the source's `id` from [`/related_verses/relations`](/docs/content_apis_versioned/list-related-verse-relations). Row mutations use `record_type` `relation`, `sub_relation` or `related_verse_group`, and the row's `id` as a string in `record_key`.\n\nUse `mutashabihat:1` for the phrases that are word for word the same in two or more verses, across the whole Quran. This is similar wording between verses, not the \"mutashabihat\" that verse 3:7 speaks of. Row mutations use `record_type: \"mutashabihat_group\"` and the row's `id` as a string in `record_key`.\n\n`word_by_word_translations` and `word_by_word_transliterations` are separate resource groups. The former contains translation-only rows with record type `word_translation`; the latter contains approved, shareable one-word transliteration resources with record type `word_transliteration`.\n\nWhen `next_page_url` or mutation `snapshot_url` is present and non-null, we return a relative `/api/v4/...` API path, such as `/api/v4/resources/sync?cursor=...` or `/api/v4/resources/snapshots/word_by_word_transliterations/60`. Prefix that path with `https://apis-prelive.quran.foundation/content` for prelive or `https://apis.quran.foundation/content` for production. Always use the environment that returned the path, using that environment's credentials.\n\nRecommended client flow:\n1. First sync: call with `bootstrap=true` and a `resources` filter.\n2. Follow `next_page_url` until `has_more` is `false`.\n3. Fetch every non-null `snapshot_url` and replace the local rows for that resource.\n4. Store `next_sync_token` from the final page only.\n5. Later syncs: call with `sync_token` and the same canonical `resources` filter to receive only newer changes.\n\nChange handling:\n- `RESOURCE_CREATE` and `RESOURCE_INVALIDATE`: fetch `snapshot_url`, then replace all local rows for that resource.\n- `RESOURCE_DELETE`: remove or hide the full local resource.\n- `ROW_CREATE` and `ROW_UPDATE`: upsert one local row using `record_type` and `record_key`.\n- `ROW_DELETE`: delete one local row using `record_type` and `record_key`.\n- `RESOURCE_UPDATE`: freshness marker only. Keep existing local rows.\n\nSeparate resource groups with `;`, percent-encoded as `%3B` in the raw query string. An unencoded `;` is treated as a parameter separator, so only the first group is synced.\n\nBootstrap example:\n```bash\ncurl \"https://apis.quran.foundation/content/api/v4/resources/sync?bootstrap=true&resources=chapter_recitations:159%3Bmushafs:1%3Btranslations:19%3Btafsirs:151%3Bword_by_word_transliterations:60&per_page=100\" \\\n  -H \"x-auth-token: $ACCESS_TOKEN\" \\\n  -H \"x-client-id: $CLIENT_ID\"\n```\n\nIncremental example:\n```bash\ncurl -G \"https://apis.quran.foundation/content/api/v4/resources/sync?resources=chapter_recitations:159%3Bmushafs:1%3Btranslations:19%3Btafsirs:151%3Bword_by_word_transliterations:60&per_page=100\" \\\n  --data-urlencode \"sync_token=$SYNC_TOKEN\" \\\n  -H \"x-auth-token: $ACCESS_TOKEN\" \\\n  -H \"x-client-id: $CLIENT_ID\"\n```\n\nSync responses are not cacheable and return `Cache-Control: no-store`.",
+        "description": "Use this endpoint when your app keeps a local copy of public Quran Foundation content and needs to know what changed without downloading everything again.\n\nA resource is one public content item, such as `quran_core:1`, `mushafs:1`, `translations:19`, `tafsirs:151`, `recitations:10`, `chapter_recitations:159`, `word_by_word_transliterations:60`, `related_verses:1`, `mutashabihat:1`, `similar_wording:1`, or `articles:123`. Chapter-recitation resources are keyed by `Audio::Recitation.id`; their snapshots contain `chapter_audio_file` records and `audio_segment` verse and word timing records. Segment corrections are delivered as row mutations. The legacy `recitations` group remains keyed by ayah-recitation IDs. A full copy, called a snapshot in the API, is the complete current row list for one resource. Mushaf snapshots include metadata, page mappings, positioned words, and line types. Font files and images are not included. The singleton `quran_core:1` contains QPC Hafs text on both verse and word records (`text_qpc_hafs`), canonical Uthmani verse text, word-level IndoPak, Uthmani Tajweed, and Imla'i text, Surah metadata, and Juz/Hizb/Rub-el-Hizb boundaries; Mushaf-specific pages and glyphs remain in `mushafs:<id>`.\n\nUse `chapter_infos:*` for all public editions of chapter introductions or `chapter_infos:58` for one edition. Choose the edition ID from [`/resources/chapter_infos`](/docs/content_apis_versioned/chapter-info), not a chapter number. Row mutations use `record_type: \"chapter_info\"` and the row's `id` as a string in `record_key`.\n\nUse `related_verses:*` for every source of related verses or `related_verses:1` for one source. The ID is the source's `id` from [`/related_verses/relations`](/docs/content_apis_versioned/list-related-verse-relations). Row mutations use `record_type` `relation`, `sub_relation` or `related_verse_group`, and the row's `id` as a string in `record_key`.\n\nUse `mutashabihat:1` for the phrases that are word for word the same in two or more verses, across the whole Quran, and `similar_wording:1` for pairs of verses with almost the same words, such as 7:122 and 20:70. This is about wording that verses share, not the \"mutashabihat\" that verse 3:7 speaks of. `mutashabihat:1` has no similar wording, so add `similar_wording:1` to `resources` if you want it. Row mutations of both use `record_type: \"mutashabihat_group\"` and the row's `id` as a string in `record_key`. No `id` is in both resources.\n\n`word_by_word_translations` and `word_by_word_transliterations` are separate resource groups. The former contains translation-only rows with record type `word_translation`; the latter contains approved, shareable one-word transliteration resources with record type `word_transliteration`.\n\nWhen `next_page_url` or mutation `snapshot_url` is present and non-null, we return a relative `/api/v4/...` API path, such as `/api/v4/resources/sync?cursor=...` or `/api/v4/resources/snapshots/word_by_word_transliterations/60`. Prefix that path with `https://apis-prelive.quran.foundation/content` for prelive or `https://apis.quran.foundation/content` for production. Always use the environment that returned the path, using that environment's credentials.\n\nRecommended client flow:\n1. First sync: call with `bootstrap=true` and a `resources` filter.\n2. Follow `next_page_url` until `has_more` is `false`.\n3. Fetch every non-null `snapshot_url` and replace the local rows for that resource.\n4. Store `next_sync_token` from the final page only.\n5. Later syncs: call with `sync_token` and the same canonical `resources` filter to receive only newer changes.\n\nChange handling:\n- `RESOURCE_CREATE` and `RESOURCE_INVALIDATE`: fetch `snapshot_url`, then replace all local rows for that resource.\n- `RESOURCE_DELETE`: remove or hide the full local resource.\n- `ROW_CREATE` and `ROW_UPDATE`: upsert one local row using `record_type` and `record_key`.\n- `ROW_DELETE`: delete one local row using `record_type` and `record_key`.\n- `RESOURCE_UPDATE`: freshness marker only. Keep existing local rows.\n\nSeparate resource groups with `;`, percent-encoded as `%3B` in the raw query string. An unencoded `;` is treated as a parameter separator, so only the first group is synced.\n\nBootstrap example:\n```bash\ncurl \"https://apis.quran.foundation/content/api/v4/resources/sync?bootstrap=true&resources=chapter_recitations:159%3Bmushafs:1%3Btranslations:19%3Btafsirs:151%3Bword_by_word_transliterations:60&per_page=100\" \\\n  -H \"x-auth-token: $ACCESS_TOKEN\" \\\n  -H \"x-client-id: $CLIENT_ID\"\n```\n\nIncremental example:\n```bash\ncurl -G \"https://apis.quran.foundation/content/api/v4/resources/sync?resources=chapter_recitations:159%3Bmushafs:1%3Btranslations:19%3Btafsirs:151%3Bword_by_word_transliterations:60&per_page=100\" \\\n  --data-urlencode \"sync_token=$SYNC_TOKEN\" \\\n  -H \"x-auth-token: $ACCESS_TOKEN\" \\\n  -H \"x-client-id: $CLIENT_ID\"\n```\n\nSync responses are not cacheable and return `Cache-Control: no-store`.",
         "operationId": "resources-sync",
         "parameters": [
           {
@@ -29014,7 +29273,7 @@
             "schema": {
               "type": "string"
             },
-            "example": "articles:*;chapter_infos:58;chapter_recitations:159;mushafs:1;mutashabihat:1;quran_core:1;recitations:10;related_verses:1;tafsirs:151;translations:1,6;word_by_word_translations:85;word_by_word_transliterations:60"
+            "example": "articles:*;chapter_infos:58;chapter_recitations:159;mushafs:1;mutashabihat:1;quran_core:1;recitations:10;related_verses:1;similar_wording:1;tafsirs:151;translations:1,6;word_by_word_translations:85;word_by_word_transliterations:60"
           },
           {
             "name": "bootstrap",
@@ -29542,13 +29801,13 @@
           "Resources"
         ],
         "summary": "Get content resource snapshot",
-        "description": "Use this endpoint to fetch a full copy of one public content resource. The API calls this full copy a snapshot.\n\nA snapshot returns all current rows for one resource in `records`. For example, a Mushaf snapshot returns metadata, page mappings, positioned words, and line types. Font files and images are not included. A translation snapshot returns all current translation rows for that translation resource. A tafsir row can cover a range of verses, given by `start_verse_id` and `end_verse_id`, so a tafsir snapshot may not have one row per verse. To show tafsir for a verse, use the row with non-empty `text` whose range contains that verse's ID. See [Tafsir Records](/docs/tutorials/content-sync/full-copies-and-recovery#tafsir-records) for details. Production word-by-word transliteration resource `60` currently contains 77,429 records. Its snapshot returns approved, shareable one-word transliteration rows ordered by `word_id` and then `id`. Its exact row fields are `id`, `resource_content_id`, `resource_id`, `word_id`, `language_id`, `language_name`, `text`, and `updated_at`. In this group, `resource_id == resource_content_id == ResourceContent.id` identifies the owning resource, while `word_id` is the normalized Word owner ID. A legacy `recitations` snapshot returns ayah audio file rows plus compatible chapter audio file and audio segment rows. A `chapter_recitations` snapshot, keyed by `Audio::Recitation.id`, returns chapter audio file rows and associated audio segment verse and word timings. Ayah audio file rows and audio segment rows use different `segments` formats; see [Ayah word timings](/docs/api/field-reference#ayah-word-timings). Chapter-file and segment mutations may also be emitted through the legacy group for backward compatibility. The singleton `quran_core:1` snapshot contains 114 chapters, 6,236 canonical Uthmani verses, 83,665 word records with IndoPak, Uthmani Tajweed, and Imla'i text, 30 Juz, 60 Hizb, and 240 Rub-el-Hizb boundary records, ordered by chapter number, verse index, word verse/position, and boundary number. Both `verse` and `word` records include `text_qpc_hafs` (string or null) for QPC Hafs text. Its `resource_content_id` is `null`; records use `record_type` (`chapter`, `verse`, `word`, `juz`, `hizb`, `rub_el_hizb`) and `id`. `chapters.pages` and other Mushaf-specific layout remain in `mushafs:<id>`. Use of the canonical text remains subject to the Developer Terms and attribution requirements.\n\nA `chapter_infos` snapshot contains introductions from one edition, ordered by `chapter_id` and then `id`. Check the chapter IDs present for coverage: the API adds no placeholders or fallback text. Each row has `id`, `resource_content_id`, `resource_id`, `chapter_id`, `language_id`, `language_name`, `text`, `short_text`, `source`, and `updated_at`, with no `record_type`. Both resource IDs equal the edition ID. Preserve the HTML string in `text` and any nulls in `language_name`, `short_text`, or `source`. See [Chapter Info Records](/docs/tutorials/content-sync/full-copies-and-recovery#chapter-info-records).\n\nA `related_verses` snapshot contains every approved group of related verses from one source, with the relations and sub relations the groups use. Its `resource_content_id` is `null`, and `source` names the book or source to credit. Records are ordered by `record_type` (`relation`, `sub_relation`, `related_verse_group`) and then `id`. An `id` is unique only within its `record_type`. `names` holds one name per language, by ISO code: `ar` is always present, and a language without a translation has no key. See [Related Verses Records](/docs/tutorials/content-sync/full-copies-and-recovery#related-verses-records).\n\nThe `mutashabihat:1` snapshot contains the phrases that are word for word the same in two or more verses, as `mutashabihat_group` records ordered by `id`. It holds about 5,500 phrases for the whole Quran: 3.8 MB, or 0.3 MB with gzip. Its `resource_content_id` is `null`. The records have no Quran text: `word_from` and `word_to` are the `position` of the `word` records in `quran_core:1`. See [Mutashabihat Records](/docs/tutorials/content-sync/full-copies-and-recovery#mutashabihat-records).\n\nTypical client flow:\n1. Call [GET /resources/sync](../resources-sync/).\n2. If a change has a non-null `snapshot_url`, call this endpoint using that change's `resource_group` and `resource_id`.\n3. Delete existing local rows for that one resource.\n4. Insert the returned `records` as the new local copy.\n5. Continue applying later sync changes normally.\n\nExample:\n```bash\ncurl \"https://apis.quran.foundation/content/api/v4/resources/snapshots/word_by_word_transliterations/60\" \\\n  -H \"x-auth-token: $ACCESS_TOKEN\" \\\n  -H \"x-client-id: $CLIENT_ID\"\n```\n\nA snapshot's `sync_sequence` is the global sequence when the server built the snapshot. It may be lower than the run's `sync_until_sequence` for a cached `quran_core:1` snapshot or higher for a snapshot built on request. Both are expected and safe: changes to `quran_core:1` invalidate the cached copy. No replay is needed. Use only `next_sync_token` from the final sync page as your checkpoint.\n\nSnapshot responses include a weak `ETag`. Treat it as an opaque version token: store it and send it in `If-None-Match` when you fetch the same snapshot again. If the snapshot has not changed, the API returns `304 Not Modified` with no body, which means your copy is current. The `quran_core:1` snapshot is cached on our servers, so repeat downloads and `304` checks are fast, although the first request after a data update or deploy can still take around 10 seconds. The `ETag` is not a checksum of the body: for `quran_core:1`, a hash of the downloaded bytes will not match it, responses with the same `ETag` can differ in `sync_sequence`, and the `ETag` can change after a deploy even when the content did not.\n\nSnapshot responses return `Cache-Control: no-store`, which tells intermediary and shared HTTP caches not to store them. Your own backend or proxy may keep a copy under the conditions in [Can I cache snapshots on my own server?](/docs/tutorials/faq#can-i-cache-snapshots-on-my-own-server).",
+        "description": "Use this endpoint to fetch a full copy of one public content resource. The API calls this full copy a snapshot.\n\nA snapshot returns all current rows for one resource in `records`. For example, a Mushaf snapshot returns metadata, page mappings, positioned words, and line types. Font files and images are not included. A translation snapshot returns all current translation rows for that translation resource. A tafsir row can cover a range of verses, given by `start_verse_id` and `end_verse_id`, so a tafsir snapshot may not have one row per verse. To show tafsir for a verse, use the row with non-empty `text` whose range contains that verse's ID. See [Tafsir Records](/docs/tutorials/content-sync/full-copies-and-recovery#tafsir-records) for details. Production word-by-word transliteration resource `60` currently contains 77,429 records. Its snapshot returns approved, shareable one-word transliteration rows ordered by `word_id` and then `id`. Its exact row fields are `id`, `resource_content_id`, `resource_id`, `word_id`, `language_id`, `language_name`, `text`, and `updated_at`. In this group, `resource_id == resource_content_id == ResourceContent.id` identifies the owning resource, while `word_id` is the normalized Word owner ID. A legacy `recitations` snapshot returns ayah audio file rows plus compatible chapter audio file and audio segment rows. A `chapter_recitations` snapshot, keyed by `Audio::Recitation.id`, returns chapter audio file rows and associated audio segment verse and word timings. Ayah audio file rows and audio segment rows use different `segments` formats; see [Ayah word timings](/docs/api/field-reference#ayah-word-timings). Chapter-file and segment mutations may also be emitted through the legacy group for backward compatibility. The singleton `quran_core:1` snapshot contains 114 chapters, 6,236 canonical Uthmani verses, 83,665 word records with IndoPak, Uthmani Tajweed, and Imla'i text, 30 Juz, 60 Hizb, and 240 Rub-el-Hizb boundary records, ordered by chapter number, verse index, word verse/position, and boundary number. Both `verse` and `word` records include `text_qpc_hafs` (string or null) for QPC Hafs text. Its `resource_content_id` is `null`; records use `record_type` (`chapter`, `verse`, `word`, `juz`, `hizb`, `rub_el_hizb`) and `id`. `chapters.pages` and other Mushaf-specific layout remain in `mushafs:<id>`. Use of the canonical text remains subject to the Developer Terms and attribution requirements.\n\nA `chapter_infos` snapshot contains introductions from one edition, ordered by `chapter_id` and then `id`. Check the chapter IDs present for coverage: the API adds no placeholders or fallback text. Each row has `id`, `resource_content_id`, `resource_id`, `chapter_id`, `language_id`, `language_name`, `text`, `short_text`, `source`, and `updated_at`, with no `record_type`. Both resource IDs equal the edition ID. Preserve the HTML string in `text` and any nulls in `language_name`, `short_text`, or `source`. See [Chapter Info Records](/docs/tutorials/content-sync/full-copies-and-recovery#chapter-info-records).\n\nA `related_verses` snapshot contains every approved group of related verses from one source, with the relations and sub relations the groups use. Its `resource_content_id` is `null`, and `source` names the book or source to credit. Records are ordered by `record_type` (`relation`, `sub_relation`, `related_verse_group`) and then `id`. An `id` is unique only within its `record_type`. `names` holds one name per language, by ISO code: `ar` is always present, and a language without a translation has no key. See [Related Verses Records](/docs/tutorials/content-sync/full-copies-and-recovery#related-verses-records).\n\nThe `mutashabihat:1` snapshot contains the phrases that are word for word the same in two or more verses, as `mutashabihat_group` records ordered by `id`. It holds about 5,500 phrases for the whole Quran: 3.8 MB, or 0.3 MB with gzip. Its `resource_content_id` is `null`. The records have no Quran text: `word_from` and `word_to` are the `position` of the `word` records in `quran_core:1`. See [Mutashabihat Records](/docs/tutorials/content-sync/full-copies-and-recovery#mutashabihat-records).\n\nThe `similar_wording:1` snapshot contains pairs of verses with almost the same words, such as 7:122 and 20:70, as `mutashabihat_group` records ordered by `id`. `differences` says which words differ. It holds about 2,700 pairs: 2.2 MB, or 0.1 MB with gzip. Its `resource_content_id` is `null`, and the records have no Quran text. See [Similar Wording Records](/docs/tutorials/content-sync/full-copies-and-recovery#similar-wording-records).\n\nTypical client flow:\n1. Call [GET /resources/sync](../resources-sync/).\n2. If a change has a non-null `snapshot_url`, call this endpoint using that change's `resource_group` and `resource_id`.\n3. Delete existing local rows for that one resource.\n4. Insert the returned `records` as the new local copy.\n5. Continue applying later sync changes normally.\n\nExample:\n```bash\ncurl \"https://apis.quran.foundation/content/api/v4/resources/snapshots/word_by_word_transliterations/60\" \\\n  -H \"x-auth-token: $ACCESS_TOKEN\" \\\n  -H \"x-client-id: $CLIENT_ID\"\n```\n\nA snapshot's `sync_sequence` is the global sequence when the server built the snapshot. It may be lower than the run's `sync_until_sequence` for a cached `quran_core:1` snapshot or higher for a snapshot built on request. Both are expected and safe: changes to `quran_core:1` invalidate the cached copy. No replay is needed. Use only `next_sync_token` from the final sync page as your checkpoint.\n\nSnapshot responses include a weak `ETag`. Treat it as an opaque version token: store it and send it in `If-None-Match` when you fetch the same snapshot again. If the snapshot has not changed, the API returns `304 Not Modified` with no body, which means your copy is current. The `quran_core:1` snapshot is cached on our servers, so repeat downloads and `304` checks are fast, although the first request after a data update or deploy can still take around 10 seconds. The `ETag` is not a checksum of the body: for `quran_core:1`, a hash of the downloaded bytes will not match it, responses with the same `ETag` can differ in `sync_sequence`, and the `ETag` can change after a deploy even when the content did not.\n\nSnapshot responses return `Cache-Control: no-store`, which tells intermediary and shared HTTP caches not to store them. Your own backend or proxy may keep a copy under the conditions in [Can I cache snapshots on my own server?](/docs/tutorials/faq#can-i-cache-snapshots-on-my-own-server).",
         "operationId": "resources-snapshot",
         "parameters": [
           {
             "name": "resource_group",
             "in": "path",
-            "description": "Public content group. Supported values are `articles`, `chapter_infos`, `chapter_recitations`, `mushafs`, `mutashabihat`, `quran_core`, `recitations`, `related_verses`, `tafsirs`, `translations`, `word_by_word_translations`, and `word_by_word_transliterations`.",
+            "description": "Public content group. Supported values are `articles`, `chapter_infos`, `chapter_recitations`, `mushafs`, `mutashabihat`, `quran_core`, `recitations`, `related_verses`, `similar_wording`, `tafsirs`, `translations`, `word_by_word_translations`, and `word_by_word_transliterations`.",
             "required": true,
             "schema": {
               "$ref": "#/components/schemas/ContentSyncResourceGroup"
@@ -29557,7 +29816,7 @@
           {
             "name": "id",
             "in": "path",
-            "description": "Resource ID within the selected group, such as singleton Quran core `1`, Mushaf `1`, translation resource `19`, tafsir resource `151`, chapter introduction edition `58`, related verses source `1`, singleton mutashabihat `1`, word-by-word transliteration resource `60`, or `Audio::Recitation.id` `159` for a chapter recitation.",
+            "description": "Resource ID within the selected group, such as singleton Quran core `1`, Mushaf `1`, translation resource `19`, tafsir resource `151`, chapter introduction edition `58`, related verses source `1`, singleton mutashabihat `1`, singleton similar wording `1`, word-by-word transliteration resource `60`, or `Audio::Recitation.id` `159` for a chapter recitation.",
             "required": true,
             "schema": {
               "type": "integer",
@@ -29950,6 +30209,124 @@
                             }
                           ],
                           "updated_at": "2026-12-30T16:00:15.201Z"
+                        }
+                      ]
+                    }
+                  },
+                  "similar_wording_snapshot": {
+                    "summary": "Pairs of verses with similar wording, with one record shown",
+                    "value": {
+                      "resource_group": "similar_wording",
+                      "resource_id": 1,
+                      "resource_content_id": null,
+                      "schema_version": 1,
+                      "sync_sequence": 98240,
+                      "records": [
+                        {
+                          "record_type": "mutashabihat_group",
+                          "id": 6700,
+                          "resource_id": 1,
+                          "kind": "similar_wording",
+                          "phrase": {
+                            "verse_id": 1076,
+                            "verse_key": "7:122",
+                            "word_from": 1,
+                            "word_to": 3
+                          },
+                          "first_word_varies": false,
+                          "level": 1,
+                          "verse_count": 2,
+                          "occurrence_count": 2,
+                          "source_count": 5,
+                          "books": [
+                            "Rawiya Salama",
+                            "al-Karmani",
+                            "Ibn al-Zubayr",
+                            "al-Iskafi",
+                            "Idrees al-Asim"
+                          ],
+                          "differences": [
+                            {
+                              "kind": "prefix",
+                              "words": [
+                                {
+                                  "verse_id": 1076,
+                                  "verse_key": "7:122",
+                                  "positions": [
+                                    1
+                                  ]
+                                },
+                                {
+                                  "verse_id": 2418,
+                                  "verse_key": "20:70",
+                                  "positions": [
+                                    6
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "order",
+                              "words": [
+                                {
+                                  "verse_id": 1076,
+                                  "verse_key": "7:122",
+                                  "positions": [
+                                    2
+                                  ]
+                                },
+                                {
+                                  "verse_id": 2418,
+                                  "verse_key": "20:70",
+                                  "positions": [
+                                    8
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "prefix",
+                              "words": [
+                                {
+                                  "verse_id": 1076,
+                                  "verse_key": "7:122",
+                                  "positions": [
+                                    3
+                                  ]
+                                },
+                                {
+                                  "verse_id": 2418,
+                                  "verse_key": "20:70",
+                                  "positions": [
+                                    7
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "members": [
+                            {
+                              "verse_id": 1076,
+                              "verse_key": "7:122",
+                              "phrase_ranges": [
+                                {
+                                  "word_from": 1,
+                                  "word_to": 3
+                                }
+                              ]
+                            },
+                            {
+                              "verse_id": 2418,
+                              "verse_key": "20:70",
+                              "phrase_ranges": [
+                                {
+                                  "word_from": 6,
+                                  "word_to": 8
+                                }
+                              ]
+                            }
+                          ],
+                          "updated_at": "2026-12-31T05:41:42.490Z"
                         }
                       ]
                     }
@@ -34837,6 +35214,7 @@
           "quran_core",
           "recitations",
           "related_verses",
+          "similar_wording",
           "tafsirs",
           "translations",
           "word_by_word_translations",
@@ -34980,9 +35358,54 @@
           "word_to": { "type": "integer", "minimum": 1 }
         }
       },
+      "ContentSyncMutashabihatDifference": {
+        "type": "object",
+        "description": "One difference between the two verses of a `similar_wording` record. A word is in at most one difference.",
+        "required": [
+          "kind",
+          "words"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "`replaced`: another word. `added_or_missing`: words that only one of the two verses has. `order`: the same word at another place. `form_or_vowel`: the same word in another form, or with another vowel or ending. `prefix`: the same word with or without a small part before it, such as \"and\", \"with\" or \"the\". More values can follow. For one that you do not know, just mark the words.",
+            "example": "order"
+          },
+          "words": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "The differing words: one entry for each of the two verses, in the order of `members`.",
+            "items": {
+              "type": "object",
+              "required": [
+                "verse_id",
+                "verse_key",
+                "positions"
+              ],
+              "properties": {
+                "verse_id": {
+                  "type": "integer"
+                },
+                "verse_key": {
+                  "type": "string"
+                },
+                "positions": {
+                  "type": "array",
+                  "description": "Positions of the differing words in this verse, lowest first. They count like `word_from` and `word_to`, are always inside the `phrase_ranges` of the verse, and can have gaps. Empty when this verse does not have the words.",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
       "ContentSyncMutashabihatGroupRecord": {
         "type": "object",
-        "description": "One phrase that is word for word the same in two or more verses, with all of its verses, in a snapshot or a row mutation's data. It has no Quran text. The vowel at the end of a word and the spelling can differ between verses, so take each verse's words from its own `phrase_ranges`.",
+        "description": "One record of `mutashabihat:1`, a phrase that is word for word the same in two or more verses, or of `similar_wording:1`, two verses with almost the same words. It is in a snapshot or a row mutation's data, and has no Quran text. The words can look different from verse to verse, so take each verse's words from its own `phrase_ranges`.",
         "required": ["id", "resource_id", "kind", "phrase", "first_word_varies", "level", "verse_count", "occurrence_count", "source_count", "books", "members", "updated_at"],
         "properties": {
           "record_type": {
@@ -34990,11 +35413,11 @@
             "enum": ["mutashabihat_group"],
             "description": "Present in snapshot records. In a mutation, `record_type` is on the mutation, not in `data`."
           },
-          "id": { "type": "integer", "description": "Row ID. Mutations use its string form as `record_key`." },
+          "id": { "type": "integer", "description": "Row ID, unique over `mutashabihat:1` and `similar_wording:1`. Mutations use its string form as `record_key`." },
           "resource_id": { "type": "integer", "description": "Always `1`." },
-          "kind": { "type": "string", "description": "`same_wording` for now. More kinds can follow, so skip a record with a kind that you do not know.", "example": "same_wording" },
+          "kind": { "type": "string", "description": "`same_wording` in `mutashabihat:1` and `similar_wording` in `similar_wording:1`. More kinds can follow, so skip a record with a kind that you do not know.", "example": "same_wording" },
           "phrase": {
-            "description": "The place whose words to show as the phrase. It is also one of the places in `members`.",
+            "description": "The place whose words to show as the phrase. It is also one of the places in `members`. For `similar_wording` it has the words of the first of the two verses.",
             "allOf": [
               { "$ref": "#/components/schemas/ContentSyncMutashabihatWordRange" },
               {
@@ -35007,15 +35430,23 @@
               }
             ]
           },
-          "first_word_varies": { "type": "boolean", "description": "`true` when the first word has a leading \"and\" or \"so\" in some of the verses only." },
+          "first_word_varies": { "type": "boolean", "description": "`true` when the first word has a leading \"and\" or \"so\" in some of the verses only. Always `false` for `similar_wording`." },
           "level": { "type": "integer", "enum": [1, 2, 3], "description": "How common the phrase is: `1` for 2 to 5 verses, `2` for 6 to 20, and `3` for more than 20." },
-          "verse_count": { "type": "integer", "description": "Number of verses that have the phrase, the length of `members`." },
+          "verse_count": { "type": "integer", "description": "Number of verses in the group, the length of `members`." },
           "occurrence_count": { "type": "integer", "description": "How many times the phrase occurs in these verses together. A verse can have it more than once." },
-          "source_count": { "type": "integer", "description": "Number of authors who list the phrase. `0` when no book lists it." },
-          "books": { "type": "array", "description": "Names of the books that list the phrase. Empty when no book lists it.", "items": { "type": "string" } },
+          "source_count": { "type": "integer", "description": "Number of authors who list the phrase or the pair of verses. `0` when no book lists it." },
+          "books": { "type": "array", "description": "Names of the books that list the phrase or the pair of verses. Empty when no book lists it.", "items": { "type": "string" } },
+          "differences": {
+            "type": "array",
+            "minItems": 1,
+            "description": "The words that differ between the two verses, in reading order. Only `similar_wording` records have this field, and they have at least one difference.",
+            "items": {
+              "$ref": "#/components/schemas/ContentSyncMutashabihatDifference"
+            }
+          },
           "members": {
             "type": "array",
-            "description": "Every verse that has the phrase, ordered by `verse_id`.",
+            "description": "Every verse of the group, ordered by `verse_id`. `similar_wording` always has two.",
             "items": {
               "type": "object",
               "required": ["verse_id", "verse_key", "phrase_ranges"],
@@ -35024,7 +35455,7 @@
                 "verse_key": { "type": "string" },
                 "phrase_ranges": {
                   "type": "array",
-                  "description": "Every place of the phrase in this verse.",
+                  "description": "Every place of the phrase in this verse. Always one place for `similar_wording`.",
                   "items": { "$ref": "#/components/schemas/ContentSyncMutashabihatWordRange" }
                 }
               }
@@ -35126,7 +35557,7 @@
             "type": "integer",
             "format": "int64",
             "nullable": true,
-            "description": "Underlying resource content ID when the resource is backed by `resource_contents`. It is `null` for article, related verses and mutashabihat resources."
+            "description": "Underlying resource content ID when the resource is backed by `resource_contents`. It is `null` for article, related verses, mutashabihat and similar wording resources."
           },
           "record_type": {
             "description": "Present for row-level changes. Null for resource-level changes.",
@@ -35221,10 +35652,10 @@
             }
           },
           {
-            "title": "Mutashabihat create or update",
+            "title": "Mutashabihat and similar wording create or update",
             "required": ["record_type", "record_key", "data"],
             "properties": {
-              "resource_group": { "enum": ["mutashabihat"] },
+              "resource_group": { "enum": ["mutashabihat", "similar_wording"] },
               "type": { "enum": ["ROW_CREATE", "ROW_UPDATE"] },
               "record_type": { "enum": ["mutashabihat_group"] },
               "record_key": { "type": "string" },
@@ -35232,10 +35663,10 @@
             }
           },
           {
-            "title": "Mutashabihat deletion",
+            "title": "Mutashabihat and similar wording deletion",
             "required": ["record_type", "record_key"],
             "properties": {
-              "resource_group": { "enum": ["mutashabihat"] },
+              "resource_group": { "enum": ["mutashabihat", "similar_wording"] },
               "type": { "enum": ["ROW_DELETE"] },
               "record_type": { "enum": ["mutashabihat_group"] },
               "record_key": { "type": "string" },
@@ -35246,7 +35677,7 @@
             "title": "Other mutations",
             "not": {
               "properties": {
-                "resource_group": { "enum": ["chapter_infos", "related_verses", "mutashabihat"] },
+                "resource_group": { "enum": ["chapter_infos", "related_verses", "mutashabihat", "similar_wording"] },
                 "type": { "enum": ["ROW_CREATE", "ROW_UPDATE", "ROW_DELETE"] }
               }
             }
@@ -35348,7 +35779,7 @@
             "type": "integer",
             "format": "int64",
             "nullable": true,
-            "description": "Underlying resource content ID when available. It is `null` for articles, related verses, `mutashabihat:1` and singleton `quran_core:1`."
+            "description": "Underlying resource content ID when available. It is `null` for articles, related verses, `mutashabihat:1`, `similar_wording:1` and singleton `quran_core:1`."
           },
           "schema_version": {
             "type": "integer",
@@ -35409,10 +35840,10 @@
             }
           },
           {
-            "title": "Mutashabihat",
+            "title": "Mutashabihat and similar wording",
             "required": ["resource_group", "records"],
             "properties": {
-              "resource_group": { "type": "string", "enum": ["mutashabihat"] },
+              "resource_group": { "type": "string", "enum": ["mutashabihat", "similar_wording"] },
               "records": {
                 "type": "array",
                 "items": { "$ref": "#/components/schemas/ContentSyncMutashabihatGroupRecord" }
@@ -35425,7 +35856,7 @@
             "properties": {
               "resource_group": {
                 "type": "string",
-                "not": { "enum": ["chapter_infos", "related_verses", "mutashabihat"] },
+                "not": { "enum": ["chapter_infos", "related_verses", "mutashabihat", "similar_wording"] },
                 "description": "For other groups, see the corresponding snapshot examples."
               }
             }
@@ -37238,7 +37669,7 @@
       "MutashabihatPhrase": {
         "title": "MutashabihatPhrase",
         "type": "object",
-        "description": "The place whose words to show as the phrase. It is also one of the places of the group. Word positions count from 1, include both ends, and are the `position` of the words of the verse. Verse text split on spaces gives other positions.",
+        "description": "The place whose words to show as the phrase. It is also one of the places of the group. For `similar_wording` it has the words of the first of the two verses, and the other verse has its own place in `members`. Word positions count from 1, include both ends, and are the `position` of the words of the verse. Verse text split on spaces gives other positions.",
         "required": [
           "verse_id",
           "verse_key",
@@ -37304,7 +37735,7 @@
       "MutashabihatPhraseRange": {
         "title": "MutashabihatPhraseRange",
         "type": "object",
-        "description": "One place of the phrase in a verse. Word positions count from 1, include both ends, and are the `position` of the words of the verse. Verse text split on spaces gives other positions.",
+        "description": "One place of the phrase in a verse. For `similar_wording` it is the part of the verse that is like the other verse, with the differing words. Word positions count from 1, include both ends, and are the `position` of the words of the verse. Verse text split on spaces gives other positions.",
         "required": [
           "word_from",
           "word_to"
@@ -37470,7 +37901,7 @@
       "MutashabihatMember": {
         "title": "MutashabihatMember",
         "type": "object",
-        "description": "A verse that has the phrase.",
+        "description": "A verse of the group.",
         "required": [
           "verse_id",
           "verse_key",
@@ -37530,7 +37961,7 @@
           },
           "phrase_ranges": {
             "type": "array",
-            "description": "Every place of the phrase in this verse.",
+            "description": "Every place of the phrase in this verse. Always one place for `similar_wording`.",
             "items": {
               "$ref": "#/components/schemas/MutashabihatPhraseRange"
             }
@@ -37544,10 +37975,97 @@
           }
         }
       },
+      "MutashabihatDifferenceWords": {
+        "title": "MutashabihatDifferenceWords",
+        "type": "object",
+        "description": "The words of one verse in a difference.",
+        "required": [
+          "verse_id",
+          "verse_key",
+          "positions"
+        ],
+        "properties": {
+          "verse_id": {
+            "type": "integer"
+          },
+          "verse_key": {
+            "type": "string"
+          },
+          "positions": {
+            "type": "array",
+            "description": "Positions of the differing words in this verse, lowest first. They count like `word_from` and `word_to`, are always inside the `phrase_ranges` of the verse, and can have gaps. Empty when this verse does not have the words.",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "text_uthmani": {
+            "type": "string",
+            "description": "Text of these words, or an empty string when `positions` is empty. Present when `fields` has `text_uthmani`."
+          },
+          "text_uthmani_simple": {
+            "type": "string",
+            "description": "Text of these words, or an empty string when `positions` is empty. Present when `fields` has `text_uthmani_simple`."
+          },
+          "text_imlaei": {
+            "type": "string",
+            "description": "Text of these words, or an empty string when `positions` is empty. Present when `fields` has `text_imlaei`."
+          },
+          "text_imlaei_simple": {
+            "type": "string",
+            "description": "Text of these words, or an empty string when `positions` is empty. Present when `fields` has `text_imlaei_simple`."
+          },
+          "text_indopak": {
+            "type": "string",
+            "description": "Text of these words, or an empty string when `positions` is empty. Present when `fields` has `text_indopak`."
+          },
+          "text_indopak_nastaleeq": {
+            "type": "string",
+            "description": "Text of these words, or an empty string when `positions` is empty. Present when `fields` has `text_indopak_nastaleeq`."
+          },
+          "text_qpc_hafs": {
+            "type": "string",
+            "description": "Text of these words, or an empty string when `positions` is empty. Present when `fields` has `text_qpc_hafs`."
+          },
+          "text_qpc_nastaleeq": {
+            "type": "string",
+            "description": "Text of these words, or an empty string when `positions` is empty. Present when `fields` has `text_qpc_nastaleeq`."
+          },
+          "text_qpc_nastaleeq_hafs": {
+            "type": "string",
+            "description": "Text of these words, or an empty string when `positions` is empty. Present when `fields` has `text_qpc_nastaleeq_hafs`."
+          }
+        }
+      },
+      "MutashabihatDifference": {
+        "title": "MutashabihatDifference",
+        "type": "object",
+        "description": "One difference between the two verses of a `similar_wording` group. A word is in at most one difference.",
+        "required": [
+          "kind",
+          "words"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "`replaced`: another word. `added_or_missing`: words that only one of the two verses has. `order`: the same word at another place. `form_or_vowel`: the same word in another form, or with another vowel or ending. `prefix`: the same word with or without a small part before it, such as \"and\", \"with\" or \"the\". More values can follow. For one that you do not know, just mark the words.",
+            "example": "order"
+          },
+          "words": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "The differing words: one entry for each of the two verses, in the order of `members`.",
+            "items": {
+              "$ref": "#/components/schemas/MutashabihatDifferenceWords"
+            }
+          }
+        }
+      },
       "MutashabihatGroup": {
         "title": "MutashabihatGroup",
         "type": "object",
-        "description": "A phrase that is word for word the same in two or more verses. The vowel at the end of a word and the spelling can differ between the verses of a group, so take each verse's words from its own `phrase_ranges`.",
+        "description": "A phrase that is word for word the same in two or more verses (`same_wording`), or two verses with almost the same words (`similar_wording`). The words can look different from verse to verse, so take each verse's words from its own `phrase_ranges`.",
         "required": [
           "id",
           "kind",
@@ -37566,7 +38084,7 @@
           },
           "kind": {
             "type": "string",
-            "description": "`same_wording` for now.",
+            "description": "`same_wording` or `similar_wording`. More kinds can follow, so skip a group with a kind that you do not know.",
             "example": "same_wording"
           },
           "phrase": {
@@ -37574,7 +38092,7 @@
           },
           "first_word_varies": {
             "type": "boolean",
-            "description": "`true` when the first word has a leading \"and\" or \"so\" in some of the verses only."
+            "description": "`true` when the first word has a leading \"and\" or \"so\" in some of the verses only. Always `false` for `similar_wording`, where `differences` has every difference."
           },
           "level": {
             "type": "integer",
@@ -37583,30 +38101,38 @@
               2,
               3
             ],
-            "description": "How common the phrase is: `1` for 2 to 5 verses, `2` for 6 to 20, and `3` for more than 20."
+            "description": "How common the phrase is: `1` for 2 to 5 verses, `2` for 6 to 20, and `3` for more than 20. Always `1` for `similar_wording`."
           },
           "verse_count": {
             "type": "integer",
-            "description": "Number of verses that have the phrase. It can be higher than the number of `members` in a list."
+            "description": "Number of verses in the group. It can be higher than the number of `members` in a list. Always `2` for `similar_wording`."
           },
           "occurrence_count": {
             "type": "integer",
-            "description": "How many times the phrase occurs in these verses together. A verse can have it more than once."
+            "description": "How many times the phrase occurs in these verses together. A verse can have it more than once. Always `2` for `similar_wording`."
           },
           "source_count": {
             "type": "integer",
-            "description": "Number of authors who list the phrase. `0` when no book lists it."
+            "description": "Number of authors who list the phrase or the pair of verses. `0` when no book lists it."
           },
           "books": {
             "type": "array",
-            "description": "Names of the books that list the phrase. Empty when no book lists it.",
+            "description": "Names of the books that list the phrase or the pair of verses. Empty when no book lists it.",
             "items": {
               "type": "string"
             }
           },
+          "differences": {
+            "type": "array",
+            "minItems": 1,
+            "description": "The words that differ between the two verses, in reading order. Only `similar_wording` groups have this field, and they have at least one difference.",
+            "items": {
+              "$ref": "#/components/schemas/MutashabihatDifference"
+            }
+          },
           "members": {
             "type": "array",
-            "description": "The verses that have the phrase, ordered by `verse_id`: at most 20 in a list, and all of them in `/mutashabihat/groups/{id}`.",
+            "description": "The verses of the group, ordered by `verse_id`: at most 20 in a list, and all of them in `/mutashabihat/groups/{id}`. `similar_wording` always has two.",
             "items": {
               "$ref": "#/components/schemas/MutashabihatMember"
             }
@@ -37633,7 +38159,7 @@
           },
           "groups": {
             "type": "array",
-            "description": "The groups that have the verse, the phrase in the fewest verses first.",
+            "description": "The groups that have the verse, the group with the fewest verses first.",
             "items": {
               "$ref": "#/components/schemas/MutashabihatGroup"
             }
