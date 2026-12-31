@@ -1,0 +1,49 @@
+---
+title: "Mutashabihat API"
+description: "Read phrases that are word for word the same in two or more verses, with the Python SDK."
+---
+
+# Mutashabihat API
+
+These helpers return phrases that are word for word the same in two or more verses, with their place in every verse. Such verses are easy to mix up when memorising the Quran. Here, "mutashabihat" means similar wording between verses. It is not the "mutashabihat" that verse 3:7 speaks of.
+
+The helpers (`quran-foundation-api` 0.25.0 or later) use the `content.quran.read` scope, like the verse helpers; credentials that hold `content` or `content.read` can call them too.
+
+```python
+from quran_foundation import QuranClient
+
+client = QuranClient(client_id="YOUR_CLIENT_ID", access_token="APP_ACCESS_TOKEN")
+
+shared = client.get_mutashabihat_by_key("2:3", fields=["text_uthmani"])
+in_chapter = client.list_mutashabihat_groups(chapter_number=2, levels=[1], per_page=50)
+phrase = client.get_mutashabihat_group(2883, words=True, word_fields=["text_uthmani", "location"])
+```
+
+Supported helpers:
+
+- `get_mutashabihat_by_key(verse_key, levels=None, min_source_count=None, fields=None, words=None, word_fields=None, page=None, per_page=None, params=None)`
+- `list_mutashabihat_groups(chapter_number=None, juz_number=None, page_number=None, mushaf=None, levels=None, min_source_count=None, fields=None, words=None, word_fields=None, page=None, per_page=None, params=None)`
+- `get_mutashabihat_group(group_id, fields=None, words=None, word_fields=None, params=None)`
+
+Every argument after `verse_key` and `group_id` is keyword-only, and all arguments of `list_mutashabihat_groups` are. `levels`, `fields` and `word_fields` take a list or a comma-separated string.
+
+- `levels` takes the levels to include: `1` for a phrase in 2 to 5 verses, `2` for 6 to 20, and `3` for more than 20. Without it you get levels 1 and 2, which leaves out very common phrases.
+- `min_source_count` keeps only phrases that at least this many books list.
+- `fields` adds scripts to each phrase, verse and word range. `words=True` adds the words of each verse, with the fields that `word_fields` asks for.
+- `page` is a page of the results, and `per_page` is 10 by default and 50 at most. `page_number` is a page of the mushaf. `mushaf` is the ID of the mushaf that `juz_number` and `page_number` refer to.
+
+`get_mutashabihat_by_key` returns the phrases in `groups`, the phrase in the fewest verses first. `list_mutashabihat_groups` returns them in the order of the mushaf. Both have `pagination`. `get_mutashabihat_group` returns one `group` of any level.
+
+Each group is one phrase. `phrase` is the text to show as its title, and `members` lists the verses that have it, with every place of the phrase in `phrase_ranges`. A list shows at most 20 verses of a phrase, so when `verse_count` is higher than the number of `members`, call `get_mutashabihat_group` for all of them. `kind` is `same_wording` today, so skip a `kind` that you do not know.
+
+The first word can have a leading "and" or "so" in some of the verses only. `first_word_varies` is `True` then, as for group `2883`: "وَيُقِيمُونَ" in 2:3 and "يُقِيمُونَ" in 8:3. The vowel at the end of a word and the spelling can differ from verse to verse too. So show each verse's own words, from its `phrase_ranges`, and never the text of `phrase` in their place. `word_from` and `word_to` are word positions, both included. Do not split verse text on spaces to find them.
+
+The helpers raise `ValueError` before sending a request for a `verse_key` that is not `chapter:verse`, for a `page`, `per_page`, `chapter_number`, `juz_number`, `page_number`, `mushaf` or `group_id` that is not a positive integer, and for a `per_page` above 50. They raise `TypeError` for a `verse_key` that is not a string. Values passed in `params` are sent as given. A missing verse, group, chapter, juz or mushaf page raises `QuranHttpError` with status 404.
+
+These helpers are for online reads. To keep all the phrases offline, use Content Sync: see [Mutashabihat](/docs/sdk/python/resources#mutashabihat) on the Resources page.
+
+Read next:
+
+- [List mutashabihat by verse key](/docs/content_apis_versioned/4.0.0/list-mutashabihat-by-key)
+- [List mutashabihat groups](/docs/content_apis_versioned/4.0.0/list-mutashabihat-groups)
+- [Get a mutashabihat group](/docs/content_apis_versioned/4.0.0/get-mutashabihat-group)
