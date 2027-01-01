@@ -194,6 +194,9 @@ in its place, and a new browser or mobile client receives no Content scope.
 needs least privilege, request `app_state.read`, `app_state.write`, or both instead. Request only the
 scopes approved for your OAuth client.
 
+An approved scope is not enough on its own: Quran Foundation also has to enable App State and a data
+group for your app. See [Getting access](/docs/user_related_apis_prelive/app-state/#getting-access).
+
 Any App State scope can read the active data-group configuration from
 `GET /auth/v1/app-state:config`. This reports the allowed collection names and effective limits; it
 does not return stored user values. A user-delegated access token is required; client-credentials

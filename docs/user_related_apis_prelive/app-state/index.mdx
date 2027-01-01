@@ -10,7 +10,33 @@ displayed_sidebar: APIsSidebar
 App State stores approved private app-specific state for a signed-in user. This contract is additive
 and backward compatible: older and newer service and SDK binaries must continue to interoperate
 during rolling deployment. App State is live in production and pre-live. Your OAuth client needs
-an approved App State scope and data group before it can store data.
+an approved App State scope and an enabled data group before it can store data. See
+[Getting access](#getting-access).
+
+## Getting access
+
+App State needs two steps, separately for pre-live and production:
+
+1. **Scope approval.** Your OAuth client is approved for `app_state`, `app_state.read`, or
+   `app_state.write`. Request the scope in
+   [Developer Console](https://dev-console.quran.foundation/projects).
+2. **Enabling App State and a data group.** Quran Foundation does this for your app. Approval of the
+   scope does not do it, and you cannot do it in Developer Console.
+
+Until App State is enabled, every authorized App State call returns `403` with `app_state_disabled`
+in `details.error.code`. If App State is enabled but the data group is not, calls to that data group
+return `403` with `collection_not_allowed`. Retrying or signing the user in again does not help.
+
+To ask for the second step, email [developers@quran.com](mailto:developers@quran.com) with:
+
+- your app name and client ID
+- the environment: pre-live, production, or both
+- the data group name, which is the `{collection}` part of the request path. Use lowercase letters,
+  digits, `.`, `_`, and `-`, starting with a letter or digit, up to 80 characters.
+- what you will store in it and why
+- the expected size: bytes per document and documents per user
+
+Do not send client secrets, access tokens, or user data.
 
 ## Base path and authentication
 
